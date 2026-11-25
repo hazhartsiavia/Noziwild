@@ -532,6 +532,32 @@ function ExpertsSection() {
   )
 }
 
+// Grand titre tapé lettre par lettre au chargement (effet machine à écrire), curseur doré qui clignote.
+// Le titre complet reste lu par les lecteurs d'écran ; sans animation si « moins d'animations » est demandé.
+function TypedTitle({ text }) {
+  const still = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const [count, setCount] = useState(still ? Infinity : 0)
+  useEffect(() => {
+    if (still) return undefined
+    let i = 0
+    let timer = setTimeout(function tick() {
+      i += 1
+      setCount(i)
+      if (i < text.length) timer = setTimeout(tick, 55)
+    }, 400)
+    return () => clearTimeout(timer)
+  }, [text, still])
+  const done = count >= text.length
+  return (
+    <h1 className="nzab__title" aria-label={text}>
+      <span aria-hidden="true">{text.slice(0, count)}</span>
+      <span aria-hidden="true" className={`nzab__caret${done ? ' is-done' : ''}`} />
+      {/* place réservée : le titre garde sa hauteur finale pendant la frappe */}
+      <span aria-hidden="true" className="nzab__ghost">{text.slice(count)}</span>
+    </h1>
+  )
+}
+
 // Page « À propos », d'après le modèle Funway : grand titre et badge, petite photo à gauche avec le texte et
 // « Besoin d'aide ? » à droite ; au défilement, la petite photo s'agrandit jusqu'à devenir la carte
 // « Notre promesse » (4 points), puis la mission et les experts. Styles : about.css.
@@ -564,7 +590,7 @@ function About() {
       <div className={`${SECTION_WIDTH} nzab`}>
         {/* Grand titre + badge « Parlez à un expert » qui tourne */}
         <header className="nzab__head" data-no-reveal>
-          <h1 className="nzab__title">{t('title')}</h1>
+          <TypedTitle text={t('title')} />
           <div className="nzab__badge"><TalkBadge /></div>
         </header>
 

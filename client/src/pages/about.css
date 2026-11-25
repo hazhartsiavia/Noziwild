@@ -25,6 +25,24 @@
 
 .nzab__badge { flex: none; color: #0c3e2e; }
 
+/* Effet machine à écrire : curseur doré qui clignote ; la fin du texte est réservée mais invisible */
+.nzab__caret {
+  display: inline-block;
+  width: .08em;
+  height: .9em;
+  margin-left: .04em;
+  vertical-align: -.06em;
+  background: #C49849;
+  animation: nzab-caret .9s steps(1) infinite;
+}
+
+.nzab__caret.is-done { animation: nzab-caret .9s steps(1) 4 forwards; }
+.nzab__ghost { visibility: hidden; }
+
+@keyframes nzab-caret { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .nzab__caret { display: none; } }
+
 /* ---------- photo qui devient la carte « Notre promesse » ---------- */
 
 .nzab__stage {
