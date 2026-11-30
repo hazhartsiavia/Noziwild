@@ -6,7 +6,7 @@
   display: flex;
   justify-content: center;
   width: 100%;
-  padding: clamp(50px, 6vw, 110px) 0 clamp(14px, 1.6vw, 28px);
+  padding: clamp(40px, 4.4vw, 80px) 0 clamp(12px, 1.2vw, 20px);
   background: #D5E8E2;
 }
 
@@ -15,7 +15,7 @@
   isolation: isolate;
   width: 90vw;
   overflow: hidden;
-  padding: clamp(36px, 4.6vw, 90px) clamp(24px, 4.6vw, 90px) clamp(28px, 3.4vw, 64px);
+  padding: clamp(28px, 3vw, 56px) clamp(24px, 4.6vw, 90px) clamp(22px, 2.2vw, 40px);
   border-radius: 24px;
   background: #0c3e2e;
   color: #fff;
@@ -41,7 +41,7 @@
 .nzf__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, .8fr)) minmax(0, 1.3fr);
-  gap: clamp(28px, 2.8vw, 56px);
+  gap: clamp(24px, 2.4vw, 48px);
 }
 
 .nzf__title {
@@ -53,7 +53,7 @@
   letter-spacing: -.3px;
 }
 
-.nzf__news { margin-top: clamp(28px, 3.4vw, 64px); max-width: 500px; }
+.nzf__news { margin-top: clamp(20px, 2vw, 36px); max-width: 500px; }
 
 .nzf__form {
   display: flex;
@@ -81,7 +81,7 @@
 
 .nzf__form button {
   flex: none;
-  padding: 14px 24px;
+  padding: 12px 22px;
   border-radius: 999px;
   background: #C49849;
   color: #fff;
@@ -98,7 +98,7 @@
 .nzf__msg--error { color: #FFC9B9; }
 
 .nzf__col-title {
-  margin: 4px 0 26px;
+  margin: 2px 0 16px;
   font-size: clamp(20px, 1.4vw, 24px);
   font-weight: 500;
   color: #fff;
@@ -107,7 +107,7 @@
 .nzf__col ul {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 9px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -116,7 +116,7 @@
 /* Lien : un trait doré se dessine dessous au survol */
 .nzf__link {
   position: relative;
-  font-size: 16px;
+  font-size: 15px;
   color: rgba(255, 255, 255, .72);
   transition: color .3s;
 }
@@ -140,8 +140,8 @@
 .nzf__contact { display: flex; flex-direction: column; align-items: flex-start; }
 
 .nzf__big {
-  margin-bottom: 14px;
-  font-size: clamp(18px, 1.35vw, 22px);
+  margin-bottom: 8px;
+  font-size: clamp(17px, 1.25vw, 20px);
   font-weight: 500;
   color: #fff;
   overflow-wrap: anywhere;
@@ -152,9 +152,9 @@
 
 .nzf__address {
   max-width: 19em;
-  margin: 10px 0 0;
-  font-size: 16px;
-  line-height: 1.65;
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
   color: rgba(255, 255, 255, .72);
 }
 
@@ -168,18 +168,18 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  margin-top: clamp(40px, 5vw, 96px);
+  margin-top: clamp(24px, 2.6vw, 48px);
 }
 
-.nzf__wordmark { display: block; width: min(34vw, 520px); }
+.nzf__wordmark { display: block; width: min(26vw, 400px); }
 .nzf__wordmark img { display: block; width: 100%; height: auto; }
 
 .nzf__legal {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 18px;
-  font-size: 15px;
+  gap: 10px;
+  font-size: 14px;
   color: rgba(255, 255, 255, .7);
 }
 
@@ -197,8 +197,8 @@
 .nzf__top-btn span {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   border: 1px solid rgba(255, 255, 255, .3);
   border-radius: 50%;
   transition: background .35s, border-color .35s, transform .45s cubic-bezier(.22, 1, .36, 1);
@@ -217,15 +217,15 @@
 }
 
 @media (max-width: 767px) {
-  .nzf__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .nzf__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
   .nzf__lead { display: block; }
-  .nzf__news { margin-top: 24px; }
+  .nzf__news { margin-top: 18px; }
   .nzf__form { padding-left: 18px; }
   .nzf__form input { font-size: 14px; }
   .nzf__form button { padding: 12px 18px; font-size: 15px; }
-  .nzf__col-title { margin-bottom: 18px; }
+  .nzf__col-title { margin-bottom: 12px; }
   .nzf__bottom { flex-direction: column; align-items: flex-start; }
-  .nzf__wordmark { width: 100%; }
+  .nzf__wordmark { width: 70%; }
   .nzf__legal { align-items: flex-start; }
 }
 
