@@ -1,21 +1,24 @@
-import React, { useEffect, useState } from 'react'
+// Page /blog, d'après le modèle Funway (Blog page), couleurs et police de l'accueil :
+// bannière commune, titre centré, bloc « à la une » (grande photo + liste), puis grille de cartes (blog.css).
+// Articles : dans la base, gérés depuis /admin/blog. « À la une » : les 3 plus récents cochés comme tels.
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-import { CARD, CARD_BODY, CARD_IMG, CARD_MEDIA, CARD_TITLE, CardMeta } from '../components/Card'
 import PageHero from '../components/PageHero'
 import OffersStatus from '../components/OffersStatus'
 import { assetUrl, fetchPosts } from '../api'
 import { useLanguage, useT } from '../i18n/LanguageContext'
 import { formatDate } from '../utils/format'
 import { A } from '../i18n/router'
+import './blog.css'
 
-const SECTION_WIDTH = 'w-[90vw] xl:w-[95vw]'
-const SECTION_TITLE = 'text-[clamp(2rem,4.4vw,4rem)] font-bold text-forest leading-[1.08] tracking-tight'
-const META_TEXT = 'text-xs sm:text-sm'
-const PAGE_TITLE = 'text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-bold uppercase leading-none tracking-tight'
-const BADGE = 'inline-block bg-[#C49849] text-white text-xs sm:text-sm font-medium px-3 py-1.5 rounded-sm'
+gsap.registerPlugin(ScrollTrigger)
 
-// Articles : dans la base, gérés depuis /admin/blog. « À la une » : les 3 plus récents cochés comme tels.
+// Contenu centré, 1 300 px au plus (comme le modèle et les pages de détail)
+const SECTION_WIDTH = 'w-[90vw] max-w-[1300px]'
+
 export function usePosts() {
   const { lang } = useLanguage()
   const [state, setState] = useState({ posts: [], status: 'loading' })
@@ -31,33 +34,24 @@ export function usePosts() {
   return state
 }
 
-function BlogHero() {
-  const t = useT('blog')
-  return (
-    <>
-      <Navbar />
-      <PageHero slot="blog.hero" title={t('title')} crumb={t('crumb')} />
-    </>
-  )
-}
-
+// À la une : grande photo à gauche, liste des articles à droite (date en pastille dorée, titre, vignette)
 function FeaturedJournal({ posts }) {
   const t = useT('blog')
   const { lang } = useLanguage()
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[5fr_7fr] overflow-hidden rounded-3xl bg-white">
-      <A href={`/blog/${posts[0].slug}`} className="relative block min-h-[260px] sm:min-h-[340px] lg:min-h-full">
-        <img src={posts[0].image} alt={t('imageAlt')} className="absolute inset-0 w-full h-full object-cover" />
+    <div className="nzb__featured">
+      <A href={`/blog/${posts[0].slug}`} className="nzb__featured-photo" tabIndex={-1} aria-hidden="true">
+        <img src={posts[0].image} alt={t('imageAlt')} />
       </A>
-      <ul className="flex flex-col divide-y divide-slate-200 px-5 py-2 md:px-12 md:py-6">
+      <ul className="nzb__featured-list">
         {posts.map((post) => (
           <li key={post.slug}>
-            <A href={`/blog/${post.slug}`} className="group flex items-center justify-between gap-4 py-6 text-slate-800">
+            <A href={`/blog/${post.slug}`} className="nzb__row">
               <div>
-                <span className={BADGE}>{formatDate(post.date, lang)}</span>
-                <h3 className="mt-4 text-lg md:text-2xl leading-snug group-hover:underline">{post.title}</h3>
+                <span className="nzb__date">{formatDate(post.date, lang)}</span>
+                <h3 className="nzb__row-title">{post.title}</h3>
               </div>
-              <img src={post.image} alt="" className="shrink-0 w-24 h-24 sm:w-40 sm:h-32 rounded-xl object-cover" />
+              <img src={post.image} alt="" className="nzb__thumb" />
             </A>
           </li>
         ))}
@@ -66,17 +60,23 @@ function FeaturedJournal({ posts }) {
   )
 }
 
+// Carte d'article (grille du blog et « plus d'histoires » sous un article) :
+// carte blanche, photo, « date | X min de lecture », titre souligné au survol
 export function PostCard({ post }) {
   const t = useT('blog')
   const { lang } = useLanguage()
   return (
-    <A href={`/blog/${post.slug}`} className={CARD}>
-      <div className={CARD_MEDIA}>
-        <img src={post.image} alt={post.title} className={CARD_IMG} />
+    <A href={`/blog/${post.slug}`} className="nzb__card">
+      <div className="nzb__card-photo">
+        <img src={post.image} alt={post.title} loading="lazy" />
       </div>
-      <div className={CARD_BODY}>
-        <CardMeta items={[formatDate(post.date, lang), t('readTime', { count: post.minutes })]} />
-        <h3 className={`${CARD_TITLE} group-hover:underline`}>{post.title}</h3>
+      <div className="nzb__card-body">
+        <p className="nzb__meta">
+          <span>{formatDate(post.date, lang)}</span>
+          <span aria-hidden="true" className="nzb__sep" />
+          <span>{t('readTime', { count: post.minutes })}</span>
+        </p>
+        <h3 className="nzb__card-title">{post.title}</h3>
       </div>
     </A>
   )
@@ -88,32 +88,48 @@ function Blog() {
   const featured = posts.filter((p) => p.isFeatured).slice(0, 3)
   // Sans article à la une, tout va dans la grille
   const grid = featured.length ? posts.filter((p) => !featured.includes(p)) : posts
+  const sectionRef = useRef(null)
+
+  // Animations douces (expo.out) : titre, bloc « à la une », puis cartes par lots au défilement
+  useLayoutEffect(() => {
+    if (status !== 'ready' || !sectionRef.current) return undefined
+    const mm = gsap.matchMedia(sectionRef)
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const up = { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', clearProps: 'all' }
+      const once = (trigger) => ({ trigger, start: 'top 90%', once: true })
+      gsap.fromTo('.nzb__head > *', { y: 30, opacity: 0 }, { ...up, stagger: 0.1, scrollTrigger: once('.nzb__head') })
+      if (sectionRef.current.querySelector('.nzb__featured')) {
+        gsap.fromTo('.nzb__featured', { y: 50, opacity: 0 }, { ...up, duration: 1.3, scrollTrigger: once('.nzb__featured') })
+        gsap.fromTo('.nzb__featured-list li', { y: 24, opacity: 0 }, { ...up, stagger: 0.1, delay: 0.2, scrollTrigger: once('.nzb__featured') })
+      }
+      const cards = gsap.utils.toArray('.nzb__grid .nzb__card')
+      if (cards.length) {
+        gsap.set(cards, { y: 50, opacity: 0 })
+        ScrollTrigger.batch(cards, { start: 'top 92%', once: true, onEnter: (batch) => gsap.to(batch, { ...up, stagger: 0.09 }) })
+      }
+    })
+    return () => mm.revert()
+  }, [status, posts.length])
 
   return (
     <>
       <main className="w-full bg-[#D5E8E2] pt-0 pb-16 md:pb-24 flex flex-col items-center">
         <div className="w-full flex flex-col items-center">
-          <BlogHero />
+          <Navbar />
+          <PageHero slot="blog.hero" title={t('title')} crumb={t('crumb')} />
 
-          {/* Journal */}
-          <section className={`${SECTION_WIDTH} mt-[50px] md:mt-[100px]`}>
-            <div className="text-center mb-8 md:mb-12">
-              <p className="mb-2 text-xs sm:text-sm md:text-base uppercase tracking-wide text-slate-700">
-                {t('eyebrow')}
-              </p>
-
-              <h2 className={SECTION_TITLE}>
-                {t('heading')}
-              </h2>
+          <section ref={sectionRef} className={`${SECTION_WIDTH} mt-[50px] md:mt-[100px]`}>
+            <div className="nzb__head">
+              <p className="nzb__eyebrow">{t('eyebrow')}</p>
+              <h2 className="nzb__title">{t('heading')}</h2>
             </div>
 
             <OffersStatus status={status} empty={posts.length === 0} />
 
             {featured.length > 0 && <FeaturedJournal posts={featured} />}
 
-            {/* Grille d'articles */}
             {grid.length > 0 && (
-              <div className="mt-10 md:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-9">
+              <div className="nzb__grid">
                 {grid.map((post) => <PostCard key={post.slug} post={post} />)}
               </div>
             )}
