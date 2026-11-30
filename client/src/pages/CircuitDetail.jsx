@@ -16,7 +16,7 @@ gsap.registerPlugin(ScrollTrigger)
 const W = 'w-[90vw] xl:w-[95vw]'
 const GOLD = 'bg-[#C49849] hover:bg-[#a9813a]'
 const BTN = 'inline-flex items-center justify-center text-sm md:text-base font-medium px-6 py-3 rounded-full active:scale-95 transition'
-const H2 = 'text-2xl md:text-4xl font-medium leading-tight tracking-tight text-slate-900'
+const H2 = 'text-2xl md:text-[28px] font-semibold leading-tight tracking-tight text-forest'
 const FIELD = 'w-full h-12 rounded-full border border-slate-300 bg-white px-5 text-base text-slate-800 focus:outline-none focus:border-slate-700 focus:ring-1 focus:ring-slate-700'
 const LABEL = 'block mb-2 text-sm md:text-base text-slate-700'
 
@@ -364,8 +364,8 @@ function BookingCard({ circuit }) {
   const tabCls = (name) => `flex-1 rounded-full py-3 text-sm md:text-base font-medium transition ${tab === name ? 'bg-[#074636] text-white' : 'text-slate-700 hover:bg-slate-100'}`
 
   return (
-    <aside id="booking" className="booking-card scroll-mt-6 rounded-3xl bg-white p-6 md:p-8 lg:sticky lg:top-6 self-start shadow-sm">
-      <p className="mt-2 text-2xl font-semibold text-slate-900">{t('onRequest')}</p>
+    <aside id="booking" className="booking-card scroll-mt-6 rounded-[10px] bg-white p-6 md:p-[30px] lg:sticky lg:top-6 self-start">
+      <p className="mt-2 text-2xl font-semibold text-forest">{t('onRequest')}</p>
 
       <div className="mt-6 flex gap-1 rounded-full border border-slate-200 p-1" role="tablist" aria-label={t('bookingOptions')}>
         <button type="button" role="tab" aria-selected={tab === 'booking'} onClick={() => switchTab('booking')} className={tabCls('booking')}>{t('booking')}</button>
@@ -619,20 +619,22 @@ function CircuitDetail() {
 
         {/* En-tête + galerie */}
         <section ref={header} className={`${W} mt-6`}>
-          <nav aria-label="Breadcrumb" className="text-sm md:text-base text-slate-700">
-            <Link to="/" className="hover:underline">{t('home')}</Link> / <Link to="/circuits" className="hover:underline">{t('circuits')}</Link> / {circuit.title}
+          {/* D'après le modèle Funway : fil d'Ariane, titre, ligne d'infos, puis 3 photos (petite, grande, petite) */}
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm md:text-base text-forest">
+            <Link to="/" className="hover:text-[#a9813a]">{t('home')}</Link>
+            <span aria-hidden="true" className="text-[#C49849]">›</span>
+            <Link to="/circuits" className="hover:text-[#a9813a]">{t('circuits')}</Link>
           </nav>
-          <h1 className="detail-title mt-5 text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-semibold leading-[1.05] tracking-tight text-forest max-w-5xl">{circuit.title}</h1>
-          <p className="detail-meta mt-3 text-lg md:text-2xl text-slate-700 max-w-3xl">{circuit.summary}</p>
+          <h1 className="detail-title mt-4 text-[clamp(2rem,3.4vw,3rem)] font-medium leading-[1.15] tracking-tight text-forest max-w-5xl">{circuit.title}</h1>
 
-          <div className="detail-meta mt-5 flex flex-wrap items-center gap-x-8 gap-y-2 text-sm md:text-base text-slate-700">
-            <span className="flex items-center gap-2"><Icon name="pin" className="w-5 h-5" />{circuit.stops}</span>
-            <span className="flex items-center gap-2"><Icon name="compass" className="w-5 h-5" />{t('inMadagascar', { region: circuit.regionLabel || circuit.region })}</span>
+          <div className="detail-meta mt-3 flex flex-wrap items-center gap-x-8 gap-y-2 text-sm md:text-base text-slate-600">
+            <span className="flex items-center gap-2"><Icon name="compass" className="w-5 h-5 text-[#C49849]" />{t('inMadagascar', { region: circuit.regionLabel || circuit.region })}</span>
+            <span className="flex items-center gap-2"><Icon name="pin" className="w-5 h-5 text-[#C49849]" />{circuit.stops}</span>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-[1fr_1.5fr_1fr] gap-4 md:gap-6">
+          <div className="mt-6 md:mt-8 grid grid-cols-1 md:grid-cols-[368fr_525fr_368fr] gap-4 md:gap-5">
             {circuit.gallery.map((src, i) => (
-              <div key={i} className={`detail-photo relative h-64 md:h-[440px] overflow-hidden rounded-[1.5rem] md:rounded-[2rem] ${i > 0 ? 'hidden md:block' : ''}`}>
+              <div key={i} className={`detail-photo relative h-64 md:h-[clamp(320px,30vw,460px)] overflow-hidden rounded-[10px] ${i > 0 ? 'hidden md:block' : ''}`}>
                 <img src={assetUrl(src)} alt={i === 0 ? circuit.title : ''} className="gs-parallax absolute inset-x-0 -top-[15%] w-full h-[130%] object-cover" />
               </div>
             ))}
@@ -643,16 +645,17 @@ function CircuitDetail() {
         <section ref={content} className={`${W} mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-[1.7fr_1fr] gap-10 lg:gap-16 items-start`}>
           <div className="min-w-0">
             <h2 className={`gs-title ${H2}`}>{t('overview')}</h2>
-            <ul className="gs-meta mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
+            <ul className="gs-meta mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 rounded-[10px] bg-white p-5 md:p-7">
               {meta.map((m) => (
-                <li key={m.label} className="flex items-center gap-4 text-base md:text-lg text-slate-800">
-                  <Icon name={m.icon} className="w-7 h-7 shrink-0 text-[#a9813a]" />
+                <li key={m.label} className="flex items-center gap-4 text-base md:text-lg text-forest">
+                  <Icon name={m.icon} className="w-7 h-7 shrink-0 text-[#C49849]" />
                   <span><span className="font-medium">{m.label}:</span> {m.value}</span>
                 </li>
               ))}
             </ul>
 
             <div className="mt-8 flex flex-col gap-4 max-w-3xl">
+              {circuit.summary && <p className="gs-text text-lg md:text-xl text-forest leading-relaxed">{circuit.summary}</p>}
               {circuit.overview.map((p) => <p key={p} className="gs-text text-base md:text-lg text-slate-700 leading-relaxed">{p}</p>)}
             </div>
 
@@ -665,16 +668,16 @@ function CircuitDetail() {
               ))}
             </ul>
 
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
               {[
                 { title: t('includes'), list: circuit.included, icon: 'check', color: 'text-emerald-700' },
                 { title: t('excludes'), list: circuit.excluded, icon: 'cross', color: 'text-red-700' },
               ].map(({ title, list, icon, color }) => (
-                <div key={title} className="gs-incl rounded-3xl bg-white p-6 md:p-8">
-                  <h3 className="text-xl font-bold text-forest">{title}</h3>
+                <div key={title} className="gs-incl">
+                  <h3 className={H2}>{title}</h3>
                   <ul className="mt-4 flex flex-col gap-3">
                     {list.map((x) => (
-                      <li key={x} className="flex gap-3 text-sm md:text-base text-slate-700">
+                      <li key={x} className="flex gap-3 text-base text-slate-700 leading-relaxed">
                         <Icon name={icon} className={`w-5 h-5 shrink-0 ${color}`} />{x}
                       </li>
                     ))}
@@ -685,7 +688,7 @@ function CircuitDetail() {
 
             <Itinerary circuit={circuit} />
 
-            <div className="gs-know mt-12 rounded-3xl bg-[#074636] text-white p-6 md:p-8">
+            <div className="gs-know mt-12 rounded-[10px] bg-[#0c3e2e] text-white p-6 md:p-8">
               <h3 className="text-xl font-bold">{t('goodToKnow')}</h3>
               <p className="mt-3 text-sm md:text-base text-white/75 leading-relaxed">
                 {circuit.bestTime && `${t('bestTime', { time: circuit.bestTime })} `}{circuit.tip} {t('adaptable')}
@@ -707,10 +710,10 @@ function CircuitDetail() {
           <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {related.map((c) => (
               <li key={c.slug} className="gs-related">
-                <Link to={`/circuits/${c.slug}`} className="group relative block aspect-[4/3] overflow-hidden rounded-[1.5rem] text-white">
+                <Link to={`/circuits/${c.slug}`} className="group relative block aspect-[4/3] overflow-hidden rounded-[10px] text-white">
                   <img src={assetUrl(c.image)} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#072a1f]/85 via-[#072a1f]/20 to-transparent" />
-                  <span className="absolute left-4 top-4 rounded-sm bg-[#C49849] px-3 py-1.5 text-xs sm:text-sm font-medium">{t('days', { count: c.days })}</span>
+                  <span className="absolute left-4 top-4 rounded-md bg-[#C49849] px-3 py-1.5 text-xs sm:text-sm font-medium">{t('days', { count: c.days })}</span>
                   <div className="absolute inset-x-0 bottom-0 p-5">
                     <p className="text-xl font-medium leading-snug">{c.title}</p>
                   </div>
