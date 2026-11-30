@@ -80,14 +80,15 @@
 .nzb__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 2.2vw, 34px);
-  margin-top: clamp(40px, 4.4vw, 80px);
+  gap: clamp(18px, 1.8vw, 28px);
+  width: min(100%, 1120px);
+  margin: clamp(40px, 4.4vw, 80px) auto 0;
 }
 
 .nzb__card {
   display: flex;
   flex-direction: column;
-  padding: 12px;
+  padding: 10px;
   border-radius: 12px;
   background: #fff;
   color: #0c3e2e;
@@ -100,7 +101,7 @@
 .nzb__card-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.22, 1, .36, 1); }
 .nzb__card:hover .nzb__card-photo img { transform: scale(1.05); }
 
-.nzb__card-body { padding: clamp(18px, 1.6vw, 26px) clamp(6px, .9vw, 16px) clamp(12px, 1.2vw, 20px); }
+.nzb__card-body { padding: clamp(14px, 1.2vw, 20px) clamp(6px, .7vw, 12px) clamp(10px, .9vw, 14px); }
 
 .nzb__meta {
   display: flex;
@@ -108,15 +109,15 @@
   align-items: center;
   gap: 12px;
   margin: 0;
-  font-size: clamp(14px, 1vw, 16px);
+  font-size: clamp(13px, .9vw, 15px);
   color: #475569;
 }
 
 .nzb__sep { width: 1.5px; height: 16px; background: #0c3e2e; }
 
 .nzb__card-title {
-  margin: clamp(10px, 1vw, 16px) 0 0;
-  font-size: clamp(19px, 1.5vw, 24px);
+  margin: clamp(8px, .8vw, 12px) 0 0;
+  font-size: clamp(17px, 1.25vw, 20px);
   font-weight: 500;
   line-height: 1.45;
 }
