@@ -127,10 +127,10 @@ function Lightbox({ photos, index, title, onClose, onMove }) {
 function Endpoint({ icon, label, place }) {
   return (
     <li className="relative pl-14 md:pl-16">
-      <span className="route-end absolute left-0 top-3 z-10 flex w-9 h-9 items-center justify-center rounded-full bg-[#C49849] text-white">
+      <span className="route-end absolute left-0 top-2.5 z-10 flex w-9 h-9 items-center justify-center rounded-full bg-[#C49849] text-white">
         <Icon name={icon} className="w-[18px] h-[18px]" />
       </span>
-      <p className="py-4 md:py-5 border-b border-[rgba(12,62,46,.15)] text-lg md:text-[22px] text-forest">
+      <p className="py-4 border-b border-[rgba(12,62,46,.15)] text-base md:text-lg text-forest">
         <span className="font-medium">{label}</span> {place}
       </p>
     </li>
@@ -245,7 +245,7 @@ function Itinerary({ circuit }) {
             const panelId = `day-panel-${i}`
             return (
               <li key={step.day} className="route-step relative pl-14 md:pl-16">
-                <span aria-hidden="true" className={`route-dot absolute left-[18px] top-[34px] md:top-[38px] -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full border-2 border-[#C49849] transition-colors ${isOpen ? 'bg-[#C49849]' : 'bg-[#D5E8E2]'}`} />
+                <span aria-hidden="true" className={`route-dot absolute left-[18px] top-[30px] -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full border-2 border-[#C49849] transition-colors ${isOpen ? 'bg-[#C49849]' : 'bg-[#D5E8E2]'}`} />
                 <div className="route-card border-b border-[rgba(12,62,46,.15)]">
                   <h3>
                     <button
@@ -253,10 +253,10 @@ function Itinerary({ circuit }) {
                       onClick={() => toggle(i)}
                       aria-expanded={isOpen}
                       aria-controls={panelId}
-                      className="flex w-full items-center gap-4 py-5 md:py-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C49849] rounded-md"
+                      className="flex w-full items-center gap-4 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C49849] rounded-md"
                     >
-                      <span className="route-pill shrink-0 text-sm md:text-base font-medium text-[#a9813a]">{step.day}</span>
-                      <span className="flex-1 text-lg md:text-[22px] text-forest">{step.title}</span>
+                      <span className="route-pill shrink-0 text-sm font-medium text-[#a9813a]">{step.day}</span>
+                      <span className="flex-1 text-base md:text-lg text-forest">{step.title}</span>
                       <Icon name="chevron" className={`w-5 h-5 shrink-0 text-forest transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
                     </button>
                   </h3>
