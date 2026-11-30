@@ -1,9 +1,14 @@
 {
   "home": "Home Noziwild",
-  "tagline": "Noziwild progetta viaggi indimenticabili in Madagascar, con esperti locali, alloggi selezionati e una prenotazione semplice.",
-  "promise": "Il vostro viaggio in Madagascar, organizzato con voi dalla prima idea all'ultimo giorno.",
   "backToTop": "Torna su",
   "links": {
     "contact": "Contatti"
-  }
+  },
+  "newsTitle": "Seguite le nostre idee di viaggio e le novità dal Madagascar",
+  "emailLabel": "Il vostro indirizzo e-mail",
+  "emailPlaceholder": "Il vostro indirizzo e-mail",
+  "subscribe": "Iscriviti",
+  "sending": "Invio…",
+  "subscribed": "Grazie! Siete iscritti alla nostra newsletter.",
+  "contactTitle": "Contattaci"
 }

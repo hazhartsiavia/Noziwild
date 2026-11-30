@@ -1,9 +1,14 @@
 {
   "home": "Noziwild home",
-  "tagline": "Noziwild designs unforgettable trips across Madagascar, with local experts, handpicked stays and easy booking.",
-  "promise": "Your trip to Madagascar, planned with you from the first idea to the last day.",
   "backToTop": "Back to top",
   "links": {
     "contact": "Contact"
-  }
+  },
+  "newsTitle": "Follow the latest travel ideas and news from Madagascar",
+  "emailLabel": "Your email address",
+  "emailPlaceholder": "Your email address",
+  "subscribe": "Subscribe",
+  "sending": "Sending…",
+  "subscribed": "Thank you! You are subscribed to our newsletter.",
+  "contactTitle": "Get in touch"
 }

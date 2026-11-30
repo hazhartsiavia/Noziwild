@@ -1,5 +1,6 @@
-/* Pied de page (Footer.jsx), même style que les sections de l'accueil :
-   carte vert forêt arrondie à la largeur des sections, DM Sans, titres de colonnes en or, boutons en pilule. */
+/* Pied de page (Footer.jsx), d'après le modèle Funway avec les couleurs et la police de l'accueil :
+   carte vert forêt arrondie, titre + lettre d'information, colonnes de liens, contact en grand,
+   grand nom Noziwild en bas à gauche, nuages très légers en fond. */
 
 .nzf {
   display: flex;
@@ -10,9 +11,11 @@
 }
 
 .nzf__box {
+  position: relative;
+  isolation: isolate;
   width: 90vw;
   overflow: hidden;
-  padding: clamp(32px, 4vw, 72px) clamp(24px, 4vw, 72px) 0;
+  padding: clamp(36px, 4.6vw, 90px) clamp(24px, 4.6vw, 90px) clamp(28px, 3.4vw, 64px);
   border-radius: 24px;
   background: #0c3e2e;
   color: #fff;
@@ -20,100 +23,91 @@
 
 @media (min-width: 1280px) { .nzf__box { width: 95vw; max-width: 95vw; } }
 
-/* ---------- haut : phrase + contact ---------- */
-
-.nzf__top {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: clamp(24px, 4vw, 80px);
+/* Nuages : grandes taches floues, à peine visibles */
+.nzf__cloud {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(213, 232, 226, .16), rgba(213, 232, 226, 0));
+  filter: blur(14px);
+  pointer-events: none;
 }
 
-.nzf__promise {
-  max-width: 18em;
-  margin: 0;
-  font-size: clamp(30px, 3vw, 56px);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -.5px;
-}
+.nzf__cloud--1 { left: 18%; top: 34%; width: 46%; height: 52%; }
+.nzf__cloud--2 { right: 2%; top: -6%; width: 40%; height: 48%; }
 
-.nzf__actions {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 16px;
-}
-
-.nzf__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 30px;
-  border-radius: 999px;
-  background: #C49849;
-  color: #fff;
-  font-size: 17px;
-  font-weight: 600;
-  transition: background .35s, transform .35s;
-}
-
-.nzf__btn svg { width: 18px; height: 18px; transition: transform .45s cubic-bezier(.76, 0, .24, 1); }
-.nzf__btn:hover { background: #a9813a; transform: translateY(-2px); }
-.nzf__btn:hover svg { transform: rotate(45deg); }
-
-.nzf__mail {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 18px;
-  color: rgba(255, 255, 255, .85);
-  transition: color .3s;
-}
-
-.nzf__mail svg { width: 18px; height: 18px; color: #E6C58A; }
-.nzf__mail:hover { color: #fff; }
-
-.nzf__rule {
-  display: block;
-  height: 1px;
-  margin: clamp(32px, 3.6vw, 64px) 0;
-  background: rgba(255, 255, 255, .14);
-}
-
-/* ---------- milieu : marque + colonnes ---------- */
+/* ---------- haut : titre + lettre, colonnes, contact ---------- */
 
 .nzf__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
-  gap: clamp(28px, 3vw, 60px);
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, .8fr)) minmax(0, 1.3fr);
+  gap: clamp(28px, 2.8vw, 56px);
 }
 
-.nzf__logo { display: inline-block; }
-.nzf__logo img { height: clamp(110px, 9vw, 150px); width: auto; }
-
-.nzf__tagline {
-  max-width: 24em;
-  margin: 22px 0 0;
-  font-size: 17px;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, .72);
+.nzf__title {
+  max-width: 15em;
+  margin: 0;
+  font-size: clamp(26px, 2.1vw, 38px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -.3px;
 }
+
+.nzf__news { margin-top: clamp(28px, 3.4vw, 64px); max-width: 500px; }
+
+.nzf__form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 26px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .14);
+  backdrop-filter: blur(6px);
+}
+
+.nzf__form input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+}
+
+.nzf__form input::placeholder { color: rgba(255, 255, 255, .75); }
+.nzf__form input:focus { outline: none; }
+.nzf__form:focus-within { box-shadow: 0 0 0 2px #E6C58A; }
+
+.nzf__form button {
+  flex: none;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: #C49849;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .3s, transform .3s;
+}
+
+.nzf__form button:hover { background: #a9813a; }
+.nzf__form button:disabled { opacity: .6; cursor: wait; }
+
+.nzf__msg { margin: 12px 0 0 26px; font-size: 15px; color: #BFE3D3; }
+.nzf__msg--error { color: #FFC9B9; }
 
 .nzf__col-title {
-  margin: 0 0 18px;
-  font-size: 14px;
+  margin: 4px 0 26px;
+  font-size: clamp(20px, 1.4vw, 24px);
   font-weight: 500;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: #E6C58A;
+  color: #fff;
 }
 
 .nzf__col ul {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -122,8 +116,8 @@
 /* Lien : un trait doré se dessine dessous au survol */
 .nzf__link {
   position: relative;
-  font-size: 17px;
-  color: rgba(255, 255, 255, .78);
+  font-size: 16px;
+  color: rgba(255, 255, 255, .72);
   transition: color .3s;
 }
 
@@ -143,21 +137,53 @@
 .nzf__link:hover { color: #fff; }
 .nzf__link:hover::after { transform: scaleX(1); }
 
+.nzf__contact { display: flex; flex-direction: column; align-items: flex-start; }
+
+.nzf__big {
+  margin-bottom: 14px;
+  font-size: clamp(18px, 1.35vw, 22px);
+  font-weight: 500;
+  color: #fff;
+  overflow-wrap: anywhere;
+  transition: color .3s;
+}
+
+.nzf__big:hover { color: #E6C58A; }
+
+.nzf__address {
+  max-width: 19em;
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, .72);
+}
+
 .nzf a:focus-visible,
 .nzf button:focus-visible { outline: 2px solid #E6C58A; outline-offset: 4px; border-radius: 4px; }
 
-/* ---------- bas : copyright + retour en haut ---------- */
+/* ---------- bas : grand nom + copyright ---------- */
 
 .nzf__bottom {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
-  font-size: 15px;
-  color: rgba(255, 255, 255, .65);
+  gap: 24px;
+  margin-top: clamp(40px, 5vw, 96px);
 }
 
-.nzf__bottom p { margin: 0; }
+.nzf__wordmark { display: block; width: min(34vw, 520px); }
+.nzf__wordmark img { display: block; width: 100%; height: auto; }
+
+.nzf__legal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, .7);
+}
+
+.nzf__legal p { margin: 0; }
 
 .nzf__top-btn {
   display: inline-flex;
@@ -181,26 +207,30 @@
 .nzf__top-btn svg { width: 16px; height: 16px; }
 .nzf__top-btn:hover span { background: #C49849; border-color: #C49849; transform: translateY(-3px); }
 
-.nzf__wordmark {
-  display: block;
-  width: 100%;
-  margin-top: clamp(24px, 3vw, 56px);
-  padding-bottom: clamp(20px, 2.4vw, 40px);
-  opacity: .08;
-  pointer-events: none;
-  user-select: none;
-}
+/* ---------- écrans moyens, tablette et téléphone ---------- */
 
-/* ---------- tablette et téléphone ---------- */
-
-@media (max-width: 1023px) {
-  .nzf__top { flex-direction: column; align-items: flex-start; }
-  .nzf__actions { align-items: flex-start; }
+@media (max-width: 1279px) {
   .nzf__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .nzf__brand { grid-column: 1 / -1; }
+  .nzf__lead { grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+  .nzf__news { margin-top: 0; flex: 0 1 480px; }
+  .nzf__contact { grid-column: 1 / -1; }
 }
 
-@media (max-width: 640px) {
-  .nzf__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .nzf__bottom { flex-direction: column-reverse; align-items: flex-start; }
+@media (max-width: 767px) {
+  .nzf__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .nzf__lead { display: block; }
+  .nzf__news { margin-top: 24px; }
+  .nzf__form { padding-left: 18px; }
+  .nzf__form input { font-size: 14px; }
+  .nzf__form button { padding: 12px 18px; font-size: 15px; }
+  .nzf__col-title { margin-bottom: 18px; }
+  .nzf__bottom { flex-direction: column; align-items: flex-start; }
+  .nzf__wordmark { width: 100%; }
+  .nzf__legal { align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nzf__link::after,
+  .nzf__top-btn span,
+  .nzf__form button { transition: none; }
 }

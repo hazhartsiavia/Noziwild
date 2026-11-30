@@ -1,22 +1,26 @@
-// Pied de page du site (toutes les pages), même style que les sections de l'accueil :
-//   haut    : phrase d'accroche, bouton « Demander un devis » et adresse e-mail
-//   milieu  : logo et présentation, puis trois colonnes de liens (Voyager, Services, Noziwild)
-//   bas     : copyright, « Retour en haut », et le grand nom Noziwild en filigrane
-// Libellés : locales/<langue>/footer.json (textes du pied de page) et nav.json (noms des pages, comme le menu).
-// Une page masquée dans l'admin disparaît de ses colonnes.
-import React from 'react'
-import { ArrowUp, ArrowUpRight, Mail } from 'lucide-react'
+// Pied de page du site (toutes les pages), d'après le modèle Funway, couleurs et police de l'accueil :
+//   haut : titre + inscription à la lettre d'information, trois colonnes de liens (Noziwild, Voyager, Services)
+//          et « Nous contacter » (e-mail, téléphone, adresse du siège)
+//   bas  : grand nom Noziwild à gauche, copyright et « Retour en haut » à droite
+// Libellés : locales/<langue>/footer.json (textes du pied de page), nav.json (noms des pages, comme le menu),
+// contact.json (adresse). Une page masquée dans l'admin disparaît de ses colonnes.
+import React, { useState } from 'react'
+import { ArrowUp } from 'lucide-react'
 import { Link } from '../i18n/router'
-import LogoPrincipal from '../assets/logo/principal-sur-vert.svg'
 import Wordmark from '../assets/logo/wordmark-blanc.svg'
 import { useT } from '../i18n/LanguageContext'
 import { useSitePages } from '../context/SitePagesContext'
-import { EMAIL } from '../contactInfo'
+import { subscribeNewsletter } from '../api'
+import { EMAIL, PHONE, PHONE_LINK } from '../contactInfo'
 import './footer.css'
 
-// Adresse e-mail de Noziwild : contactInfo.js
-
 // Colonnes : [clé du libellé dans nav.json, adresse] ; même ordre que le menu (Navbar.jsx)
+const COMPANY = [
+  ['about', '/about'],
+  ['destinations', '/destinations'],
+  ['blog', '/blog'],
+]
+
 const TRAVEL = [
   ['links.circuits', '/circuits'],
   ['links.excursions', '/excursions'],
@@ -36,18 +40,47 @@ const SERVICES = [
   ['links.tickets', '/ticket-reservation'],
 ]
 
-const COMPANY = [
-  ['about', '/about'],
-  ['destinations', '/destinations'],
-  ['blog', '/blog'],
-]
+// Inscription à la lettre d'information (même envoi que la page Guides)
+function Newsletter() {
+  const t = useT('footer')
+  const [status, setStatus] = useState('idle') // 'idle' | 'sending' | 'sent' | 'error'
+  const [error, setError] = useState('')
+
+  const submit = async (event) => {
+    event.preventDefault()
+    const form = event.currentTarget
+    const { email } = Object.fromEntries(new FormData(form))
+    setStatus('sending')
+    try {
+      await subscribeNewsletter(email)
+      setStatus('sent')
+      form.reset()
+    } catch (err) {
+      setError(err.message)
+      setStatus('error')
+    }
+  }
+
+  return (
+    <div className="nzf__news">
+      <form onSubmit={submit} className="nzf__form">
+        <label htmlFor="footer-email" className="sr-only">{t('emailLabel')}</label>
+        <input id="footer-email" name="email" type="email" required autoComplete="email" placeholder={t('emailPlaceholder')} />
+        <button type="submit" disabled={status === 'sending'}>{status === 'sending' ? t('sending') : t('subscribe')}</button>
+      </form>
+      {status === 'sent' && <p role="status" className="nzf__msg">{t('subscribed')}</p>}
+      {status === 'error' && <p role="alert" className="nzf__msg nzf__msg--error">{error}</p>}
+    </div>
+  )
+}
 
 const Footer = () => {
   const t = useT('footer')
   const nav = useT('nav')
+  const contact = useT('contact')
   const { isHidden } = useSitePages()
 
-  const column = (title, links) => {
+  const column = (title, links, extra) => {
     const visible = links.filter(([, to]) => !isHidden(to))
     if (!visible.length) return null
     return (
@@ -57,9 +90,7 @@ const Footer = () => {
           {visible.map(([key, to]) => (
             <li key={to}><Link to={to} className="nzf__link">{nav(key)}</Link></li>
           ))}
-          {links === COMPANY && !isHidden('/contact') && (
-            <li><Link to="/contact" className="nzf__link">{t('links.contact')}</Link></li>
-          )}
+          {extra}
         </ul>
       </nav>
     )
@@ -70,42 +101,41 @@ const Footer = () => {
   return (
     <footer className="nzf">
       <div className="nzf__box">
-        {/* Haut : phrase d'accroche et contact */}
-        <div className="nzf__top">
-          <p className="nzf__promise">{t('promise')}</p>
-          <div className="nzf__actions">
-            <Link to="/contact?type=quote" className="nzf__btn">{nav('quote')}<ArrowUpRight aria-hidden="true" /></Link>
-            <a href={`mailto:${EMAIL}`} className="nzf__mail"><Mail aria-hidden="true" />{EMAIL}</a>
-          </div>
-        </div>
+        {/* Nuages très légers en fond, comme le modèle */}
+        <span className="nzf__cloud nzf__cloud--1" aria-hidden="true" />
+        <span className="nzf__cloud nzf__cloud--2" aria-hidden="true" />
 
-        <span className="nzf__rule" aria-hidden="true" />
-
-        {/* Milieu : logo et présentation, puis les liens */}
         <div className="nzf__grid">
-          <div className="nzf__brand">
-            <Link to="/" aria-label={t('home')} className="nzf__logo">
-              <img src={LogoPrincipal} alt="" />
-            </Link>
-            <p className="nzf__tagline">{t('tagline')}</p>
+          <div className="nzf__lead">
+            <p className="nzf__title">{t('newsTitle')}</p>
+            <Newsletter />
           </div>
+
+          {column('Noziwild', COMPANY, !isHidden('/contact') && (
+            <li><Link to="/contact" className="nzf__link">{t('links.contact')}</Link></li>
+          ))}
           {column(nav('travel'), TRAVEL)}
           {column(nav('services'), SERVICES)}
-          {column('Noziwild', COMPANY)}
+
+          <div className="nzf__col nzf__contact">
+            <p className="nzf__col-title">{t('contactTitle')}</p>
+            <a href={`mailto:${EMAIL}`} className="nzf__big">{EMAIL}</a>
+            <a href={PHONE_LINK} className="nzf__big">{PHONE}</a>
+            <p className="nzf__address">{contact('address')}</p>
+          </div>
         </div>
 
-        <span className="nzf__rule" aria-hidden="true" />
-
-        {/* Bas : copyright et retour en haut */}
         <div className="nzf__bottom">
-          <p>© {new Date().getFullYear()} Noziwild · Madagascar</p>
-          <button type="button" onClick={toTop} className="nzf__top-btn">
-            {t('backToTop')}<span><ArrowUp aria-hidden="true" /></span>
-          </button>
+          <Link to="/" aria-label={t('home')} className="nzf__wordmark">
+            <img src={Wordmark} alt="" draggable="false" />
+          </Link>
+          <div className="nzf__legal">
+            <button type="button" onClick={toTop} className="nzf__top-btn">
+              {t('backToTop')}<span><ArrowUp aria-hidden="true" /></span>
+            </button>
+            <p>© {new Date().getFullYear()} Noziwild · Madagascar</p>
+          </div>
         </div>
-
-        {/* Grand nom en fond : les lettres du logo officiel, en blanc très léger */}
-        <img src={Wordmark} alt="" draggable="false" className="nzf__wordmark" />
       </div>
     </footer>
   )
