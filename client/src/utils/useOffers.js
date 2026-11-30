@@ -16,7 +16,7 @@ export function useOffers(kind) {
       .then(({ offers }) => {
         if (cancelled) return
         // Photos servies par l'API : adresse complète si l'API est sur un autre domaine
-        setState({ offers: offers.map((o) => ({ ...o, image: assetUrl(o.image) })), status: 'ready' })
+        setState({ offers: offers.map((o) => ({ ...o, image: assetUrl(o.image), ...(o.gallery && { gallery: o.gallery.map(assetUrl) }) })), status: 'ready' })
       })
       .catch(() => !cancelled && setState((s) => ({ ...s, status: 'error' })))
     return () => {

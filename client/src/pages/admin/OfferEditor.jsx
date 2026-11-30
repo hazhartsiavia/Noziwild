@@ -295,6 +295,18 @@ function OfferEditor() {
                 onChange={(list) => set('image')(list[0] || '')}
               />
             </div>
+            {config.gallery && (
+              <div className="mt-6">
+                <PhotoPicker
+                  label="More photos (detail page, optional)"
+                  hint={`Up to ${config.gallery} photos, shown under the description.`}
+                  photos={form.gallery || []}
+                  max={config.gallery}
+                  error={err('gallery')}
+                  onChange={set('gallery')}
+                />
+              </div>
+            )}
           </section>
         </div>
       </div>

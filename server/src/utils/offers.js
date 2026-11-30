@@ -22,14 +22,16 @@ const SEED_FILE = path.join(here, '..', '..', 'sql', 'offers.seed.json')
 //   textOptional / imageOptional : la description ou la photo peut rester vide
 //   optionalTexts : champs de `texts` qui peuvent rester vides
 //   optionalLists : listes de `lists` qui peuvent rester vides
+//   gallery : nombre max de photos en plus de la photo principale (facultatives, page de détail)
 //   video   : fichier vidéo envoyé depuis l'admin (obligatoire)
 //   noTranslations : le contenu est écrit dans une seule langue, pas de traductions
 export const KINDS = {
   activity: {
     price: true,
-    // description, highlights, included : facultatifs, affichés sur la page de détail de l'activité
-    texts: { type: 40, duration: 60, level: 40, group: 60, description: 2000 },
-    optionalTexts: ['description'],
+    // description, textes d'intro, points forts, inclus, galerie : facultatifs, page de détail de l'activité
+    texts: { type: 40, duration: 60, level: 40, group: 60, description: 2000, highlightsText: 500, includedText: 500 },
+    optionalTexts: ['description', 'highlightsText', 'includedText'],
+    gallery: 3,
     lists: { highlights: [8, 120], included: [8, 120] },
     optionalLists: ['highlights', 'included'],
     months: true,
@@ -166,6 +168,7 @@ export function toOffer(row, lang = 'en', includePrices = false) {
   if (kind.hours) offer.hours = details.hours
   if (kind.link) offer.link = details.link || ''
   if (kind.video) offer.video = details.video || ''
+  if (kind.gallery) offer.gallery = details.gallery || []
   if (!includePrices) {
     delete offer.priceNote
     delete offer.priceLabel
@@ -283,6 +286,13 @@ export function validateOffer(body, kindName) {
     const video = clean(body.video, 500) || ''
     if (!VIDEO_RE.test(video) || video.includes('..')) errors.video = 'A video is required (upload an MP4 or WebM file).'
     details.video = video
+  }
+
+  if (kind.gallery) {
+    const gallery = Array.isArray(body.gallery) ? body.gallery.map((src) => clean(src, 500)).filter(Boolean) : []
+    if (gallery.some((src) => !IMAGE_RE.test(src) || src.includes('..'))) errors.gallery = 'Invalid photo.'
+    if (gallery.length > kind.gallery) errors.gallery = `At most ${kind.gallery} photos.`
+    details.gallery = gallery.slice(0, kind.gallery)
   }
 
   data.translations = kind.noTranslations ? {} : validateTranslations(body.translations, kind, errors)

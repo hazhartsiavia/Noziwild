@@ -22,6 +22,8 @@ export const OFFER_KINDS = {
     singular: 'activity',
     page: '/activities',
     price: true,
+    // Photos en plus, sous la description de la page de détail (facultatif)
+    gallery: 3,
     fields: [
       { key: 'type', type: 'text', label: 'Type', placeholder: 'Land, Sea…' },
       { key: 'duration', type: 'text', label: 'Duration', placeholder: '3–5 h' },
@@ -30,10 +32,12 @@ export const OFFER_KINDS = {
       { key: 'months', type: 'months', label: 'Best time (table on the page)' },
       // Page de détail de l'activité (facultatif : chaque bloc n'apparaît que s'il est rempli)
       { key: 'description', type: 'text', rows: 6, label: 'Long description (detail page, optional)' },
+      { key: 'highlightsText', type: 'text', rows: 3, label: 'Highlights: intro text (detail page, optional)' },
       { key: 'highlights', type: 'list', label: 'Highlights (detail page, optional)', max: 8 },
+      { key: 'includedText', type: 'text', rows: 3, label: "What's included: intro text (detail page, optional)" },
       { key: 'included', type: 'list', label: "What's included (detail page, optional)", max: 8 },
     ],
-    empty: { type: 'Land', duration: '', level: 'Easy', group: '', months: [0, 0, 0, 1, 2, 2, 2, 2, 2, 2, 1, 0], description: '', highlights: [''], included: [''] },
+    empty: { type: 'Land', duration: '', level: 'Easy', group: '', months: [0, 0, 0, 1, 2, 2, 2, 2, 2, 2, 1, 0], description: '', highlightsText: '', highlights: [''], includedText: '', included: [''], gallery: [] },
   },
   excursion: {
     group: 'trips',
