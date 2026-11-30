@@ -13,8 +13,8 @@ import { Trans, useLanguage, useT } from '../i18n/LanguageContext'
 gsap.registerPlugin(ScrollTrigger)
 
 /* Mêmes valeurs que PlaceDetail */
-// Largeur du contenu comme le modèle : zone centrée d'environ 1 465 px
-const W = 'w-[90vw] max-w-[1465px]'
+// Largeur du contenu : zone centrée de 1 300 px au plus
+const W = 'w-[90vw] max-w-[1300px]'
 const GOLD = 'bg-[#C49849] hover:bg-[#a9813a]'
 const BTN = 'inline-flex items-center justify-center text-sm md:text-base font-medium px-6 py-3 rounded-full active:scale-95 transition'
 const H2 = 'text-2xl md:text-[28px] font-semibold leading-tight tracking-tight text-forest'
@@ -635,7 +635,7 @@ function CircuitDetail() {
 
           <div className="mt-6 md:mt-8 grid grid-cols-1 md:grid-cols-[368fr_525fr_368fr] gap-4 md:gap-5">
             {circuit.gallery.map((src, i) => (
-              <div key={i} className={`detail-photo relative h-64 md:h-[clamp(300px,25.5vw,490px)] overflow-hidden rounded-[10px] ${i > 0 ? 'hidden md:block' : ''}`}>
+              <div key={i} className={`detail-photo relative h-64 md:h-[clamp(300px,23vw,430px)] overflow-hidden rounded-[10px] ${i > 0 ? 'hidden md:block' : ''}`}>
                 <img src={assetUrl(src)} alt={i === 0 ? circuit.title : ''} className="gs-parallax absolute inset-x-0 -top-[15%] w-full h-[130%] object-cover" />
               </div>
             ))}
