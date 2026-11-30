@@ -91,7 +91,7 @@ function MultiField({ label, options, value, error, onChange }) {
 // Un champ propre au type d'offre (voir offerKinds.js)
 function KindField({ field, form, error, set }) {
   const value = form[field.key]
-  const wide = ['months', 'multi', 'list', 'link', 'video'].includes(field.type)
+  const wide = ['months', 'multi', 'list', 'link', 'video'].includes(field.type) || field.rows
   const className = wide ? 'sm:col-span-2' : ''
 
   if (field.type === 'months') return <div className={className}><MonthsField label={field.label} value={value} error={error} onChange={set} /></div>
@@ -115,6 +115,8 @@ function KindField({ field, form, error, set }) {
           <input {...props} type="number" min={0.5} max={24} step={0.5} value={value} onChange={(e) => set(e.target.value)} className={INPUT} />
         ) : field.type === 'number' ? (
           <input {...props} type="number" min={field.min} max={field.max} step={field.step} value={value ?? ''} onChange={(e) => set(e.target.value)} className={INPUT} />
+        ) : field.rows ? (
+          <textarea {...props} rows={field.rows} value={value ?? ''} onChange={(e) => set(e.target.value)} placeholder={field.placeholder} className={TEXTAREA} />
         ) : (
           <input {...props} value={value ?? ''} onChange={(e) => set(e.target.value)} placeholder={field.placeholder} className={INPUT} />
         )

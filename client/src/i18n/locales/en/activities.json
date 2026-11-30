@@ -44,5 +44,28 @@
   "ctaEyebrow": "Ready to explore?",
   "ctaTitle": "Book Your Next Adventure",
   "ctaText": "Tell us your dates and what you love. We build a day-by-day plan and send you a clear quote within one working day.",
-  "ctaButton": "Book An Activity"
+  "ctaButton": "Book An Activity",
+  "detail": {
+    "home": "Home",
+    "crumb": "Activities",
+    "description": "Description",
+    "highlights": "Highlights",
+    "included": "What's included",
+    "facts": {
+      "type": "Type",
+      "duration": "Duration",
+      "level": "Level",
+      "group": "Group"
+    },
+    "best": "Best time",
+    "ctaTitle": "Want to do this activity?",
+    "ctaText": "Tell us your dates: we add it to your trip and send you a free quote.",
+    "quote": "Get a quote",
+    "more": "Other activities",
+    "all": "All activities",
+    "notFound": "This activity could not be found.",
+    "back": "See all activities",
+    "from": "From",
+    "perPerson": "per person"
+  }
 }

@@ -15,6 +15,7 @@ import FoodDining from "./pages/FoodDining";
 import Ticketreservations from "./pages/Ticketsreservations";
 import Circuits from "./pages/Circuits";
 import CircuitDetail from "./pages/CircuitDetail";
+import ActivityDetail from "./pages/ActivityDetail";
 import LongStay from "./pages/LongStay";
 import Destinations from "./pages/Destinations";
 import DestinationDetail from "./pages/DestinationDetail";
@@ -56,6 +57,7 @@ const publicRoutes = (
     <Route path="accommodation" element={<Hebergement />} />
     <Route path="guides" element={<Guides />} />
     <Route path="activities" element={<Activities/>}/>
+    <Route path="activities/:slug" element={<ActivityDetail />} />
     <Route path="equipment-rentals" element={<EquipmentRentals />} />
     <Route path="photography" element={<Photography />} />
     <Route path="food-dining" element={<FoodDining/>} />

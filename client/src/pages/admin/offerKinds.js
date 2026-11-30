@@ -28,8 +28,12 @@ export const OFFER_KINDS = {
       { key: 'level', type: 'text', label: 'Level', placeholder: 'Easy' },
       { key: 'group', type: 'text', label: 'Group size', placeholder: '2–8' },
       { key: 'months', type: 'months', label: 'Best time (table on the page)' },
+      // Page de détail de l'activité (facultatif : chaque bloc n'apparaît que s'il est rempli)
+      { key: 'description', type: 'text', rows: 6, label: 'Long description (detail page, optional)' },
+      { key: 'highlights', type: 'list', label: 'Highlights (detail page, optional)', max: 8 },
+      { key: 'included', type: 'list', label: "What's included (detail page, optional)", max: 8 },
     ],
-    empty: { type: 'Land', duration: '', level: 'Easy', group: '', months: [0, 0, 0, 1, 2, 2, 2, 2, 2, 2, 1, 0] },
+    empty: { type: 'Land', duration: '', level: 'Easy', group: '', months: [0, 0, 0, 1, 2, 2, 2, 2, 2, 2, 1, 0], description: '', highlights: [''], included: [''] },
   },
   excursion: {
     group: 'trips',

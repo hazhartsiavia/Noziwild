@@ -21,12 +21,17 @@ const SEED_FILE = path.join(here, '..', '..', 'sql', 'offers.seed.json')
 //   numbers : nombres { champ: [min, max, pas] } (note sur 5, années d'expérience)
 //   textOptional / imageOptional : la description ou la photo peut rester vide
 //   optionalTexts : champs de `texts` qui peuvent rester vides
+//   optionalLists : listes de `lists` qui peuvent rester vides
 //   video   : fichier vidéo envoyé depuis l'admin (obligatoire)
 //   noTranslations : le contenu est écrit dans une seule langue, pas de traductions
 export const KINDS = {
   activity: {
     price: true,
-    texts: { type: 40, duration: 60, level: 40, group: 60 },
+    // description, highlights, included : facultatifs, affichés sur la page de détail de l'activité
+    texts: { type: 40, duration: 60, level: 40, group: 60, description: 2000 },
+    optionalTexts: ['description'],
+    lists: { highlights: [8, 120], included: [8, 120] },
+    optionalLists: ['highlights', 'included'],
     months: true,
   },
   excursion: {
@@ -226,7 +231,7 @@ export function validateOffer(body, kindName) {
 
   for (const [key, [max, maxLength]] of Object.entries(kind.lists || {})) {
     const list = Array.isArray(body[key]) ? body[key].map((item) => clean(item, maxLength)).filter(Boolean) : []
-    if (!list.length) errors[key] = 'At least one line.'
+    if (!list.length && !kind.optionalLists?.includes(key)) errors[key] = 'At least one line.'
     if (list.length > max) errors[key] = `At most ${max} lines.`
     details[key] = list.slice(0, max)
   }

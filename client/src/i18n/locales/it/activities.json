@@ -44,5 +44,28 @@
   "ctaEyebrow": "Pronto a esplorare?",
   "ctaTitle": "Prenota la tua prossima avventura",
   "ctaText": "Dicci le date e cosa ami. Costruiamo un programma giorno per giorno e ti inviamo un preventivo chiaro entro un giorno lavorativo.",
-  "ctaButton": "Prenota un'attività"
+  "ctaButton": "Prenota un'attività",
+  "detail": {
+    "home": "Home",
+    "crumb": "Attività",
+    "description": "Descrizione",
+    "highlights": "Punti salienti",
+    "included": "Cosa è incluso",
+    "facts": {
+      "type": "Tipo",
+      "duration": "Durata",
+      "level": "Livello",
+      "group": "Gruppo"
+    },
+    "best": "Periodo migliore",
+    "ctaTitle": "Vuoi fare questa attività?",
+    "ctaText": "Indicaci le tue date: la aggiungiamo al tuo viaggio e ti inviamo un preventivo gratuito.",
+    "quote": "Richiedi un preventivo",
+    "more": "Altre attività",
+    "all": "Tutte le attività",
+    "notFound": "Attività non trovata.",
+    "back": "Vedi tutte le attività",
+    "from": "A partire da",
+    "perPerson": "a persona"
+  }
 }

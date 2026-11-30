@@ -16,7 +16,8 @@ import AddToTrip from '../components/AddToTrip'
 import { useLanguage, useT } from '../i18n/LanguageContext'
 import { monthName } from '../utils/format'
 import { useOffers } from '../utils/useOffers'
-import { A } from '../i18n/router'
+import { A, Link } from '../i18n/router'
+import { activityPath } from '../utils/activityPath'
 import './activities.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -47,7 +48,7 @@ const Svg = ({ children, className = "w-4 h-4" }) => (
 /* -------------------------- Composants --------------------------- */
 
 // Toutes les activités (admin > Offers > Activities), d'après le modèle Funway : cartes blanches façon
-// polaroïd (photo carrée, nom centré), 4 colonnes alignées, affichées tout de suite à leur place (activities.css)
+// polaroïd (photo carrée, nom centré), chacune mène à sa page de détail (ActivityDetail.jsx), 4 colonnes alignées, affichées tout de suite à leur place (activities.css)
 function ActivityGrid({ list, status }) {
   const t = useT('activities')
   return (
@@ -57,17 +58,17 @@ function ActivityGrid({ list, status }) {
       <ul className="nzac__grid">
         {list.map((a) => (
           <li key={a.id} className="nzac__item">
-            <article className="nzac__card">
+            <Link to={activityPath(a)} className="nzac__card block">
               <div className="nzac__photo">
                 <img src={a.image} alt="" loading="lazy" />
                 <AddToTrip
                   variant="icon"
                   className="nzac__add"
-                  item={{ kind: 'activity', ref: String(a.id), title: a.title, image: a.image, link: '/activities', details: [a.duration, a.level].filter(Boolean).join(' · '), price: a.price, unit: 'person' }}
+                  item={{ kind: 'activity', ref: String(a.id), title: a.title, image: a.image, link: activityPath(a), details: [a.duration, a.level].filter(Boolean).join(' · '), price: a.price, unit: 'person' }}
                 />
               </div>
               <h3 className="nzac__name">{a.title}</h3>
-            </article>
+            </Link>
           </li>
         ))}
       </ul>

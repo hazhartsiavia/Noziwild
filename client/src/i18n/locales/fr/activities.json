@@ -44,5 +44,28 @@
   "ctaEyebrow": "Prêt à explorer ?",
   "ctaTitle": "Réservez votre prochaine aventure",
   "ctaText": "Indiquez-nous vos dates et ce que vous aimez. Nous construisons un programme jour par jour et vous envoyons un devis clair sous un jour ouvré.",
-  "ctaButton": "Réserver une activité"
+  "ctaButton": "Réserver une activité",
+  "detail": {
+    "home": "Accueil",
+    "crumb": "Activités",
+    "description": "Description",
+    "highlights": "Points forts",
+    "included": "Ce qui est inclus",
+    "facts": {
+      "type": "Type",
+      "duration": "Durée",
+      "level": "Niveau",
+      "group": "Groupe"
+    },
+    "best": "Meilleure période",
+    "ctaTitle": "Envie de faire cette activité ?",
+    "ctaText": "Dites-nous vos dates : nous l'ajoutons à votre voyage et vous envoyons un devis gratuit.",
+    "quote": "Demander un devis",
+    "more": "Autres activités",
+    "all": "Toutes les activités",
+    "notFound": "Cette activité est introuvable.",
+    "back": "Voir toutes les activités",
+    "from": "À partir de",
+    "perPerson": "par personne"
+  }
 }

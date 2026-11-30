@@ -44,5 +44,28 @@
   "ctaEyebrow": "¿Listo para explorar?",
   "ctaTitle": "Reserve su próxima aventura",
   "ctaText": "Cuéntenos sus fechas y lo que le gusta. Preparamos un plan día a día y le enviamos un presupuesto claro en un día laborable.",
-  "ctaButton": "Reservar una actividad"
+  "ctaButton": "Reservar una actividad",
+  "detail": {
+    "home": "Inicio",
+    "crumb": "Actividades",
+    "description": "Descripción",
+    "highlights": "Lo más destacado",
+    "included": "Qué incluye",
+    "facts": {
+      "type": "Tipo",
+      "duration": "Duración",
+      "level": "Nivel",
+      "group": "Grupo"
+    },
+    "best": "Mejor época",
+    "ctaTitle": "¿Te apetece esta actividad?",
+    "ctaText": "Dinos tus fechas: la añadimos a tu viaje y te enviamos un presupuesto gratuito.",
+    "quote": "Pedir presupuesto",
+    "more": "Otras actividades",
+    "all": "Todas las actividades",
+    "notFound": "No se ha encontrado esta actividad.",
+    "back": "Ver todas las actividades",
+    "from": "Desde",
+    "perPerson": "por persona"
+  }
 }

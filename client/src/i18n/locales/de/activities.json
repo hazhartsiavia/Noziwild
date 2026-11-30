@@ -44,5 +44,28 @@
   "ctaEyebrow": "Bereit zum Entdecken?",
   "ctaTitle": "Buchen Sie Ihr nächstes Abenteuer",
   "ctaText": "Nennen Sie uns Ihre Daten und was Sie lieben. Wir erstellen einen Plan Tag für Tag und schicken Ihnen innerhalb eines Werktags ein klares Angebot.",
-  "ctaButton": "Eine Aktivität buchen"
+  "ctaButton": "Eine Aktivität buchen",
+  "detail": {
+    "home": "Startseite",
+    "crumb": "Aktivitäten",
+    "description": "Beschreibung",
+    "highlights": "Highlights",
+    "included": "Inklusive",
+    "facts": {
+      "type": "Art",
+      "duration": "Dauer",
+      "level": "Niveau",
+      "group": "Gruppe"
+    },
+    "best": "Beste Reisezeit",
+    "ctaTitle": "Lust auf diese Aktivität?",
+    "ctaText": "Nennen Sie uns Ihre Daten: Wir fügen sie Ihrer Reise hinzu und senden Ihnen ein kostenloses Angebot.",
+    "quote": "Angebot anfragen",
+    "more": "Weitere Aktivitäten",
+    "all": "Alle Aktivitäten",
+    "notFound": "Diese Aktivität wurde nicht gefunden.",
+    "back": "Alle Aktivitäten ansehen",
+    "from": "Ab",
+    "perPerson": "pro Person"
+  }
 }
