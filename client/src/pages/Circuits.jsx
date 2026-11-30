@@ -104,6 +104,19 @@ function Circuits() {
   ]
 
   const introRef = useRef(null)
+  // Trait doré sous l'onglet actif : il glisse d'un onglet à l'autre
+  const tabsRef = useRef(null)
+  const [ink, setInk] = useState({ opacity: 0 })
+  useLayoutEffect(() => {
+    const place = () => {
+      const active = tabsRef.current?.querySelector('.nzct__tab.is-active')
+      if (!active) return
+      setInk({ left: active.offsetLeft, width: active.offsetWidth, opacity: 1 })
+    }
+    place()
+    window.addEventListener('resize', place)
+    return () => window.removeEventListener('resize', place)
+  }, [region, circuits.length])
   const gridRef = useRef(null)
   const highlightsRef = useRef(null)
 
@@ -111,26 +124,21 @@ function Circuits() {
 
   /* Onglets : ils montent en cascade à l'arrivée */
   useGsap(introRef, () => {
-    reveal('.nzct__tab', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out', stagger: 0.06, scrollTrigger: { trigger: introRef.current, start: 'top 90%', once: true } })
+    reveal('.nzct__tab', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.07, scrollTrigger: { trigger: introRef.current, start: 'top 90%', once: true } })
   })
 
-  /* Cartes : entrée par lots au scroll, direction selon la colonne,
-     puis pastille « jours » qui rebondit. Rejoué à chaque changement de filtre. */
+  /* Cartes (animations douces) : montée en fondu par lots, photo qui se dézoome lentement.
+     Rejoué à chaque changement d'onglet. */
   useGsap(gridRef, () => {
     const cards = gsap.utils.toArray('.nzct__card')
     if (!cards.length) return
-    const dirs = [-40, 0, 0, 40]
-    gsap.set(cards, { opacity: 0, y: 60, x: (i) => dirs[i % 4], transition: 'none' })
-
+    gsap.set(cards, { opacity: 0, y: 50, transition: 'none' })
     ScrollTrigger.batch(cards, {
-      start: 'top 90%',
+      start: 'top 92%',
       once: true,
       onEnter: (batch) => {
-        gsap.to(batch, { opacity: 1, x: 0, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12, clearProps: 'all' })
-        gsap.from(
-          batch.map((c) => c.querySelector('.nzct__badge')),
-          { scale: 0, rotate: -12, duration: 0.6, ease: 'back.out(3)', delay: 0.35, stagger: 0.12, clearProps: 'all' }
-        )
+        gsap.to(batch, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.09, clearProps: 'all' })
+        gsap.fromTo(batch.map((c) => c.querySelector('.nzct__photo img')), { scale: 1.18 }, { scale: 1, duration: 1.8, ease: 'expo.out', stagger: 0.09, clearProps: 'transform' })
       },
     })
   }, [region, circuits])
@@ -167,7 +175,8 @@ function Circuits() {
           {/* Onglets des régions, d'après le modèle : trait et point sous chaque onglet, doré pour l'actif */}
           <div ref={introRef}>
             <h2 className="sr-only">{t('heading')}</h2>
-            <div className="nzct__tabs" role="tablist" aria-label={t('region')}>
+            <div ref={tabsRef} className="nzct__tabs" role="tablist" aria-label={t('region')}>
+              <span aria-hidden="true" className="nzct__ink" style={ink} />
               {regions.map((r) => (
                 <button key={r} type="button" role="tab" aria-selected={region === r} onClick={() => setRegion(r)} className={`nzct__tab${region === r ? ' is-active' : ''}`}>
                   {r === 'All' ? t('allTab') : regionLabel(r)}

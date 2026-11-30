@@ -180,7 +180,7 @@ function Itinerary({ circuit }) {
     const thumbs = root.current?.querySelectorAll(`#day-panel-${index} li`)
     if (!thumbs?.length) return
     gsap.fromTo(thumbs, { y: 24, opacity: 0, scale: 0.92 }, {
-      y: 0, opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(1.6)', stagger: 0.08, delay: 0.12, clearProps: 'all',
+      y: 0, opacity: 1, scale: 1, duration: 0.9, ease: 'expo.out', stagger: 0.07, delay: 0.1, clearProps: 'all',
     })
   }, [open])
 
@@ -193,25 +193,21 @@ function Itinerary({ circuit }) {
     })
 
     gsap.utils.toArray('.route-step').forEach((step) => {
-      // Carte du jour : glisse depuis la gauche
-      reveal(step.querySelector('.route-card'), { x: -40, opacity: 0 }, {
-        x: 0, opacity: 1, duration: 0.7, ease: 'power3.out', scrollTrigger: once(step, 'top 88%'),
+      // Ligne du jour : monte en fondu
+      reveal(step.querySelector('.route-card'), { y: 24, opacity: 0 }, {
+        y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', scrollTrigger: once(step, 'top 90%'),
       })
-      // Pastille "Day X" : petit rebond
-      reveal(step.querySelector('.route-pill'), { scale: 0.4, opacity: 0 }, {
-        scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(2.5)', delay: 0.2, scrollTrigger: once(step, 'top 88%'),
-      })
-      // Point sur la frise : s'allume quand la ligne dorée l'atteint
-      gsap.fromTo(step.querySelector('.route-dot'), { scale: 0.5 }, {
-        scale: 1.35, ease: 'back.out(3)', duration: 0.4,
+      // Point sur la frise : grossit doucement quand la ligne dorée l'atteint
+      gsap.fromTo(step.querySelector('.route-dot'), { scale: 0.6 }, {
+        scale: 1.25, ease: 'power2.out', duration: 0.6,
         scrollTrigger: { trigger: step, start: 'top 60%', toggleActions: 'play none none reverse' },
       })
     })
 
-    // Départ et arrivée : les pastilles sombres tournent en entrant
+    // Départ et arrivée : les pastilles dorées apparaissent en fondu
     gsap.utils.toArray('.route-end').forEach((end) => {
-      reveal(end, { scale: 0, rotate: -120 }, {
-        scale: 1, rotate: 0, duration: 0.8, ease: 'back.out(2)', scrollTrigger: once(end, 'top 90%'),
+      reveal(end, { scale: 0.7, opacity: 0 }, {
+        scale: 1, opacity: 1, duration: 1, ease: 'expo.out', scrollTrigger: once(end, 'top 90%'),
       })
     })
   }, [circuit.slug])
@@ -491,12 +487,16 @@ function CircuitDetail() {
     return () => clearTimeout(refresh)
   }, [loadedSlug])
 
-  // En-tête : titre puis galerie qui monte en cascade
+  // En-tête (animations douces) : fil d'Ariane, titre et infos montent en fondu,
+  // puis les photos se dévoilent de bas en haut avec un léger dézoom
   useGsap(header, () => {
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'all' } })
-    tl.fromTo('.detail-title', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 })
-      .fromTo('.detail-meta', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, '-=0.4')
-      .fromTo('.detail-photo', { y: 50, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.9, stagger: 0.12 }, '-=0.3')
+    const ease = 'expo.out'
+    gsap.timeline({ defaults: { ease, clearProps: 'all' } })
+      .fromTo('nav[aria-label="Breadcrumb"]', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 1 })
+      .fromTo('.detail-title', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.3 }, 0.08)
+      .fromTo('.detail-meta', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1 }, 0.25)
+      .fromTo('.detail-photo', { clipPath: 'inset(100% 0% 0% 0% round 10px)' }, { clipPath: 'inset(0% 0% 0% 0% round 10px)', duration: 1.5, stagger: 0.12 }, 0.3)
+      .fromTo('.detail-photo img', { scale: 1.2 }, { scale: 1, duration: 1.8, stagger: 0.12, clearProps: 'scale' }, 0.3)
 
     // Parallaxe : chaque photo glisse dans son cadre, celle du milieu plus vite
     gsap.utils.toArray('.gs-parallax').forEach((img, i) => {
@@ -510,54 +510,35 @@ function CircuitDetail() {
 
   // Contenu : titres en rideau, caractéristiques, textes, puces, cartes inclus/exclus, encadré final
   useGsap(content, () => {
-    gsap.utils.toArray('.gs-title').forEach((title) => {
-      reveal(title, { clipPath: 'inset(-10% 0% 110% 0%)', y: 40 }, {
-        clipPath: 'inset(-10% 0% -10% 0%)', y: 0, duration: 1, ease: 'expo.out', scrollTrigger: once(title, 'top 88%'),
-      })
-    })
+    const ease = 'expo.out'
+    const up = (targets, trigger, extra = {}) =>
+      reveal(targets, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease, scrollTrigger: once(trigger, 'top 88%'), ...extra })
 
-    const meta = gsap.utils.toArray('.gs-meta > li')
-    reveal(meta, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.1, scrollTrigger: once('.gs-meta') })
-    reveal('.gs-meta svg', { rotate: -90, scale: 0 }, { rotate: 0, scale: 1, duration: 0.8, ease: 'back.out(2.2)', stagger: 0.1, delay: 0.15, scrollTrigger: once('.gs-meta') })
+    // Titres, textes, infos, puces, listes inclus / non inclus, encadré final : montée douce en cascade
+    gsap.utils.toArray('.gs-title').forEach((title) => up(title, title))
+    up('.gs-meta > li', '.gs-meta', { stagger: 0.08 })
+    gsap.utils.toArray('.gs-text').forEach((text) => up(text, text))
+    up('.gs-bullets > li', '.gs-bullets', { stagger: 0.07 })
+    gsap.utils.toArray('.gs-incl').forEach((block) => up(block.querySelectorAll('h3, li'), block, { stagger: 0.05 }))
+    up('.gs-know', '.gs-know')
+    up('.gs-know > *', '.gs-know', { stagger: 0.1, delay: 0.15 })
 
-    gsap.utils.toArray('.gs-text').forEach((text) => {
-      reveal(text, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out', scrollTrigger: once(text, 'top 90%') })
-    })
-
-    reveal('.gs-bullets > li', { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: 'power3.out', stagger: 0.09, scrollTrigger: once('.gs-bullets') })
-    reveal('.gs-bullets > li > span', { scale: 0 }, { scale: 1, duration: 0.5, ease: 'back.out(4)', stagger: 0.09, delay: 0.2, scrollTrigger: once('.gs-bullets') })
-
-    // Inclus / exclus : chaque carte arrive de son côté, puis les coches se dessinent
-    gsap.utils.toArray('.gs-incl').forEach((card, i) => {
-      const st = once(card, 'top 85%')
-      reveal(card, { x: i === 0 ? -60 : 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: 'power3.out', scrollTrigger: st })
-      reveal(card.querySelectorAll('li'), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out', stagger: 0.06, delay: 0.35, scrollTrigger: st })
-      const paths = card.querySelectorAll('li svg path')
-      gsap.fromTo(paths,
-        { strokeDasharray: (_, el) => el.getTotalLength(), strokeDashoffset: (_, el) => el.getTotalLength() },
-        { strokeDashoffset: 0, duration: 0.5, ease: 'power2.inOut', stagger: 0.06, delay: 0.5, clearProps: 'strokeDasharray,strokeDashoffset', scrollTrigger: st })
-    })
-
-    const know = once('.gs-know', 'top 85%')
-    reveal('.gs-know', { scale: 0.92, opacity: 0, y: 40 }, { scale: 1, opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: know })
-    reveal('.gs-know > *', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out', stagger: 0.12, delay: 0.3, scrollTrigger: know })
-
-    // Carte de réservation : arrive par la droite
-    reveal('.booking-card', { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: 'power3.out', scrollTrigger: once('.booking-card', 'top 90%') })
+    // Carte de réservation : monte doucement avec le contenu
+    reveal('.booking-card', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.3, ease, scrollTrigger: once('.booking-card', 'top 92%') })
   }, [loadedSlug, lang])
 
   // Autres circuits : arrivée par lots, photo qui se dézoome
   useGsap(more, () => {
-    reveal('.gs-title', { clipPath: 'inset(-10% 0% 110% 0%)', y: 40 }, {
-      clipPath: 'inset(-10% 0% -10% 0%)', y: 0, duration: 1, ease: 'expo.out', scrollTrigger: once(more.current, 'top 85%'),
+    reveal('.gs-title', { y: 36, opacity: 0 }, {
+      y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', scrollTrigger: once(more.current, 'top 85%'),
     })
     const cards = gsap.utils.toArray('.gs-related')
-    gsap.set(cards, { y: 80, opacity: 0, rotate: 2 })
+    gsap.set(cards, { y: 50, opacity: 0 })
     ScrollTrigger.batch(cards, {
       start: 'top 90%',
       once: true,
       onEnter: (batch) => {
-        gsap.to(batch, { y: 0, opacity: 1, rotate: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12, clearProps: 'all' })
+        gsap.to(batch, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', stagger: 0.1, clearProps: 'all' })
         gsap.fromTo(batch.map((c) => c.querySelector('img')), { scale: 1.3 }, { scale: 1, duration: 1.4, ease: 'power2.out', stagger: 0.12, clearProps: 'transform' })
       },
     })

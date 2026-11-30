@@ -37,7 +37,7 @@
   font-size: clamp(15px, 1.1vw, 18px);
   font-weight: 500;
   cursor: pointer;
-  transition: color .3s, border-color .3s;
+  transition: color .3s;
 }
 
 /* point posé sur le trait, au milieu de chaque onglet */
@@ -51,11 +51,22 @@
   border-radius: 50%;
   background: #C49849;
   transform: translateX(-50%);
-  transition: transform .3s;
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1);
 }
 
 .nzct__tab:hover { color: #C49849; }
-.nzct__tab.is-active { border-bottom-color: #C49849; }
+
+/* Trait doré sous l'onglet actif : glisse doucement d'un onglet à l'autre (Circuits.jsx) */
+.nzct__ink {
+  position: absolute;
+  bottom: -1px;
+  z-index: 0;
+  height: 2px;
+  background: #C49849;
+  transition: left .6s cubic-bezier(.22, 1, .36, 1), width .6s cubic-bezier(.22, 1, .36, 1), opacity .3s;
+  pointer-events: none;
+}
+
 .nzct__tab.is-active::after { transform: translateX(-50%) scale(1.25); }
 .nzct__tab:focus-visible { outline: 2px solid #C49849; outline-offset: 4px; border-radius: 6px; }
 
@@ -167,6 +178,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .nzct__ink,
   .nzct__card,
   .nzct__photo img,
   .nzct__foot svg { transition: none; }
