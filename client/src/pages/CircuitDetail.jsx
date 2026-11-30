@@ -127,10 +127,10 @@ function Lightbox({ photos, index, title, onClose, onMove }) {
 function Endpoint({ icon, label, place }) {
   return (
     <li className="relative pl-14 md:pl-16">
-      <span className="route-end absolute left-0 top-0 z-10 flex w-10 h-10 md:w-12 md:h-12 items-center justify-center rounded-full bg-[#074636] text-white">
-        <Icon name={icon} className="w-5 h-5 md:w-6 md:h-6" />
+      <span className="route-end absolute left-0 top-3 z-10 flex w-9 h-9 items-center justify-center rounded-full bg-[#C49849] text-white">
+        <Icon name={icon} className="w-[18px] h-[18px]" />
       </span>
-      <p className="pt-2 md:pt-3 text-base md:text-lg text-slate-800">
+      <p className="py-4 md:py-5 border-b border-[rgba(12,62,46,.15)] text-lg md:text-[22px] text-forest">
         <span className="font-medium">{label}</span> {place}
       </p>
     </li>
@@ -231,39 +231,39 @@ function Itinerary({ circuit }) {
 
       <div className="relative mt-8">
         {/* Piste pointillée qui relie les étapes, et par-dessus la progression dorée qui suit le défilement */}
-        <span aria-hidden="true" className="route-track absolute left-5 md:left-6 top-6 bottom-6 -translate-x-1/2 border-l-2 border-dashed border-slate-300">
+        <span aria-hidden="true" className="route-track absolute left-[18px] top-8 bottom-8 -translate-x-1/2 border-l border-dashed border-[#C49849]/60">
           <span className="route-progress absolute -left-0.5 top-0 w-0.5 bg-[#C49849]" style={{ height: '100%' }}>
             <span className="absolute left-1/2 bottom-0 -translate-x-1/2 translate-y-1/2 w-3.5 h-3.5 rounded-full bg-[#C49849] ring-4 ring-[#C49849]/25" />
           </span>
         </span>
 
-        <ol className="relative flex flex-col gap-4">
-          <Endpoint icon="flag" label={t('start')} place={circuit.start} />
+        <ol className="relative flex flex-col">
+          <Endpoint icon="pin" label={t('start')} place={circuit.start} />
 
           {circuit.itinerary.map((step, i) => {
             const isOpen = open.has(i)
             const panelId = `day-panel-${i}`
             return (
               <li key={step.day} className="route-step relative pl-14 md:pl-16">
-                <span aria-hidden="true" className={`route-dot absolute left-5 md:left-6 top-6 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-4 border-[#D5E8E2] transition-colors ${isOpen ? 'bg-[#C49849]' : 'bg-slate-400'}`} />
-                <div className="route-card rounded-3xl bg-white">
+                <span aria-hidden="true" className={`route-dot absolute left-[18px] top-[34px] md:top-[38px] -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full border-2 border-[#C49849] transition-colors ${isOpen ? 'bg-[#C49849]' : 'bg-[#D5E8E2]'}`} />
+                <div className="route-card border-b border-[rgba(12,62,46,.15)]">
                   <h3>
                     <button
                       type="button"
                       onClick={() => toggle(i)}
                       aria-expanded={isOpen}
                       aria-controls={panelId}
-                      className="flex w-full items-center gap-4 rounded-3xl px-5 py-4 md:px-6 md:py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-700"
+                      className="flex w-full items-center gap-4 py-5 md:py-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C49849] rounded-md"
                     >
-                      <span className="route-pill shrink-0 rounded-full bg-[#D5E8E2] px-3 py-1 text-xs md:text-sm font-medium text-slate-800">{step.day}</span>
-                      <span className="flex-1 text-base md:text-lg font-medium text-slate-900">{step.title}</span>
-                      <Icon name="chevron" className={`w-5 h-5 shrink-0 text-slate-500 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+                      <span className="route-pill shrink-0 text-sm md:text-base font-medium text-[#a9813a]">{step.day}</span>
+                      <span className="flex-1 text-lg md:text-[22px] text-forest">{step.title}</span>
+                      <Icon name="chevron" className={`w-5 h-5 shrink-0 text-forest transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
                     </button>
                   </h3>
                   {/* grid-rows 0fr -> 1fr : ouverture fluide sans connaître la hauteur */}
                   <div id={panelId} className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
                     <div className="overflow-hidden" inert={!isOpen}>
-                      <div className="px-5 pb-5 md:px-6 md:pb-6">
+                      <div className="pb-6">
                         <p className="text-sm md:text-base text-slate-700 leading-relaxed">{step.text}</p>
                         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-600">
                           {step.stay && <span className="flex items-center gap-2"><Icon name="bed" className="w-4 h-4 text-[#a9813a]" />{t('nightIn', { place: step.stay })}</span>}
@@ -296,7 +296,7 @@ function Itinerary({ circuit }) {
             )
           })}
 
-          <Endpoint icon="pin" label={t('end')} place={circuit.end} />
+          <Endpoint icon="flag" label={t('end')} place={circuit.end} />
         </ol>
       </div>
 
