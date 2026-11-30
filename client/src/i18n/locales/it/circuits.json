@@ -8,6 +8,7 @@
   "region": "Regione",
   "duration": "Durata",
   "all": "Tutte",
+  "allTab": "Tutti i tour",
   "regions": {
     "North": "Nord",
     "Highlands": "Altopiani",
@@ -21,6 +22,7 @@
     "13 giorni o più"
   ],
   "days": "{count} giorni",
+  "view": "Vedi il tour",
   "loading": "Caricamento dei tour",
   "loadError": "Non è stato possibile caricare i tour. Riprova tra un momento.",
   "reload": "Ricarica",

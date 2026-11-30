@@ -8,6 +8,7 @@
   "region": "Région",
   "duration": "Durée",
   "all": "Toutes",
+  "allTab": "Tous les circuits",
   "regions": {
     "North": "Nord",
     "Highlands": "Hautes Terres",
@@ -21,6 +22,7 @@
     "13 jours ou plus"
   ],
   "days": "{count} jours",
+  "view": "Voir le circuit",
   "loading": "Chargement des circuits",
   "loadError": "Les circuits n'ont pas pu être chargés. Réessayez dans un instant.",
   "reload": "Recharger",

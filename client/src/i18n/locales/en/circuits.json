@@ -8,6 +8,7 @@
   "region": "Region",
   "duration": "Duration",
   "all": "All",
+  "allTab": "All tours",
   "regions": {
     "North": "North",
     "Highlands": "Highlands",
@@ -21,6 +22,7 @@
     "13 days or more"
   ],
   "days": "{count} days",
+  "view": "View the tour",
   "loading": "Loading circuits",
   "loadError": "The circuits could not be loaded. Please try again in a moment.",
   "reload": "Reload",

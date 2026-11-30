@@ -8,6 +8,7 @@
   "region": "Región",
   "duration": "Duración",
   "all": "Todas",
+  "allTab": "Todos los circuitos",
   "regions": {
     "North": "Norte",
     "Highlands": "Tierras Altas",
@@ -21,6 +22,7 @@
     "13 días o más"
   ],
   "days": "{count} días",
+  "view": "Ver el circuito",
   "loading": "Cargando los circuitos",
   "loadError": "No se han podido cargar los circuitos. Inténtelo de nuevo en un momento.",
   "reload": "Recargar",

@@ -2,39 +2,25 @@ import React, { useEffect, useState, useRef, useLayoutEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Link, A } from '../i18n/router'
-import NosyIranja from '../assets/images/NosyIranja.jpg'
-import Ambanja from '../assets/images/Ambanja.jpg'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-import { CARD, CARD_BADGE, CARD_BODY, CARD_IMG, CARD_MEDIA, CARD_TITLE, CardMeta } from '../components/Card'
+import { ArrowUpRight } from 'lucide-react'
 import PageHero from '../components/PageHero'
-import PageCta, { PAGE_CTA_GOLD, PAGE_CTA_GHOST } from '../components/PageCta'
+import PageCta, { PAGE_CTA_GOLD } from '../components/PageCta'
 import { fetchCircuits, assetUrl } from '../api'
 import { useLanguage, useT } from '../i18n/LanguageContext'
+import './circuits.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
 /* Constantes partagées : mêmes valeurs que Blog et Contact */
 const SECTION_WIDTH = 'w-[90vw] xl:w-[95vw]'
-const SECTION_TITLE = 'text-[clamp(2rem,4.4vw,4rem)] font-bold text-forest leading-[1.08] tracking-tight'
-const SECTION_SUBTITLE = 'text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed max-w-3xl'
-const META_TEXT = 'text-xs sm:text-sm'
-const PAGE_TITLE = 'text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-bold uppercase leading-none tracking-tight'
-const BADGE = 'inline-block bg-[#C49849] text-white text-xs sm:text-sm font-medium px-3 py-1.5 rounded-sm'
 const BUTTON = 'text-sm font-medium px-5 py-2.5 rounded-full'
 
 /* ---------------------------- Données ---------------------------- */
 
 // Ordre d'affichage des régions connues ; une région créée depuis l'admin s'ajoute à la fin
 const REGION_ORDER = ['North', 'Highlands', 'South & West', 'East']
-
-// Filtres de durée (libellés traduits : circuits.durations, dans le même ordre)
-const durations = [
-  { test: () => true },
-  { test: (d) => d <= 7 },
-  { test: (d) => d >= 8 && d <= 12 },
-  { test: (d) => d >= 13 },
-]
 
 /* ----------------------- Utilitaires GSAP ------------------------ */
 
@@ -60,36 +46,26 @@ const reveal = (targets, from, to, extra = {}) =>
 
 /* -------------------------- Composants --------------------------- */
 
-function Chip({ active, onClick, children }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`chip rounded-full border px-4 py-2 text-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-700 focus-visible:ring-offset-2 ${
-        active
-          ? 'bg-[#074636] border-[#074636] text-white'
-          : 'bg-white border-slate-300 text-slate-700 hover:border-slate-500'
-      }`}
-    >
-      {children}
-    </button>
-  )
-}
-
+// Carte d'un circuit, d'après le modèle Funway (circuits.css) : photo, badge « 10 jours », région, titre,
+// niveau d'effort et durée, puis « Voir le circuit ». Pas de prix ni de note : ils ne sont pas en base.
 function CircuitCard({ circuit }) {
   const t = useT('circuits')
+  const home = useT('home')
   return (
-    <Link to={`/circuits/${circuit.slug}`} className={`circuit-card ${CARD}`}>
-      <div className={CARD_MEDIA}>
-        <img src={assetUrl(circuit.image)} alt={circuit.title} className={CARD_IMG} />
-        <span className={`circuit-badge ${CARD_BADGE}`}>{t('days', { count: circuit.days })}</span>
-      </div>
-      <div className={CARD_BODY}>
-        <CardMeta items={[circuit.regionLabel || circuit.region, circuit.level]} />
-        <h3 className={`${CARD_TITLE} group-hover:underline`}>{circuit.title}</h3>
-        <p className={`mt-3 ${META_TEXT} text-slate-600`}>{circuit.stops}</p>
-      </div>
+    <Link to={`/circuits/${circuit.slug}`} className="nzct__card">
+      <span className="nzct__photo">
+        <img src={assetUrl(circuit.image)} alt="" loading="lazy" />
+        <span className="nzct__badge">{t('days', { count: circuit.days })}</span>
+      </span>
+      <span className="nzct__body">
+        <span className="nzct__region">{circuit.regionLabel || circuit.region}</span>
+        <span className="nzct__title">{circuit.title}</span>
+        <span className="nzct__meta">
+          <span className="nzct__level">{circuit.level}</span>
+          <span className="nzct__days">{home('strip.days', { days: circuit.days, nights: Math.max(circuit.days - 1, 0) })}</span>
+        </span>
+        <span className="nzct__foot">{t('view')}<ArrowUpRight aria-hidden="true" /></span>
+      </span>
     </Link>
   )
 }
@@ -98,7 +74,6 @@ function Circuits() {
   const t = useT('circuits')
   const { lang } = useLanguage()
   const [region, setRegion] = useState('All')
-  const [duration, setDuration] = useState(0)
   // Circuits lus depuis l'API
   const [circuits, setCircuits] = useState([])
   const [status, setStatus] = useState('loading') // 'loading' | 'ready' | 'error'
@@ -121,40 +96,31 @@ function Circuits() {
   const regionLabel = (r) =>
     r === 'All' ? t('all') : circuits.find((c) => c.region === r)?.regionLabel || t('regions')[r] || r
 
+  const present = new Set(circuits.map((c) => c.region))
   const regions = [
     'All',
-    ...REGION_ORDER,
-    ...new Set(circuits.map((c) => c.region).filter((r) => !REGION_ORDER.includes(r))),
+    ...REGION_ORDER.filter((r) => present.has(r)),
+    ...[...present].filter((r) => !REGION_ORDER.includes(r)),
   ]
 
   const introRef = useRef(null)
   const gridRef = useRef(null)
   const highlightsRef = useRef(null)
 
-  const visible = circuits.filter(
-    (c) => (region === 'All' || c.region === region) && durations[duration].test(c.days)
-  )
+  const visible = circuits.filter((c) => region === 'All' || c.region === region)
 
-  /* Intro : titre qui se précise (flou -> net), panneau de filtres qui glisse,
-     puces qui « popent » en cascade */
+  /* Onglets : ils montent en cascade à l'arrivée */
   useGsap(introRef, () => {
-    const st = (trigger, start = 'top 85%') => ({ trigger, start, once: true })
-
-    reveal('.intro-eyebrow', { y: 12, opacity: 0, letterSpacing: '0.2em' }, { y: 0, opacity: 1, letterSpacing: '0.025em', duration: 0.8, ease: 'power2.out', scrollTrigger: st('.intro-eyebrow') })
-    reveal('.intro-title', { y: 30, opacity: 0, filter: 'blur(14px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1, ease: 'power3.out', scrollTrigger: st('.intro-title') })
-    reveal('.intro-sub', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.15, ease: 'power2.out', scrollTrigger: st('.intro-sub') })
-
-    reveal('.filter-panel', { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: 'power3.out', scrollTrigger: st('.filter-panel', 'top 90%') })
-    reveal('.chip', { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: 'back.out(2.2)', stagger: { each: 0.05, from: 'start' }, delay: 0.3, scrollTrigger: st('.filter-panel', 'top 90%') })
+    reveal('.nzct__tab', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out', stagger: 0.06, scrollTrigger: { trigger: introRef.current, start: 'top 90%', once: true } })
   })
 
   /* Cartes : entrée par lots au scroll, direction selon la colonne,
      puis pastille « jours » qui rebondit. Rejoué à chaque changement de filtre. */
   useGsap(gridRef, () => {
-    const cards = gsap.utils.toArray('.circuit-card')
+    const cards = gsap.utils.toArray('.nzct__card')
     if (!cards.length) return
-    const dirs = [-50, 0, 50]
-    gsap.set(cards, { opacity: 0, y: 60, x: (i) => dirs[i % 3], transition: 'none' })
+    const dirs = [-40, 0, 0, 40]
+    gsap.set(cards, { opacity: 0, y: 60, x: (i) => dirs[i % 4], transition: 'none' })
 
     ScrollTrigger.batch(cards, {
       start: 'top 90%',
@@ -162,12 +128,12 @@ function Circuits() {
       onEnter: (batch) => {
         gsap.to(batch, { opacity: 1, x: 0, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12, clearProps: 'all' })
         gsap.from(
-          batch.map((c) => c.querySelector('.circuit-badge')),
+          batch.map((c) => c.querySelector('.nzct__badge')),
           { scale: 0, rotate: -12, duration: 0.6, ease: 'back.out(3)', delay: 0.35, stagger: 0.12, clearProps: 'all' }
         )
       },
     })
-  }, [region, duration, circuits])
+  }, [region, circuits])
 
   /* Points forts : chaque carte se dévoile de bas en haut (clip-path) */
   useGsap(highlightsRef, () => {
@@ -197,35 +163,16 @@ function Circuits() {
         <PageHero slot="circ.hero" title={t('title')} crumb={t('crumb')} />
 
         {/* Intro + filtres */}
-        <section className={`${SECTION_WIDTH} mt-[50px] md:mt-[100px]`}>
+        <section className={`${SECTION_WIDTH} mt-10 md:mt-16`}>
+          {/* Onglets des régions, d'après le modèle : trait et point sous chaque onglet, doré pour l'actif */}
           <div ref={introRef}>
-            <div className="text-center mb-8 md:mb-12 flex flex-col items-center">
-              <p className="intro-eyebrow mb-2 text-xs sm:text-sm md:text-base uppercase tracking-wide text-slate-700">
-                {t('eyebrow')}
-              </p>
-              <h2 className={`intro-title ${SECTION_TITLE}`}>{t('heading')}</h2>
-              <p className={`intro-sub ${SECTION_SUBTITLE} mt-4`}>
-                {t('intro')}
-              </p>
-            </div>
-
-            <div className="filter-panel rounded-3xl bg-white p-5 md:p-8 flex flex-col gap-6">
-              <div>
-                <p className="mb-3 text-sm md:text-base text-slate-700">{t('region')}</p>
-                <div className="flex flex-wrap gap-3">
-                  {regions.map((r) => (
-                    <Chip key={r} active={region === r} onClick={() => setRegion(r)}>{regionLabel(r)}</Chip>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <p className="mb-3 text-sm md:text-base text-slate-700">{t('duration')}</p>
-                <div className="flex flex-wrap gap-3">
-                  {durations.map((d, i) => (
-                    <Chip key={i} active={duration === i} onClick={() => setDuration(i)}>{t('durations')[i]}</Chip>
-                  ))}
-                </div>
-              </div>
+            <h2 className="sr-only">{t('heading')}</h2>
+            <div className="nzct__tabs" role="tablist" aria-label={t('region')}>
+              {regions.map((r) => (
+                <button key={r} type="button" role="tab" aria-selected={region === r} onClick={() => setRegion(r)} className={`nzct__tab${region === r ? ' is-active' : ''}`}>
+                  {r === 'All' ? t('allTab') : regionLabel(r)}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -255,7 +202,7 @@ function Circuits() {
               </div>
             )}
             {status === 'ready' && (visible.length > 0 ? (
-              <div className="mt-10 md:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-9">
+              <div className="nzct__grid">
                 {visible.map((circuit) => (
                   <CircuitCard key={circuit.slug} circuit={circuit} />
                 ))}
@@ -265,7 +212,7 @@ function Circuits() {
                 <p className="text-lg">{t('empty')}</p>
                 <button
                   type="button"
-                  onClick={() => { setRegion('All'); setDuration(0) }}
+                  onClick={() => setRegion('All')}
                   className={`mt-4 bg-[#074636] hover:bg-[#0a5c47] active:scale-95 transition text-white ${BUTTON}`}
                 >
                   {t('reset')}
