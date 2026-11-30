@@ -13,7 +13,8 @@ import { Trans, useLanguage, useT } from '../i18n/LanguageContext'
 gsap.registerPlugin(ScrollTrigger)
 
 /* Mêmes valeurs que PlaceDetail */
-const W = 'w-[90vw] xl:w-[95vw]'
+// Largeur du contenu comme le modèle : zone centrée d'environ 1 465 px
+const W = 'w-[90vw] max-w-[1465px]'
 const GOLD = 'bg-[#C49849] hover:bg-[#a9813a]'
 const BTN = 'inline-flex items-center justify-center text-sm md:text-base font-medium px-6 py-3 rounded-full active:scale-95 transition'
 const H2 = 'text-2xl md:text-[28px] font-semibold leading-tight tracking-tight text-forest'
@@ -634,7 +635,7 @@ function CircuitDetail() {
 
           <div className="mt-6 md:mt-8 grid grid-cols-1 md:grid-cols-[368fr_525fr_368fr] gap-4 md:gap-5">
             {circuit.gallery.map((src, i) => (
-              <div key={i} className={`detail-photo relative h-64 md:h-[clamp(320px,30vw,460px)] overflow-hidden rounded-[10px] ${i > 0 ? 'hidden md:block' : ''}`}>
+              <div key={i} className={`detail-photo relative h-64 md:h-[clamp(300px,25.5vw,490px)] overflow-hidden rounded-[10px] ${i > 0 ? 'hidden md:block' : ''}`}>
                 <img src={assetUrl(src)} alt={i === 0 ? circuit.title : ''} className="gs-parallax absolute inset-x-0 -top-[15%] w-full h-[130%] object-cover" />
               </div>
             ))}
@@ -645,7 +646,7 @@ function CircuitDetail() {
         <section ref={content} className={`${W} mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-[1.7fr_1fr] gap-10 lg:gap-16 items-start`}>
           <div className="min-w-0">
             <h2 className={`gs-title ${H2}`}>{t('overview')}</h2>
-            <ul className="gs-meta mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 rounded-[10px] bg-white p-5 md:p-7">
+            <ul className="gs-meta mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
               {meta.map((m) => (
                 <li key={m.label} className="flex items-center gap-4 text-base md:text-lg text-forest">
                   <Icon name={m.icon} className="w-7 h-7 shrink-0 text-[#C49849]" />
