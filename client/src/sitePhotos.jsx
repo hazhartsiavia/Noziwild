@@ -75,8 +75,8 @@ export const PHOTO_PAGES = [
   {
     id: 'about', label: 'About', page: '/about',
     slots: {
-      // Mur de photos sous le titre (10 photos, 5 colonnes) ; photos d'origine : sitePhotoChoices.js
-      ...list('about.gallery', 'Photo wall', Array(10).fill(NosyIranja)),
+      // Mosaïque de photos sous le titre (7 photos) ; photos d'origine : sitePhotoChoices.js
+      ...list('about.gallery', 'Photo wall', Array(7).fill(NosyIranja)),
       'about.mission': { label: 'Mission, large photo', src: NosyIranja },
     },
   },

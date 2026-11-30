@@ -1,6 +1,6 @@
 // Page « À propos », d'après le modèle Glamping X (About), couleurs et police de l'accueil :
 //   1. titre centré, texte et deux boutons
-//   2. mur de photos en 5 colonnes, les colonnes glissent à des vitesses différentes au défilement
+//   2. mosaïque de 7 photos d'un bord à l'autre de l'écran (celles des bords à côté du titre)
 //   3. chiffres réels du site (destinations, circuits, excursions, activités)
 //   4. notre mission : grande photo + texte
 //   5. nos valeurs : 6 points avec icône
@@ -22,15 +22,21 @@ import './about.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Mur de photos : 5 colonnes de 2 photos (numéros des emplacements about.gallery.N) et forme de chaque photo.
-// Les colonnes des bords montent à côté du titre (about.css) ; `speed` : déplacement au défilement (px).
-const COLUMNS = [
-  { photos: [[1, 'tall'], [2, 'square']], speed: -140 },
-  { photos: [[3, 'square'], [4, 'tall']], speed: -60 },
-  { photos: [[5, 'tall'], [6, 'square']], speed: 0 },
-  { photos: [[7, 'square'], [8, 'tall']], speed: -60 },
-  { photos: [[9, 'tall'], [10, 'square']], speed: -140 },
+// Mosaïque de photos, mesurée sur le modèle (écran de 1 901 px, bloc de 1 901 × 981 px) :
+// [x, y, largeur, hauteur] en px du modèle, convertis en % pour suivre la largeur de l'écran.
+// Photos des bords plus hautes, à côté du titre ; en bas, une grande photo sur deux colonnes.
+const MOSAIC_W = 1901
+const MOSAIC_H = 981
+const MOSAIC = [
+  [0, 0, 354, 520],      // 1 : bord gauche, en haut
+  [384, 221, 357, 300],  // 2
+  [772, 221, 357, 656],  // 3 : centre, haute
+  [1159, 221, 358, 760], // 4 : très haute
+  [1547, 0, 354, 520],   // 5 : bord droit, en haut
+  [0, 541, 741, 440],    // 6 : large, sur deux colonnes
+  [1547, 541, 354, 313], // 7
 ]
+const pct = (v, total) => `${(v / total) * 100}%`
 
 /* ---------------------------- Icônes des valeurs ---------------------------- */
 const ICONS = {
@@ -107,17 +113,9 @@ function About() {
       // Titre, texte et boutons montent en fondu ; les photos du mur se dévoilent de bas en haut
       gsap.fromTo('.nzab__hero > *', { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 1.3, ease, stagger: 0.1, clearProps: 'all' })
       gsap.fromTo('.nzab__shot', { clipPath: 'inset(100% 0% 0% 0% round 14px)' }, {
-        clipPath: 'inset(0% 0% 0% 0% round 14px)', duration: 1.6, ease, stagger: { each: 0.07, from: 'center' }, delay: 0.25, clearProps: 'clipPath',
+        clipPath: 'inset(0% 0% 0% 0% round 14px)', duration: 1.6, ease, stagger: { each: 0.08, from: 'center' }, delay: 0.25, clearProps: 'clipPath',
       })
-      gsap.fromTo('.nzab__shot img', { scale: 1.25 }, { scale: 1, duration: 2, ease, stagger: { each: 0.07, from: 'center' }, delay: 0.25, clearProps: 'transform' })
-
-      // Ordinateur : chaque colonne glisse à sa vitesse pendant le défilement
-      mm.add('(min-width: 768px)', () => {
-        gsap.utils.toArray('.nzab__col').forEach((col, i) => {
-          if (!COLUMNS[i].speed) return
-          gsap.to(col, { y: COLUMNS[i].speed, ease: 'none', scrollTrigger: { trigger: '.nzab__wall', start: 'top bottom', end: 'bottom top', scrub: 0.8 } })
-        })
-      })
+      gsap.fromTo('.nzab__shot img', { scale: 1.25 }, { scale: 1, duration: 2, ease, stagger: { each: 0.08, from: 'center' }, delay: 0.25, clearProps: 'transform' })
 
       // Chiffres, mission, valeurs, bandeau final : montée douce en cascade
       gsap.fromTo('.nzab__stat', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease, stagger: 0.1, clearProps: 'all', scrollTrigger: once('.nzab__stats') })
@@ -154,15 +152,15 @@ function About() {
           </div>
         </header>
 
-        {/* 2. Mur de photos */}
+        {/* 2. Mosaïque de photos (fixe, comme le modèle) */}
         <div className="nzab__wall" aria-hidden="true">
-          {COLUMNS.map((col, i) => (
-            <div key={i} className={`nzab__col nzab__col--${i + 1}`}>
-              {col.photos.map(([n, shape]) => (
-                <div key={n} className={`nzab__shot nzab__shot--${shape}`}>
-                  <img src={photo(`about.gallery.${n}`)} alt="" loading={i === 2 ? 'eager' : 'lazy'} />
-                </div>
-              ))}
+          {MOSAIC.map(([x, y, w, h], i) => (
+            <div
+              key={i}
+              className="nzab__shot"
+              style={{ left: pct(x, MOSAIC_W), top: pct(y, MOSAIC_H), width: pct(w, MOSAIC_W), height: pct(h, MOSAIC_H) }}
+            >
+              <img src={photo(`about.gallery.${i + 1}`)} alt="" />
             </div>
           ))}
         </div>
