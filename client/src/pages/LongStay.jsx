@@ -1,12 +1,12 @@
+// Page /long-stay, d'après le modèle Funway (couleurs et police de l'accueil, contenu centré sur 1 300 px) :
+//   bannière commune, chiffres de la formule, texte + deux photos (comme la description d'une activité),
+//   formules en onglets (trait doré qui glisse), un mois semaine par semaine (itinéraire en trait pointillé),
+//   services en cartes blanches, appel final.
+// Les formules (onglet, textes, points, photo) sont en base : admin > Offers > Long stays.
+// Autres textes : locales/<langue>/longstay.json (listes dans le même ordre qu'ici).
 import React, { useState, useRef, useLayoutEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Ramena from '../assets/images/Ramena.jpg'
-import NosyIranja from '../assets/images/NosyIranja.jpg'
-import NosyLonjo from '../assets/images/NosyLonjo.jpg'
-import Ambanja from '../assets/images/Ambanja.jpg'
-import Deux from '../assets/images/2.jpg'
-import TeamLookout from '../assets/images/site/noziwild-team-lookout.jpg'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import PageHero from '../components/PageHero'
@@ -17,208 +17,154 @@ import { useT } from '../i18n/LanguageContext'
 import { useOffers } from '../utils/useOffers'
 import { usePhoto } from '../sitePhotos'
 import { A } from '../i18n/router'
+import './circuits.css'
+import './activities.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const W = 'w-[90vw] xl:w-[95vw]'
-const GOLD = 'bg-[#C49849] hover:bg-[#a9813a]'
-const DARK = 'bg-[#074636]'
-const BTN = 'inline-flex items-center justify-center text-sm font-medium px-6 py-3 rounded-full active:scale-95 transition'
-const H2 = 'text-[clamp(2rem,4.4vw,4rem)] font-bold leading-[1.08] tracking-tight'
+const W = 'w-[90vw] max-w-[1300px]'
+const H2 = 'text-[clamp(1.9rem,3vw,2.9rem)] font-semibold text-forest leading-[1.12] tracking-tight'
 
-/* ---------------------------- Données ---------------------------- */
-// Les formules (onglet, textes, points, prix, photo) sont en base : admin > Offers > Long stays.
-// Autres textes de la page : locales/<langue>/longstay.json (listes dans le même ordre qu'ici)
+// Lieux des 4 semaines (noms propres, non traduits) ; textes dans longstay.json → weeks
+const WEEK_PLACES = ['Antananarivo', 'Diego Suarez', 'Ambanja', 'Nosy Be']
 
-const weeks = [
-  { week: 'Week 1', place: 'Antananarivo', text: 'Arrive, settle in, explore the capital and the royal hill of Ambohimanga.', image: TeamLookout },
-  { week: 'Week 2', place: 'Diego Suarez', text: 'Work from the bay and sail the emerald coast.', image: Ramena },
-  { week: 'Week 3', place: 'Ambanja', text: 'Cocoa plantations, markets and northern wildlife.', image: Ambanja },
-  { week: 'Week 4', place: 'Nosy Be', text: 'Close the month on the islands of Nosy Iranja and Nosy Lonjo.', image: NosyIranja },
-]
-
-const services = [
-  { title: 'Housing', text: 'Villas, apartments and guesthouses.', image: NosyLonjo, span: 'col-span-2 row-span-2', pos: 'object-center' },
-  { title: 'Transport', text: 'Airport pick-up and private drivers.', image: Deux, span: 'col-span-2', pos: 'object-center' },
-  { title: 'Internet', text: 'SIM card and connected homes.', image: TeamLookout, span: '', pos: 'object-top' },
-  { title: 'Paperwork', text: 'Visa and extension guidance.', image: Ambanja, span: '', pos: 'object-bottom' },
-  { title: 'Local contacts', text: 'Guides, doctors, teachers and community projects.', image: Ramena, span: 'col-span-2', pos: 'object-center' },
-]
-
-/* ----------------------- Utilitaires GSAP ------------------------ */
-
-/* matchMedia scopé à la section (les sélecteurs ne sortent pas de leur bloc),
-   prefers-reduced-motion respecté, nettoyage au démontage. */
+/* matchMedia scopé + prefers-reduced-motion + nettoyage au démontage */
 function useGsap(scope, setup, deps = []) {
   useLayoutEffect(() => {
+    if (!scope.current) return undefined
     const mm = gsap.matchMedia(scope)
     mm.add('(prefers-reduced-motion: no-preference)', () => setup())
     return () => mm.revert()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps)
 }
+const reveal = (targets, from, to) =>
+  gsap.fromTo(targets, { transition: 'none', ...from }, { transition: 'none', clearProps: 'all', ...to })
+const once = (trigger, start = 'top 85%') => ({ trigger, start, once: true })
+const up = (targets, trigger, extra = {}) =>
+  reveal(targets, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', scrollTrigger: once(trigger), ...extra })
+const unveil = (targets, trigger, extra = {}) =>
+  reveal(targets, { clipPath: 'inset(100% 0% 0% 0% round 20px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', duration: 1.5, ease: 'expo.out', scrollTrigger: once(trigger), ...extra })
 
-/* fromTo qui coupe la transition CSS Tailwind pendant l'animation, puis
-   restitue tous les styles d'origine à la fin (clearProps). */
-const reveal = (targets, from, to, extra = {}) =>
-  gsap.fromTo(
-    targets,
-    { transition: 'none', ...from },
-    { transition: 'none', clearProps: 'all', ...to, ...extra }
-  )
+/* -------------------------- Sections --------------------------- */
 
-/* Découpe un titre en lettres (mots insécables) pour l'animer lettre par lettre.
-   Le rendu visuel reste identique ; aria-label garde le texte lisible. */
-function Chars({ lines }) {
-  return lines.map((line, li) => (
-    <React.Fragment key={li}>
-      {line.split(' ').map((word, wi, arr) => (
-        <React.Fragment key={wi}>
-          <span aria-hidden="true" className="inline-block whitespace-nowrap">
-            {[...word].map((c, ci) => <span key={ci} className="hero-char inline-block">{c}</span>)}
-          </span>
-          {wi < arr.length - 1 ? ' ' : ''}
-        </React.Fragment>
-      ))}
-      {li < lines.length - 1 && <br />}
-    </React.Fragment>
-  ))
-}
-
-/* -------------------------- Composants --------------------------- */
-
-function Hero() {
+// Chiffres de la formule, centrés comme les chiffres du modèle
+function Facts() {
   const t = useT('longstay')
+  const root = useRef(null)
+  useGsap(root, () => up('.ls-fact', root.current, { stagger: 0.1 }))
   return (
-    <>
-      <Navbar />
-      <PageHero slot="long.hero" alt={t('heroAlt')} title={t('titleLabel')} crumb={t('eyebrow')} moreHref="#formats" moreLabel={t('formatsButton')} />
-      <ul className={`${W} mt-4 md:mt-5 grid grid-cols-3 gap-3 md:gap-5`}>
-        {t('facts').map((f) => (
-          <li key={f.label} className="rounded-2xl bg-white p-4 md:p-6">
-            <p className="font-display text-2xl md:text-4xl font-bold text-forest">{f.value}</p>
-            <p className="mt-1 text-xs md:text-sm text-slate-600 leading-snug">{f.label}</p>
-          </li>
-        ))}
-      </ul>
-    </>
+    <ul ref={root} className={`${W} mt-12 md:mt-20 flex flex-wrap justify-center gap-x-[clamp(32px,7vw,120px)] gap-y-8 text-center`}>
+      {t('facts').map((f) => (
+        <li key={f.label} className="ls-fact">
+          <p className="text-[clamp(40px,4.6vw,72px)] font-semibold leading-none tracking-tight text-forest">{f.value}</p>
+          <p className="mt-3 text-[15px] md:text-base text-slate-600">{f.label}</p>
+        </li>
+      ))}
+    </ul>
   )
 }
 
+// Texte à gauche, deux photos à droite (une grande, une plus petite), comme la galerie d'une activité
 function Manifesto() {
   const photo = usePhoto()
-  const root = useRef(null)
   const t = useT('longstay')
-
-  // Texte qui se dévoile, collage dont les photos s'ouvrent puis dérivent à des vitesses
-  // opposées pendant le scroll
+  const root = useRef(null)
   useGsap(root, () => {
-    const trigger = { trigger: root.current, start: 'top 75%', once: true }
-    reveal('.man-title', { clipPath: 'inset(0% 0% 100% 0%)', y: 20 }, { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 1, ease: 'power4.out', scrollTrigger: trigger })
-    reveal('.man-text', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.15, delay: 0.3, ease: 'power3.out', scrollTrigger: trigger })
-
-    reveal('.man-img1', { clipPath: 'inset(0% 0% 100% 0% round 2rem)' }, { clipPath: 'inset(0% 0% 0% 0% round 2rem)', duration: 1.3, ease: 'expo.out', scrollTrigger: trigger }, { clearProps: 'clipPath,transition' })
-    reveal('.man-img2', { clipPath: 'inset(0% 0% 0% 100% round 2rem)' }, { clipPath: 'inset(0% 0% 0% 0% round 2rem)', duration: 1.3, delay: 0.25, ease: 'expo.out', scrollTrigger: trigger }, { clearProps: 'clipPath,transition' })
-    reveal('.man-badge', { scale: 0, rotate: -15, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.8, delay: 0.9, ease: 'back.out(2.5)', scrollTrigger: trigger })
-
-    const scrub = { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true }
-    gsap.fromTo('.man-img1', { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: scrub })
-    gsap.fromTo('.man-img2', { yPercent: 8 }, { yPercent: -8, ease: 'none', scrollTrigger: scrub })
+    up('.man-text > *', root.current, { stagger: 0.1 })
+    unveil('.man-shot', root.current, { stagger: 0.15 })
+    reveal('.man-shot img', { scale: 1.2 }, { scale: 1, duration: 1.8, ease: 'expo.out', stagger: 0.15, scrollTrigger: once(root.current) })
   })
-
   return (
-    <section ref={root} className={`${W} mt-20 md:mt-32 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center`}>
-      <div>
-        <h2 className={`man-title ${H2} text-forest`}>{t('manTitle')}</h2>
-        <p className="man-text mt-6 text-base md:text-lg text-slate-700 leading-relaxed max-w-xl">
-          {t('manText1')}
-        </p>
-        <p className="man-text mt-4 text-base md:text-lg text-slate-700 leading-relaxed max-w-xl">
-          {t('manText2')}
-        </p>
+    <section ref={root} className={`${W} mt-20 md:mt-32 grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-16 items-center`}>
+      <div className="man-text">
+        <h2 className={H2}>{t('manTitle')}</h2>
+        <p className="mt-6 text-base md:text-lg text-slate-700 leading-[1.7]">{t('manText1')}</p>
+        <p className="mt-4 text-base md:text-lg text-slate-700 leading-[1.7]">{t('manText2')}</p>
       </div>
-
-      {/* Collage */}
-      <div className="relative h-[420px] sm:h-[520px] md:h-[600px]">
-        <img src={photo('long.manage.1')} alt={t('manAlt1')} className="man-img1 absolute left-0 top-0 w-[68%] h-[78%] object-cover rounded-[2rem]" />
-        <img src={photo('long.manage.2')} alt={t('manAlt2')} className="man-img2 absolute right-0 bottom-0 w-[52%] h-[52%] object-cover rounded-[2rem] border-[10px] border-[#D5E8E2]" />
-        <div className={`man-badge absolute left-[6%] bottom-[4%] rounded-2xl ${DARK} text-white px-5 py-4`}>
-          <p className="text-3xl font-semibold">100+</p>
-          <p className="text-xs text-white/70">{t('happy')}</p>
+      <div className="grid grid-cols-[1.4fr_1fr] gap-2.5 h-[clamp(300px,36vw,520px)]">
+        <div className="man-shot relative overflow-hidden rounded-[20px] bg-[#BBD9CF]">
+          <img src={photo('long.manage.1')} alt={t('manAlt1')} className="absolute inset-0 w-full h-full object-cover" />
+        </div>
+        <div className="man-shot relative overflow-hidden rounded-[20px] bg-[#BBD9CF] mt-[18%]">
+          <img src={photo('long.manage.2')} alt={t('manAlt2')} className="absolute inset-0 w-full h-full object-cover" />
         </div>
       </div>
     </section>
   )
 }
 
+// Formules : onglets du modèle (trait doré qui glisse), puis une carte blanche photo + texte
 function Formats() {
   const t = useT('longstay')
   const { offers: formats, status } = useOffers('longstay')
   const [active, setActive] = useState(0)
   const f = formats[active] || formats[0]
   const root = useRef(null)
-  const prev = useRef(active)
+  const tabsRef = useRef(null)
+  const first = useRef(true)
 
-  // Entrée de la section au scroll
-  useGsap(root, () => {
-    const trigger = { trigger: root.current, start: 'top 80%', once: true }
-    reveal(root.current, { y: 70, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 1.1, ease: 'power3.out', scrollTrigger: trigger })
-    reveal('.fmt-title', { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, delay: 0.3, ease: 'power3.out', scrollTrigger: trigger })
-    reveal('.fmt-tab', { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, stagger: 0.1, delay: 0.5, ease: 'back.out(2.5)', scrollTrigger: trigger })
-  })
+  const [ink, setInk] = useState({ opacity: 0 })
+  useLayoutEffect(() => {
+    const place = () => {
+      const tab = tabsRef.current?.querySelector('.nzct__tab.is-active')
+      if (tab) setInk({ left: tab.offsetLeft, width: tab.offsetWidth, opacity: 1 })
+    }
+    place()
+    window.addEventListener('resize', place)
+    return () => window.removeEventListener('resize', place)
+  }, [active, formats.length])
 
-  // À chaque changement d'onglet : le cadre s'ouvre de droite à gauche, la photo se dézoome,
-  // puis titre, texte, points et prix s'enchaînent
   useGsap(root, () => {
-    if (prev.current === active) return
-    prev.current = active
-    reveal('.fmt-frame', { clipPath: 'inset(0% 0% 0% 100% round 1.5rem)' }, { clipPath: 'inset(0% 0% 0% 0% round 1.5rem)', duration: 0.9, ease: 'expo.out' })
-    reveal('.fmt-img', { scale: 1.25 }, { scale: 1, duration: 1.2, ease: 'power3.out' })
-    reveal('.fmt-chip', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, delay: 0.3, ease: 'back.out(3)' })
-    reveal('.fmt-body > h3, .fmt-body > p, .fmt-body li, .fmt-body > div', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.07, delay: 0.15, ease: 'power2.out' })
+    up('.fmt-head > *', root.current, { stagger: 0.1 })
+    up('.nzct__tab', root.current, { stagger: 0.07, delay: 0.1 })
+    up('.fmt-panel', root.current, { delay: 0.2 })
+  }, [formats.length])
+
+  // Changement d'onglet : la photo se dévoile avec un léger dézoom, le texte monte
+  useGsap(root, () => {
+    if (first.current) { first.current = false; return }
+    reveal('.fmt-frame', { clipPath: 'inset(0% 0% 0% 100% round 20px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', duration: 1.2, ease: 'expo.out' })
+    reveal('.fmt-frame img', { scale: 1.2 }, { scale: 1, duration: 1.6, ease: 'expo.out' })
+    reveal('.fmt-body > *', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.07, ease: 'expo.out' })
   }, [active])
 
   return (
-    <section ref={root} id="formats" className={`${W} mt-20 md:mt-32 rounded-[1.5rem] md:rounded-[2rem] ${DARK} text-white p-5 sm:p-8 md:p-14`}>
-      <h2 className={`fmt-title ${H2} max-w-3xl`}>{t('formatsTitle')}</h2>
+    <section ref={root} id="formats" className="w-[90vw] max-w-[1480px] mt-20 md:mt-32 scroll-mt-6">
+      <div className="fmt-head text-center">
+        <h2 className={H2}>{t('formatsTitle')}</h2>
+      </div>
 
-      {!f && <OffersStatus status={status} empty dark className="mt-8" />}
+      {!f && <OffersStatus status={status} empty className="mt-8" />}
       {f && (
         <>
-          <div role="tablist" className="mt-8 flex flex-wrap gap-3">
+          <div ref={tabsRef} role="tablist" aria-label={t('formatsTitle')} className="nzct__tabs mt-10 md:mt-14">
+            <span aria-hidden="true" className="nzct__ink" style={ink} />
             {formats.map((item, i) => (
-              <button
-                key={item.id}
-                role="tab"
-                aria-selected={active === i}
-                onClick={() => setActive(i)}
-                className={`fmt-tab rounded-full px-5 py-2.5 text-sm md:text-base transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C49849] ${
-                  active === i ? 'bg-[#C49849] text-white' : 'border border-white/30 text-white/80 hover:border-white'
-                }`}
-              >
+              <button key={item.id} type="button" role="tab" aria-selected={active === i} onClick={() => setActive(i)} className={`nzct__tab${active === i ? ' is-active' : ''}`}>
                 {item.tab}
               </button>
             ))}
           </div>
 
-          <div role="tabpanel" className="mt-10 grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 lg:gap-14 items-center">
-            <div className="fmt-frame relative aspect-[4/3] lg:aspect-[5/4] overflow-hidden rounded-[1.5rem] md:rounded-[2rem]">
-              <img key={f.id} src={f.image} alt={f.title} className="fmt-img absolute inset-0 w-full h-full object-cover" />
-              <span className="fmt-chip absolute left-4 top-4 rounded-full bg-white/90 text-slate-900 text-sm font-medium px-4 py-1.5">{f.tab}</span>
+          <div role="tabpanel" className="fmt-panel mx-auto mt-10 md:mt-14 max-w-[1300px] grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-14 items-center rounded-[28px] bg-white p-3 md:p-4 lg:pr-12">
+            <div className="fmt-frame relative aspect-[4/3] lg:aspect-[6/5] overflow-hidden rounded-[20px] bg-[#BBD9CF]">
+              <img key={f.id} src={f.image} alt={f.title} className="absolute inset-0 w-full h-full object-cover" />
             </div>
-            <div className="fmt-body">
-              <h3 className="text-2xl md:text-4xl font-bold leading-tight">{f.title}</h3>
-              <p className="mt-4 text-sm md:text-base text-white/75 leading-relaxed">{f.text}</p>
+            <div className="fmt-body px-3 pb-5 lg:p-0">
+              <p className="text-sm md:text-base font-semibold text-[#a9813a]">{f.tab}</p>
+              <h3 className="mt-2 text-[26px] md:text-[34px] font-semibold leading-tight tracking-tight text-forest">{f.title}</h3>
+              <p className="mt-4 text-base md:text-lg text-slate-600 leading-[1.7]">{f.text}</p>
               <ul className="mt-6 flex flex-col gap-3">
                 {f.points.map((p) => (
-                  <li key={p} className="flex items-start gap-3 text-sm md:text-base">
-                    <span className="mt-2 w-2 h-2 rounded-full bg-[#C49849] shrink-0" />
+                  <li key={p} className="flex gap-3 text-base md:text-lg font-medium text-forest leading-snug">
+                    <span aria-hidden="true" className="mt-[9px] w-1.5 h-1.5 shrink-0 rounded-full bg-[#C49849]" />
                     {p}
                   </li>
                 ))}
               </ul>
-              <div className="mt-8 flex flex-wrap items-center gap-5">
-                <AddToTrip variant="gold" item={{ kind: 'longstay', ref: String(f.id), title: f.title, image: f.image, link: '/long-stay', details: f.tab, price: null, unit: null }} />
+              <div className="mt-8">
+                <AddToTrip variant="dark" item={{ kind: 'longstay', ref: String(f.id), title: f.title, image: f.image, link: '/long-stay', details: f.tab, price: null, unit: null }} />
               </div>
             </div>
           </div>
@@ -228,75 +174,71 @@ function Formats() {
   )
 }
 
+// Un mois, semaine par semaine : itinéraire du modèle (trait pointillé, cercles dorés, lignes fines)
 function Weeks() {
   const photo = usePhoto()
-  const root = useRef(null)
   const t = useT('longstay')
-
-  // Titre qui monte, puis chaque semaine se découvre de bas en haut, l'une après l'autre.
-  // (Pas de translation sur les cartes : le conteneur défile en horizontal.)
+  const root = useRef(null)
   useGsap(root, () => {
-    reveal('.wk-head > *', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.wk-head', start: 'top 88%', once: true } })
-
-    const trigger = { trigger: '.wk-list', start: 'top 88%', once: true }
-    reveal('.wk-card', { clipPath: 'inset(100% 0% 0% 0% round 2rem)' }, { clipPath: 'inset(0% 0% 0% 0% round 2rem)', duration: 1.2, stagger: 0.18, ease: 'expo.out', scrollTrigger: trigger })
-    reveal('.wk-img', { scale: 1.35 }, { scale: 1, duration: 1.8, stagger: 0.18, ease: 'power2.out', scrollTrigger: trigger })
-    reveal('.wk-badge', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, stagger: 0.18, delay: 0.5, ease: 'back.out(3)', scrollTrigger: trigger })
-    reveal('.wk-text > *', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, delay: 0.6, ease: 'power2.out', scrollTrigger: trigger })
+    up('.wk-head > *', root.current, { stagger: 0.1 })
+    reveal('.wk-track', { scaleY: 0 }, { scaleY: 1, duration: 1.8, ease: 'expo.inOut', scrollTrigger: once('.wk-list') })
+    gsap.utils.toArray('.wk-row').forEach((row) => {
+      up(row.querySelectorAll('.wk-text > *'), row, { stagger: 0.08 })
+      unveil(row.querySelector('.wk-shot'), row)
+    })
   })
-
   return (
-    <section ref={root} className="w-full mt-20 md:mt-32 flex flex-col items-center">
-      <div className={`wk-head ${W} flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8`}>
-        <h2 className={`${H2} text-forest max-w-2xl`}>{t('weeksTitle')}</h2>
-        <p className="text-sm md:text-base text-slate-600 max-w-sm">{t('weeksText')}</p>
+    <section ref={root} className={`${W} mt-20 md:mt-32`}>
+      <div className="wk-head flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <h2 className={`${H2} max-w-2xl`}>{t('weeksTitle')}</h2>
+        <p className="text-base md:text-lg text-slate-600 max-w-md">{t('weeksText')}</p>
       </div>
-      <div className="w-full overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <ul className="wk-list flex gap-5 px-[5vw] pb-2 w-max">
-          {weeks.map((week, i) => ({ ...week, ...t('weeks')[i], image: photo(`long.week.${i + 1}`) })).map((w) => (
-            <li key={w.week} className="wk-card snap-start relative shrink-0 w-[78vw] sm:w-[360px] md:w-[420px] aspect-[3/4] overflow-hidden rounded-[2rem] text-white">
-              <img src={w.image} alt={w.place} className="wk-img absolute inset-0 w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#072a1f]/85 via-[#072a1f]/10 to-transparent" />
-              <span className="wk-badge absolute left-5 top-5 bg-[#C49849] text-xs sm:text-sm font-medium px-3 py-1.5 rounded-sm">{w.week}</span>
-              <div className="wk-text absolute inset-x-0 bottom-0 p-6">
-                <h3 className="text-2xl md:text-3xl font-bold">{w.place}</h3>
-                <p className="mt-2 text-sm text-white/80 leading-snug">{w.text}</p>
+      <ol className="wk-list relative mt-10 md:mt-14">
+        <span aria-hidden="true" className="wk-track absolute left-[18px] top-10 bottom-10 origin-top -translate-x-1/2 border-l border-dashed border-[#C49849]/70" />
+        {t('weeks').map((w, i) => (
+          <li key={w.week} className="wk-row relative pl-14 md:pl-16">
+            <span aria-hidden="true" className="absolute left-0 top-8 md:top-10 z-10 flex w-9 h-9 items-center justify-center rounded-full bg-[#C49849] text-white text-sm font-semibold">{i + 1}</span>
+            <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-5 md:gap-10 items-center py-6 md:py-8 border-b border-[rgba(12,62,46,.15)]">
+              <div className="wk-text">
+                <p className="text-sm md:text-base font-medium text-[#a9813a]">{w.week}</p>
+                <h3 className="mt-1 text-[22px] md:text-[26px] font-semibold text-forest">{WEEK_PLACES[i]}</h3>
+                <p className="mt-2 max-w-2xl text-base md:text-lg text-slate-600 leading-relaxed">{w.text}</p>
               </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+              <div className="wk-shot relative w-full sm:w-[220px] md:w-[260px] aspect-[4/3] overflow-hidden rounded-[14px] bg-[#BBD9CF]">
+                <img src={photo(`long.week.${i + 1}`)} alt={WEEK_PLACES[i]} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }
 
+// Services : cartes blanches façon polaroïd, comme la page Activités (activities.css)
 function Services() {
   const photo = usePhoto()
-  const root = useRef(null)
   const t = useT('longstay')
-
-  // Les tuiles apparaissent depuis le centre de la grille vers les bords
+  const root = useRef(null)
   useGsap(root, () => {
-    reveal('.svc-title', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.svc-title', start: 'top 88%', once: true } })
-
-    const trigger = { trigger: '.svc-grid', start: 'top 85%', once: true }
-    reveal('.svc-tile', { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.9, stagger: { each: 0.12, from: 'center' }, ease: 'back.out(1.5)', scrollTrigger: trigger })
-    reveal('.svc-img', { scale: 1.35 }, { scale: 1, duration: 1.6, stagger: { each: 0.12, from: 'center' }, ease: 'power2.out', scrollTrigger: trigger })
-    reveal('.svc-text', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: { each: 0.12, from: 'center' }, delay: 0.5, ease: 'power2.out', scrollTrigger: trigger })
+    up('.svc-head > *', root.current, { stagger: 0.1 })
+    up('.svc-card', '.svc-grid', { stagger: 0.08 })
   })
-
   return (
-    <section ref={root} className={`${W} mt-20 md:mt-32`}>
-      <h2 className={`svc-title ${H2} text-forest max-w-3xl`}>{t('servicesTitle')}</h2>
-      <ul className="svc-grid mt-10 grid grid-cols-2 lg:grid-cols-4 auto-rows-[190px] md:auto-rows-[230px] gap-4 md:gap-5">
-        {services.map((service, i) => ({ ...service, ...t('services')[i], image: photo(`long.service.${i + 1}`) })).map((s) => (
-          <li key={s.title} className={`svc-tile ${s.span} relative overflow-hidden rounded-[1.5rem] md:rounded-[2rem] text-white`}>
-            <img src={s.image} alt="" className={`svc-img absolute inset-0 w-full h-full object-cover ${s.pos}`} />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#072a1f]/80 via-[#072a1f]/20 to-transparent" />
-            <div className="svc-text absolute inset-x-0 bottom-0 p-4 md:p-6">
-              <h3 className="text-lg md:text-2xl font-bold">{s.title}</h3>
-              <p className="mt-1 text-xs md:text-sm text-white/80 leading-snug">{s.text}</p>
-            </div>
+    <section ref={root} className="w-[90vw] max-w-[1480px] mt-20 md:mt-32">
+      <div className="svc-head text-center">
+        <h2 className={H2}>{t('servicesTitle')}</h2>
+      </div>
+      <ul className="svc-grid mt-10 md:mt-14 flex flex-wrap justify-center gap-[clamp(14px,1.6vw,28px)]">
+        {t('services').map((s, i) => (
+          <li key={s.title} className="svc-card w-[calc(50%-8px)] md:w-[calc(33.333%-19px)] lg:w-[calc(20%-23px)]">
+            <article className="nzac__card h-full">
+              <div className="nzac__photo">
+                <img src={photo(`long.service.${i + 1}`)} alt="" loading="lazy" />
+              </div>
+              <h3 className="nzac__name !pb-1">{s.title}</h3>
+              <p className="px-3 pb-4 text-center text-[14px] md:text-[15px] text-slate-600 leading-snug">{s.text}</p>
+            </article>
           </li>
         ))}
       </ul>
@@ -304,38 +246,33 @@ function Services() {
   )
 }
 
-
-function FinalCta() {
-  const t = useT('longstay')
-  return (
-    <PageCta slot="long.cta" title={t('finalTitle')} text={t('finalText')}>
-      <A href="/contact" className={PAGE_CTA_GOLD}>{t('planButton')}</A>
-      <A href="/circuits" className={PAGE_CTA_GHOST}>{t('browse')}</A>
-    </PageCta>
-  )
-}
-
 function LongStay() {
-  // Recalcule les positions une fois les images chargées
+  const t = useT('longstay')
+  // Les photos et formules chargées allongent la page : les déclencheurs recalculent leur position
   useLayoutEffect(() => {
     const refresh = () => ScrollTrigger.refresh()
     window.addEventListener('load', refresh)
-    const t = setTimeout(refresh, 600)
+    const timer = setTimeout(refresh, 600)
     return () => {
       window.removeEventListener('load', refresh)
-      clearTimeout(t)
+      clearTimeout(timer)
     }
   }, [])
 
   return (
     <>
-      <main className="w-full bg-[#D5E8E2] flex flex-col items-center overflow-hidden">
-        <Hero />
+      <main className="w-full bg-[#D5E8E2] flex flex-col items-center overflow-x-clip">
+        <Navbar />
+        <PageHero slot="long.hero" alt={t('heroAlt')} title={t('titleLabel')} crumb={t('eyebrow')} />
+        <Facts />
         <Manifesto />
         <Formats />
         <Weeks />
         <Services />
-        <FinalCta />
+        <PageCta slot="long.cta" title={t('finalTitle')} text={t('finalText')}>
+          <A href="/contact" className={PAGE_CTA_GOLD}>{t('planButton')}</A>
+          <A href="/circuits" className={PAGE_CTA_GHOST}>{t('browse')}</A>
+        </PageCta>
       </main>
       <Footer />
     </>

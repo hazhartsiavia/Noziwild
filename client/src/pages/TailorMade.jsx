@@ -1,3 +1,6 @@
+// Page /tailor-made, d'après le modèle Funway (couleurs et police de l'accueil, contenu centré sur 1 300 px) :
+// bannière commune, « comment ça marche » en itinéraire (trait pointillé, cercles dorés), idées de départ en
+// cartes blanches, le formulaire en étapes sur photo, puis l'appel final. Animations douces (expo.out).
 import React, { useState, useRef, useLayoutEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -9,9 +12,8 @@ import Deux from '../assets/images/2.jpg'
 import TeamLookout from '../assets/images/site/noziwild-team-lookout.jpg'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-import { CARD, CARD_BODY, CARD_IMG, CARD_MEDIA, CARD_TEXT, CARD_TITLE } from '../components/Card'
 import PageHero from '../components/PageHero'
-import PageCta, { PAGE_CTA_GOLD, PAGE_CTA_GHOST } from '../components/PageCta'
+import PageCta, { PAGE_CTA_GOLD } from '../components/PageCta'
 import { sendTailorMade } from '../api'
 import { useAuth } from '../context/AuthContext'
 import { useLanguage, useT } from '../i18n/LanguageContext'
@@ -19,17 +21,18 @@ import { monthName } from '../utils/format'
 import { useOffers } from '../utils/useOffers'
 import { usePhoto } from '../sitePhotos'
 import { A } from '../i18n/router'
+import './circuits.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const W = 'w-[90vw] xl:w-[95vw]'
+const W = 'w-[90vw] max-w-[1300px]'
 const GOLD = 'bg-[#C49849] hover:bg-[#a9813a]'
 const DARK = 'bg-[#074636]'
 const BTN = 'inline-flex items-center justify-center text-sm md:text-base font-medium px-6 py-3 rounded-full active:scale-95 transition disabled:opacity-40 disabled:pointer-events-none'
-const H2 = 'text-[clamp(2rem,4.4vw,4rem)] font-bold text-forest leading-[1.08] tracking-tight'
+const H2 = 'text-[clamp(1.9rem,3vw,2.9rem)] font-semibold text-forest leading-[1.12] tracking-tight'
 const FIELD = 'w-full h-12 rounded-full border border-slate-300 bg-white px-5 text-base text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#E6C58A]'
 const LABEL = 'block mb-2 text-sm md:text-base text-white/85'
-const QUESTION = 'text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.05] tracking-tight text-white'
+const QUESTION = 'text-3xl sm:text-4xl md:text-5xl font-semibold leading-[1.1] tracking-tight text-white'
 
 /* ---------------------------- Données ---------------------------- */
 // Les choix du formulaire sont envoyés à l'équipe en anglais (valeurs ci-dessous) ;
@@ -51,8 +54,6 @@ const paces = ['Slow', 'Balanced', 'Active']
 const comforts = ['Comfortable', 'Premium', 'Luxury']
 const groups = ['Solo', 'Couple', 'Family', 'Friends']
 
-// Couleur de chaque carte de « De l'idée à l'itinéraire » (textes : locales/<langue>/tailormade.json, clé steps)
-const STEP_TONES = ['bg-white text-slate-900', 'bg-[#074636] text-white', 'bg-[#C49849] text-white', 'bg-white text-slate-900']
 
 /* ----------------------- Utilitaires GSAP ------------------------ */
 
@@ -72,48 +73,11 @@ const reveal = (targets, from, to, extra = {}) =>
     { transition: 'none', clearProps: 'all', ...to, ...extra }
   )
 
-/* Effet magnétique réutilisable : l'élément suit légèrement le curseur au survol,
-   puis revient avec un léger rebond élastique. */
-function useMagnetic(ref, strength = 0.35) {
-  useLayoutEffect(() => {
-    const el = ref.current
-    if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    if (window.matchMedia('(pointer: coarse)').matches) return // pas de souris, inutile sur tactile
-
-    const onMove = (e) => {
-      const r = el.getBoundingClientRect()
-      const x = e.clientX - (r.left + r.width / 2)
-      const y = e.clientY - (r.top + r.height / 2)
-      gsap.to(el, { x: x * strength, y: y * strength, duration: 0.35, ease: 'power2.out' })
-    }
-    const onLeave = () => gsap.to(el, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' })
-
-    el.addEventListener('mousemove', onMove)
-    el.addEventListener('mouseleave', onLeave)
-    return () => {
-      el.removeEventListener('mousemove', onMove)
-      el.removeEventListener('mouseleave', onLeave)
-    }
-  }, [ref, strength])
-}
-
-function Words({ text, className }) {
-  const words = text.split(' ')
-  return words.map((w, i) => (
-    <React.Fragment key={i}>
-      <span aria-hidden="true" className={`${className} inline-block`}>{w}</span>
-      {i < words.length - 1 ? ' ' : ''}
-    </React.Fragment>
-  ))
-}
-
 /* -------------------------- Composants --------------------------- */
 
 function Pill({ active, onClick, children }) {
   const ref = useRef(null)
   const handleClick = () => {
-    gsap.fromTo(ref.current, { scale: 0.9 }, { scale: 1, duration: 0.4, ease: 'back.out(3)' })
     onClick?.()
   }
   return (
@@ -191,10 +155,10 @@ function Builder({ form, setForm }) {
 
   useGsap(root, () => {
     const trigger = { trigger: root.current, start: 'top 80%', once: true }
-    reveal(root.current, { clipPath: 'inset(8% 4% 0% 4% round 3rem)', opacity: 0.4 }, { clipPath: 'inset(0% 0% 0% 0% round 3rem)', opacity: 1, duration: 1.1, ease: 'expo.out', scrollTrigger: trigger })
-    reveal('.route-stop', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, delay: 0.3, ease: 'power2.out', scrollTrigger: trigger })
-    reveal('.sum-row', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.06, delay: 0.5, ease: 'power2.out', scrollTrigger: trigger })
-    reveal('.interest-card', { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.07, delay: 0.35, ease: 'power3.out', scrollTrigger: trigger })
+    reveal(root.current, { clipPath: 'inset(100% 0% 0% 0% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.5, ease: 'expo.out', scrollTrigger: trigger })
+    reveal('.route-stop', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.08, delay: 0.3, ease: 'expo.out', scrollTrigger: trigger })
+    reveal('.sum-row', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.06, delay: 0.5, ease: 'expo.out', scrollTrigger: trigger })
+    reveal('.interest-card', { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, stagger: 0.07, delay: 0.35, ease: 'expo.out', scrollTrigger: trigger })
   })
 
   // Changement d'étape : la question et ses réponses glissent dans le sens de la marche
@@ -206,13 +170,13 @@ function Builder({ form, setForm }) {
     if (!changed) return
 
     if (sent) {
-      reveal('.thanks > *', { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, stagger: 0.11, ease: 'back.out(1.7)' })
+      reveal('.thanks > *', { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.1, ease: 'expo.out' })
       return
     }
     const dir = step >= oldStep ? 1 : -1
-    reveal('.step-pane', { x: 36 * dir, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: 'power3.out' })
-    reveal('.interest-card', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.05, delay: 0.1, ease: 'power3.out' })
-    reveal('.step-pane .pill', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.025, delay: 0.14, ease: 'power2.out' })
+    reveal('.step-pane', { x: 36 * dir, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: 'expo.out' })
+    reveal('.interest-card', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.05, delay: 0.1, ease: 'expo.out' })
+    reveal('.step-pane .pill', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.025, delay: 0.14, ease: 'expo.out' })
   }, [step, sent])
 
   const summaryKey = JSON.stringify(form)
@@ -227,7 +191,7 @@ function Builder({ form, setForm }) {
   const backdrop = form.interests[form.interests.length - 1] || interests[0].id
 
   return (
-    <section ref={root} id="builder" className={`${W} mt-16 md:mt-28 scroll-mt-6 relative overflow-hidden rounded-[1.5rem] md:rounded-[2rem] ${DARK} text-white`}>
+    <section ref={root} id="builder" className={`${W} mt-16 md:mt-28 scroll-mt-6 relative overflow-hidden rounded-[28px] ${DARK} text-white`}>
       {interests.map((it) => (
         <img key={it.id} src={photo(it.slot)} alt="" loading="lazy" className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${backdrop === it.id ? 'opacity-100' : 'opacity-0'}`} />
       ))}
@@ -356,21 +320,20 @@ function Builder({ form, setForm }) {
   )
 }
 
+// Idée de départ : carte blanche du modèle (circuits.css) ; un clic pré-remplit le formulaire
 function IdeaCard({ it, onSelect }) {
   const t = useT('tailormade')
   return (
-    <li className="idea-card flex">
-      <button type="button" onClick={onSelect} className={`${CARD} w-full text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-[#074636]`}>
-        <span className={`block ${CARD_MEDIA}`}>
-          <img src={it.image} alt="" className={`idea-img ${CARD_IMG}`} />
-        </span>
-        <span className={`idea-text ${CARD_BODY}`}>
-          <span className={`block ${CARD_TITLE.replace('mt-4 ', '')}`}>{it.title}</span>
-          <span className={`block ${CARD_TEXT}`}>{it.text}</span>
-          <span className="mt-auto pt-5 inline-block text-sm font-medium text-forest group-hover:underline">{t('startIdea')}</span>
-        </span>
-      </button>
-    </li>
+    <button type="button" onClick={onSelect} className="idea-card nzct__card w-full text-left">
+      <span className="nzct__photo">
+        <img src={it.image} alt="" className="idea-img" loading="lazy" />
+      </span>
+      <span className="nzct__body idea-text">
+        <span className="nzct__title !mt-0">{it.title}</span>
+        <span className="mt-2 block text-[15px] leading-relaxed text-slate-600">{it.text}</span>
+        <span className="nzct__foot mt-auto">{t('startIdea')}<span aria-hidden="true" className="text-[#C49849]">→</span></span>
+      </span>
+    </button>
   )
 }
 
@@ -388,22 +351,22 @@ function TailorMade() {
   }
 
   useGsap(howRef, () => {
-    reveal('.how-title > *', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.85, stagger: 0.11, ease: 'power3.out', scrollTrigger: { trigger: '.how-title', start: 'top 85%', once: true } })
+    reveal('.how-title > *', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.how-title', start: 'top 85%', once: true } })
 
-    // Chaque carte monte puis reste accrochée : la suivante vient se poser par-dessus
-    gsap.utils.toArray('.step-item').forEach((card) => {
-      reveal(card, { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: card, start: 'top 92%', once: true } })
+    // Le trait pointillé se dessine, chaque étape monte quand elle arrive
+    reveal('.how-track', { scaleY: 0 }, { scaleY: 1, duration: 1.8, ease: 'expo.inOut', scrollTrigger: { trigger: '.how-list', start: 'top 85%', once: true } })
+    gsap.utils.toArray('.step-item').forEach((item) => {
+      reveal(item.querySelectorAll('.step-in'), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: item, start: 'top 90%', once: true } })
     })
   })
 
   /* Idées de départ : dévoilement sobre par clip-path depuis le bas, avec léger dézoom de l'image */
   useGsap(ideasRef, () => {
-    reveal('.ideas-head > *', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, stagger: 0.11, ease: 'power3.out', scrollTrigger: { trigger: '.ideas-head', start: 'top 88%', once: true } })
+    reveal('.ideas-head > *', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.ideas-head', start: 'top 88%', once: true } })
 
     const trigger = { trigger: '.ideas-list', start: 'top 85%', once: true }
-    reveal('.idea-card', { clipPath: 'inset(100% 0% 0% 0% round 0.75rem)' }, { clipPath: 'inset(0% 0% 0% 0% round 0.75rem)', duration: 1.2, stagger: 0.14, ease: 'expo.out', scrollTrigger: trigger })
-    reveal('.idea-img', { scale: 1.12 }, { scale: 1, duration: 1.4, stagger: 0.14, ease: 'power2.out', scrollTrigger: trigger })
-    reveal('.idea-text > *', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.06, delay: 0.5, ease: 'power2.out', scrollTrigger: trigger })
+    reveal('.idea-card', { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, stagger: 0.14, ease: 'expo.out', scrollTrigger: trigger })
+    reveal('.idea-img', { scale: 1.18 }, { scale: 1, duration: 1.8, stagger: 0.14, ease: 'expo.out', scrollTrigger: trigger })
   }, [ideasStatus])
 
   /* Recalcule les positions ScrollTrigger une fois les polices et les images chargées,
@@ -436,23 +399,22 @@ function TailorMade() {
 
         {/* Comment ça marche */}
         <section ref={howRef} id="how" className={`${W} mt-20 md:mt-32 scroll-mt-6`}>
-          <div className="how-title mb-8 md:mb-12 text-center">
+          <div className="how-title mb-6 md:mb-10 text-center">
             <h2 className={H2}>{t('howTitle')}</h2>
-            <p className="mt-4 mx-auto text-base md:text-lg text-slate-700 max-w-3xl">{t('howText')}</p>
+            <p className="mt-4 mx-auto text-base md:text-lg text-slate-600 max-w-3xl">{t('howText')}</p>
           </div>
-          <ol>
+          <ol className="how-list relative max-w-[1100px] mx-auto">
+            <span aria-hidden="true" className="how-track absolute left-[18px] top-10 bottom-10 origin-top -translate-x-1/2 border-l border-dashed border-[#C49849]/70" />
             {t('steps').map((s, i) => (
-              <li
-                key={s.title}
-                style={{ top: `${88 + i * 22}px` }}
-                className={`step-item sticky mb-6 rounded-3xl p-6 md:p-12 shadow-sm min-h-[240px] md:min-h-[280px] grid grid-cols-1 md:grid-cols-[120px_1fr_auto] gap-4 md:gap-10 items-center ${STEP_TONES[i]}`}
-              >
-                <span className="text-6xl md:text-8xl font-medium leading-none opacity-60 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-                <div>
-                  <h3 className="text-2xl md:text-4xl font-bold tracking-tight">{s.title}</h3>
-                  <p className="mt-3 max-w-xl text-sm md:text-lg leading-relaxed opacity-85">{s.text}</p>
+              <li key={s.title} className="step-item relative pl-14 md:pl-16">
+                <span aria-hidden="true" className="step-in absolute left-0 top-7 md:top-9 z-10 flex w-9 h-9 items-center justify-center rounded-full bg-[#C49849] text-white text-sm font-semibold">{i + 1}</span>
+                <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3 md:gap-10 items-center py-6 md:py-8 border-b border-[rgba(12,62,46,.15)]">
+                  <div>
+                    <h3 className="step-in text-[22px] md:text-[26px] font-semibold text-forest">{s.title}</h3>
+                    <p className="step-in mt-2 max-w-2xl text-base md:text-lg text-slate-600 leading-relaxed">{s.text}</p>
+                  </div>
+                  <span className="step-in justify-self-start md:justify-self-end rounded-full border border-[#C49849] px-4 py-2 text-sm font-medium text-[#8a6a2e]">{s.deliverable}</span>
                 </div>
-                <span className="self-start md:self-center rounded-full border border-current px-4 py-2 text-sm">{s.deliverable}</span>
               </li>
             ))}
           </ol>
@@ -461,15 +423,15 @@ function TailorMade() {
         {/* Idées de départ (masquées s'il n'y en a aucune ou si elles n'ont pas pu être chargées) */}
         {ideasStatus !== 'error' && !(ideasStatus === 'ready' && ideas.length === 0) && (
           <section ref={ideasRef} className={`${W} mt-16 md:mt-28`}>
-            <div className="ideas-head">
+            <div className="ideas-head text-center">
               <h2 className={H2}>{t('ideasTitle')}</h2>
-              <p className="mt-3 text-base md:text-lg text-slate-700">{t('ideasText')}</p>
+              <p className="mt-3 text-base md:text-lg text-slate-600">{t('ideasText')}</p>
             </div>
-            <ul className="ideas-list mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="ideas-list nzct__grid nzct__grid--3">
               {ideas.map((it) => (
                 <IdeaCard key={it.id} it={it} onSelect={() => applyPreset({ interests: it.interests, group: it.travellers })} />
               ))}
-            </ul>
+            </div>
           </section>
         )}
 

@@ -167,6 +167,9 @@
 
 /* ---------- tablette et téléphone ---------- */
 
+/* Grille de 3 cartes au plus (idées de départ de la page Sur mesure) */
+.nzct__grid--3 { --nzct-cols: 3; width: min(100%, 1300px); }
+
 @media (max-width: 1279px) { .nzct__grid { --nzct-cols: 3; } }
 @media (max-width: 1023px) { .nzct__grid { --nzct-cols: 2; } }
 
