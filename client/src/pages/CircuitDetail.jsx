@@ -18,8 +18,8 @@ const W = 'w-[90vw] max-w-[1300px]'
 const GOLD = 'bg-[#C49849] hover:bg-[#a9813a]'
 const BTN = 'inline-flex items-center justify-center text-sm md:text-base font-medium px-6 py-3 rounded-full active:scale-95 transition'
 const H2 = 'text-2xl md:text-[28px] font-semibold leading-tight tracking-tight text-forest'
-const FIELD = 'w-full h-12 rounded-full border border-slate-300 bg-white px-5 text-base text-slate-800 focus:outline-none focus:border-slate-700 focus:ring-1 focus:ring-slate-700'
-const LABEL = 'block mb-2 text-sm md:text-base text-slate-700'
+const FIELD = 'w-full h-11 rounded-full border border-slate-300 bg-white px-5 text-[15px] text-slate-800 focus:outline-none focus:border-slate-700 focus:ring-1 focus:ring-slate-700'
+const LABEL = 'block mb-1.5 text-sm text-slate-700'
 
 const ICONS = {
   clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
@@ -362,29 +362,29 @@ function BookingCard({ circuit }) {
     }
   }
 
-  const tabCls = (name) => `flex-1 rounded-full py-3 text-sm md:text-base font-medium transition ${tab === name ? 'bg-[#074636] text-white' : 'text-slate-700 hover:bg-slate-100'}`
+  const tabCls = (name) => `flex-1 rounded-full py-2 text-sm font-medium transition ${tab === name ? 'bg-[#074636] text-white' : 'text-slate-700 hover:bg-slate-100'}`
 
   return (
-    <aside id="booking" className="booking-card scroll-mt-6 rounded-[10px] bg-white p-6 md:p-[30px] lg:sticky lg:top-6 self-start">
-      <p className="mt-2 text-2xl font-semibold text-forest">{t('onRequest')}</p>
+    <aside id="booking" className="booking-card scroll-mt-6 rounded-[10px] bg-white p-5 md:p-6 lg:sticky lg:top-6 self-start">
+      <p className="text-xl font-semibold text-forest">{t('onRequest')}</p>
 
-      <div className="mt-6 flex gap-1 rounded-full border border-slate-200 p-1" role="tablist" aria-label={t('bookingOptions')}>
+      <div className="mt-4 flex gap-1 rounded-full border border-slate-200 p-1" role="tablist" aria-label={t('bookingOptions')}>
         <button type="button" role="tab" aria-selected={tab === 'booking'} onClick={() => switchTab('booking')} className={tabCls('booking')}>{t('booking')}</button>
         <button type="button" role="tab" aria-selected={tab === 'inquiry'} onClick={() => switchTab('inquiry')} className={tabCls('inquiry')}>{t('inquiry')}</button>
       </div>
 
       {tab === 'booking' && (
-        <div className="mt-6 flex flex-col gap-5">
+        <div className="mt-5 flex flex-col gap-4">
           <div>
             <label htmlFor="circuit-date" className={LABEL}>{t('startDate')}</label>
             <input id="circuit-date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className={FIELD} />
           </div>
           <div>
             <p className={LABEL} id="travellers-label">{t('travellers')}</p>
-            <div className="flex items-center justify-between rounded-full bg-[#D5E8E2] px-2 py-2" role="group" aria-labelledby="travellers-label">
-              <button type="button" aria-label={t('fewer')} onClick={() => setTravellers(Math.max(1, travellers - 1))} disabled={travellers <= 1} className="w-10 h-10 rounded-full bg-white text-xl text-slate-800 hover:bg-slate-100 disabled:opacity-40">−</button>
-              <span className="text-lg font-medium text-slate-900" aria-live="polite">{travellers}</span>
-              <button type="button" aria-label={t('more')} onClick={() => setTravellers(Math.min(12, travellers + 1))} disabled={travellers >= 12} className="w-10 h-10 rounded-full bg-white text-xl text-slate-800 hover:bg-slate-100 disabled:opacity-40">+</button>
+            <div className="flex items-center justify-between rounded-full bg-[#D5E8E2] px-1.5 py-1.5" role="group" aria-labelledby="travellers-label">
+              <button type="button" aria-label={t('fewer')} onClick={() => setTravellers(Math.max(1, travellers - 1))} disabled={travellers <= 1} className="w-8 h-8 rounded-full bg-white text-lg text-slate-800 hover:bg-slate-100 disabled:opacity-40">−</button>
+              <span className="text-base font-medium text-slate-900" aria-live="polite">{travellers}</span>
+              <button type="button" aria-label={t('more')} onClick={() => setTravellers(Math.min(12, travellers + 1))} disabled={travellers >= 12} className="w-8 h-8 rounded-full bg-white text-lg text-slate-800 hover:bg-slate-100 disabled:opacity-40">+</button>
             </div>
           </div>
           <BookingAdd item={{ ...tripItem, qty: travellers, date }} />
@@ -393,10 +393,10 @@ function BookingCard({ circuit }) {
       )}
 
       {tab === 'inquiry' && (
-        <form onSubmit={submit} className="mt-6 flex flex-col gap-5">
+        <form onSubmit={submit} className="mt-5 flex flex-col gap-4">
           <input name="name" key={`n-${user?.id}`} defaultValue={user?.name} required autoComplete="name" placeholder={t('name')} aria-label={t('name')} className={FIELD} />
           <input name="email" key={`e-${user?.id}`} defaultValue={user?.email} type="email" required autoComplete="email" placeholder={t('email')} aria-label={t('email')} className={FIELD} />
-          <textarea name="question" rows={4} required placeholder={t('question')} aria-label={t('question')} className="w-full rounded-3xl border border-slate-300 px-5 py-3 text-base focus:outline-none focus:border-slate-700 focus:ring-1 focus:ring-slate-700" />
+          <textarea name="question" rows={4} required placeholder={t('question')} aria-label={t('question')} className="w-full rounded-3xl border border-slate-300 px-5 py-3 text-[15px] focus:outline-none focus:border-slate-700 focus:ring-1 focus:ring-slate-700" />
 
           <button type="submit" disabled={status === 'sending'} className={`${BTN} w-full text-white disabled:opacity-60 disabled:cursor-wait ${GOLD}`}>
             {status === 'sending' ? t('sending') : t('send')}
@@ -643,7 +643,7 @@ function CircuitDetail() {
         </section>
 
         {/* Contenu + réservation */}
-        <section ref={content} className={`${W} mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-[1.7fr_1fr] gap-10 lg:gap-16 items-start`}>
+        <section ref={content} className={`${W} mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] gap-10 lg:gap-16 items-start`}>
           <div className="min-w-0">
             <h2 className={`gs-title ${H2}`}>{t('overview')}</h2>
             <ul className="gs-meta mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
