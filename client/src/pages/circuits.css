@@ -1,5 +1,5 @@
 /* Page Circuits (Circuits.jsx), d'après la page « All tours » du modèle Funway, couleurs et police de l'accueil :
-   onglets des régions (trait + point), grille de cartes blanches. */
+   onglets des régions (points posés sur le trait), grille de cartes blanches centrée. */
 
 /* ---------- onglets ---------- */
 
@@ -8,8 +8,8 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0 clamp(8px, 2vw, 40px);
-  width: min(100%, 1100px);
+  gap: 0;
+  width: min(100%, 1480px);
   margin: 0 auto;
   padding: 0;
 }
@@ -30,7 +30,8 @@
   z-index: 1;
   flex: 1 1 0;
   min-width: max-content;
-  padding: 0 20px 30px;
+  padding: 0 20px 36px;
+  margin-bottom: -1px;
   border-bottom: 2px solid transparent;
   color: #0c3e2e;
   font-size: clamp(15px, 1.1vw, 18px);
@@ -39,33 +40,40 @@
   transition: color .3s, border-color .3s;
 }
 
-/* point sous chaque onglet */
+/* point posé sur le trait, au milieu de chaque onglet */
 .nzct__tab::after {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: 9px;
-  width: 7px;
-  height: 7px;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: rgba(12, 62, 46, .25);
+  background: #C49849;
   transform: translateX(-50%);
-  transition: background .3s;
+  transition: transform .3s;
 }
 
 .nzct__tab:hover { color: #C49849; }
 .nzct__tab.is-active { border-bottom-color: #C49849; }
-.nzct__tab.is-active::after { background: #C49849; }
+.nzct__tab.is-active::after { transform: translateX(-50%) scale(1.25); }
 .nzct__tab:focus-visible { outline: 2px solid #C49849; outline-offset: 4px; border-radius: 6px; }
 
 /* ---------- grille de cartes ---------- */
 
 .nzct__grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(16px, 1.6vw, 30px);
-  margin-top: clamp(32px, 3.4vw, 60px);
+  --nzct-cols: 4;
+  --nzct-gap: clamp(16px, 1.8vw, 34px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--nzct-gap);
+  width: min(100%, 1480px);
+  margin: clamp(40px, 3.6vw, 64px) auto 0;
 }
+
+/* largeur d'une carte : 4 par rangée ; une rangée incomplète reste au milieu */
+.nzct__grid > * { flex: 0 0 calc((100% - (var(--nzct-cols) - 1) * var(--nzct-gap)) / var(--nzct-cols)); }
 
 .nzct__card {
   display: flex;
@@ -148,14 +156,14 @@
 
 /* ---------- tablette et téléphone ---------- */
 
-@media (max-width: 1279px) { .nzct__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 1023px) { .nzct__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1279px) { .nzct__grid { --nzct-cols: 3; } }
+@media (max-width: 1023px) { .nzct__grid { --nzct-cols: 2; } }
 
 @media (max-width: 640px) {
   .nzct__tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
   .nzct__tabs::-webkit-scrollbar { display: none; }
   .nzct__tab { flex: none; padding: 0 14px 26px; }
-  .nzct__grid { grid-template-columns: 1fr; }
+  .nzct__grid { --nzct-cols: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
