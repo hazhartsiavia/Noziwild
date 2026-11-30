@@ -75,10 +75,9 @@ export const PHOTO_PAGES = [
   {
     id: 'about', label: 'About', page: '/about',
     slots: {
-      'about.promise': { label: '“Our promise” card', src: Deux },
+      // Mur de photos sous le titre (10 photos, 5 colonnes) ; photos d'origine : sitePhotoChoices.js
+      ...list('about.gallery', 'Photo wall', Array(10).fill(NosyIranja)),
       'about.mission': { label: 'Mission, large photo', src: NosyIranja },
-      ...list('about.mission', 'Mission, small photo', [Ambanja, NosyLonjo]),
-      ...list('about.expert', 'Travel expert', [Ambanja, NosyLonjo, NosyIranja, Ramena, TeamLookout]),
     },
   },
   {
@@ -208,7 +207,7 @@ const PORTRAIT_BY_SRC = Object.fromEntries(
 // Emplacements affichés avec <SiteMedia> : grands fonds où une vidéo a du sens
 export const VIDEO_SLOTS = new Set([
   'home.hero.1', 'home.hero.2', 'home.hero.4', 'home.hero.5', 'home.hero.6',
-  'dest.cta', 'blog.hero', 'about.promise', 'about.mission', 'act.banner', 'circ.hero', 'circ.cta', 'contact.banner',
+  'dest.cta', 'blog.hero', 'about.mission', 'act.banner', 'circ.hero', 'circ.cta', 'contact.banner',
   'cruise.hero', 'cruise.cta', 'gear.cta', 'exc.hero', 'exc.multi', 'exc.cta', 'food.class',
   'hosting.hero', 'hosting.featured', 'hosting.cta', 'long.hero', 'long.cta', 'photo.cta', 'tm.cta',
   'transport.hero', 'transport.cta', 'auth.background', 'tm.hero.2',

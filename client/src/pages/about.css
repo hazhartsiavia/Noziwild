@@ -1,166 +1,211 @@
-/* Page À propos (About.jsx), d'après le modèle Funway, couleurs et police de l'accueil :
-   grand titre + badge, petite photo qui s'agrandit en carte « Notre promesse » au défilement. */
+/* Page « À propos » (About.jsx), d'après le modèle Glamping X, couleurs et police de l'accueil :
+   titre centré, mur de photos en 5 colonnes, chiffres, mission, valeurs, bandeau vert. */
 
-.nzab { color: #0c3e2e; }
+.nzab {
+  --nzab-forest: #0c3e2e;
+  --nzab-gold: #C49849;
+  --nzab-w: min(90vw, 1300px);
+}
 
-/* ---------- grand titre + badge ---------- */
+/* ---------- boutons ---------- */
+.nzab__buttons { display: flex; flex-wrap: wrap; gap: 12px; }
 
-.nzab__head {
+.nzab__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background .3s, color .3s, border-color .3s, transform .3s;
+}
+
+.nzab__btn:active { transform: scale(.97); }
+.nzab__btn--gold { background: var(--nzab-gold); color: #fff; }
+.nzab__btn--gold:hover { background: #a9813a; }
+.nzab__btn--ghost { border: 1px solid rgba(12, 62, 46, .35); color: var(--nzab-forest); }
+.nzab__btn--ghost:hover { border-color: var(--nzab-forest); background: rgba(255, 255, 255, .5); }
+.nzab__btn--light { border: 1px solid rgba(255, 255, 255, .45); color: #fff; }
+.nzab__btn--light:hover { background: rgba(255, 255, 255, .12); }
+
+.nzab__eyebrow {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #a9813a;
+}
+
+.nzab__h2 {
+  margin: 0;
+  font-size: clamp(30px, 3vw, 46px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.5px;
+  color: var(--nzab-forest);
+}
+
+.nzab__body { margin: 18px 0 0; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.7; color: #475569; }
+
+/* ---------- 1. titre ---------- */
+.nzab__hero {
+  position: relative;
+  z-index: 1;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: clamp(20px, 3vw, 60px);
-  margin-top: clamp(24px, 3vw, 56px);
+  flex-direction: column;
+  align-items: center;
+  width: min(90vw, 760px);
+  padding-top: clamp(36px, 4.4vw, 80px);
+  text-align: center;
 }
 
 .nzab__title {
-  max-width: 15em;
   margin: 0;
-  font-size: clamp(34px, 3.9vw, 76px);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -.03em;
-  text-transform: uppercase;
+  font-size: clamp(40px, 5vw, 82px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -1.5px;
+  color: var(--nzab-forest);
 }
 
-.nzab__badge { flex: none; color: #0c3e2e; }
+.nzab__text { max-width: 36em; margin: 22px 0 0; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.65; color: #475569; }
+.nzab__hero .nzab__buttons { justify-content: center; margin-top: 30px; }
 
-/* Effet machine à écrire : curseur doré qui clignote ; la fin du texte est réservée mais invisible */
-.nzab__caret {
-  display: inline-block;
-  width: .08em;
-  height: .9em;
-  margin-left: .04em;
-  vertical-align: -.06em;
-  background: #C49849;
-  animation: nzab-caret .9s steps(1) infinite;
+/* ---------- 2. mur de photos ---------- */
+/* 5 colonnes d'un bord à l'autre ; celles des bords remontent à côté du titre (ordinateur) */
+.nzab__wall {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(10px, 1.1vw, 18px);
+  width: 104vw;
+  margin-top: clamp(40px, 4vw, 70px);
 }
 
-.nzab__caret.is-done { animation: nzab-caret .9s steps(1) 4 forwards; }
-.nzab__ghost { visibility: hidden; }
+.nzab__col { display: flex; flex-direction: column; gap: clamp(10px, 1.1vw, 18px); will-change: transform; }
 
-@keyframes nzab-caret { 50% { opacity: 0; } }
+.nzab__shot { position: relative; overflow: hidden; border-radius: 14px; background: #BBD9CF; }
+.nzab__shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nzab__shot--tall { aspect-ratio: 4 / 5; }
+.nzab__shot--square { aspect-ratio: 1 / 1; }
 
-@media (prefers-reduced-motion: reduce) { .nzab__caret { display: none; } }
-
-/* ---------- photo qui devient la carte « Notre promesse » ---------- */
-
-.nzab__stage {
-  position: relative;
-  margin-top: clamp(28px, 3vw, 56px);
+@media (min-width: 1024px) {
+  .nzab__col--1,
+  .nzab__col--5 { margin-top: clamp(-340px, -20vw, -200px); }
+  .nzab__col--2,
+  .nzab__col--4 { margin-top: clamp(40px, 4vw, 70px); }
 }
 
-.nzab__promise {
+/* ---------- 3. chiffres ---------- */
+.nzab__stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(28px, 5vw, 96px);
+  width: var(--nzab-w);
+  margin: clamp(56px, 6vw, 110px) 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.nzab__stat-value { margin: 0; font-size: clamp(48px, 5.2vw, 84px); font-weight: 600; line-height: 1; letter-spacing: -1.5px; color: var(--nzab-forest); }
+.nzab__stat-label { margin: 12px 0 0; font-size: clamp(14px, 1vw, 16px); color: #475569; }
+
+/* ---------- 4. mission ---------- */
+.nzab__mission {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 90px);
+  width: var(--nzab-w);
+  margin-top: clamp(56px, 6vw, 110px);
+  padding: clamp(14px, 1.6vw, 26px);
+  border-radius: 28px;
+  background: #F6F1E7;
+}
+
+.nzab__mission-photo { overflow: hidden; aspect-ratio: 6 / 5; border-radius: 20px; background: #BBD9CF; }
+.nzab__mission-text { padding-right: clamp(0px, 3vw, 50px); }
+
+/* ---------- 5. valeurs ---------- */
+.nzab__values { width: var(--nzab-w); margin-top: clamp(64px, 7vw, 130px); }
+
+.nzab__values-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.nzab__values-head .nzab__h2 { max-width: 13em; }
+
+.nzab__values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(36px, 4vw, 64px) clamp(24px, 4vw, 70px);
+  margin: clamp(40px, 4.6vw, 80px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nzab__value-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--nzab-gold);
+}
+
+.nzab__value-icon svg { width: 26px; height: 26px; }
+.nzab__value h3 { margin: 20px 0 0; font-size: clamp(19px, 1.4vw, 22px); font-weight: 600; color: var(--nzab-forest); }
+.nzab__value p { margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: #475569; }
+
+/* ---------- 6. bandeau vert ---------- */
+.nzab__cta {
   position: relative;
   overflow: hidden;
-  min-height: clamp(520px, 68vh, 660px);
+  width: var(--nzab-w);
+  margin-top: clamp(64px, 7vw, 130px);
+  padding: clamp(44px, 5.6vw, 100px) clamp(24px, 4vw, 70px);
   border-radius: 28px;
-  background: #0c3e2e;
+  background: var(--nzab-forest);
   color: #fff;
-  isolation: isolate;
+  text-align: center;
 }
 
-.nzab__promise-media {
+/* halo doré très léger */
+.nzab__cta::before {
+  content: "";
   position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  inset: -40% 20% auto;
+  height: 120%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(196, 152, 73, .18), rgba(196, 152, 73, 0));
+  pointer-events: none;
 }
 
-.nzab__promise-shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(90deg, rgba(7, 42, 31, .25) 0%, rgba(7, 42, 31, .1) 40%, rgba(7, 42, 31, .75) 100%);
-}
-
-.nzab__promise-body {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(22px, 2.4vw, 40px);
-}
-
-.nzab__promise-label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  font-size: clamp(18px, 1.3vw, 22px);
-  font-weight: 500;
-}
-
-.nzab__promise-label span { width: 7px; height: 7px; border-radius: 50%; background: #C49849; }
-
-.nzab__promise-title {
-  margin: 0 0 clamp(18px, 2vw, 32px);
-  font-size: clamp(34px, 3.6vw, 68px);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -.02em;
-  text-align: right;
-}
-
-.nzab__features {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(10px, 1.2vw, 20px);
-  width: min(100%, 1100px);
-  margin-left: auto;
-}
-
-/* Texte + « Besoin d'aide ? » : à droite de la petite photo (ordinateur) */
-.nzab__aside {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: clamp(18px, 2vw, 32px);
-  margin-top: 24px;
-}
-
-.nzab__aside p {
-  max-width: 30em;
-  margin: 0;
-  font-size: clamp(17px, 1.25vw, 22px);
-  line-height: 1.55;
-  color: #55625c;
-}
-
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .nzab__promise { clip-path: inset(0% 51% 33% 15.5% round 18px); }
-  .nzab__promise-body { opacity: 0; }
-  .nzab__aside {
-    position: absolute;
-    top: 12%;
-    left: 68%;
-    right: 3%;
-    margin: 0;
-  }
-}
-
-/* Ordinateur, comme le modèle : titre décalé vers la droite, badge plus bas entre le titre et le texte,
-   plus d'espace avant la photo */
-@media (min-width: 1024px) {
-  .nzab__title { padding-left: clamp(0px, 9vw, 180px); }
-  .nzab__badge { margin-right: clamp(0px, 8vw, 170px); transform: translateY(75%); }
-  .nzab__stage { margin-top: clamp(56px, 6vw, 130px); }
-}
+.nzab__cta-inner { position: relative; display: flex; flex-direction: column; align-items: center; }
+.nzab__cta h2 { max-width: 16em; margin: 0; font-size: clamp(30px, 3.4vw, 54px); font-weight: 600; line-height: 1.12; letter-spacing: -.5px; }
+.nzab__cta p { max-width: 34em; margin: 18px 0 0; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.65; color: rgba(255, 255, 255, .8); }
+.nzab__cta .nzab__buttons { justify-content: center; margin-top: 30px; }
 
 /* ---------- tablette et téléphone ---------- */
-
 @media (max-width: 1023px) {
-  .nzab__head { flex-direction: column; align-items: flex-start; }
-  .nzab__badge { align-self: flex-end; }
-  .nzab__stage { display: flex; flex-direction: column-reverse; gap: 28px; }
-  .nzab__aside { margin-top: 0; }
-  .nzab__promise-title { text-align: left; }
-  .nzab__features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nzab__mission { grid-template-columns: 1fr; }
+  .nzab__mission-text { padding: 0 8px 12px; }
+  .nzab__values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 640px) {
-  .nzab__promise { min-height: 560px; border-radius: 22px; }
+@media (max-width: 767px) {
+  /* 3 colonnes de photos (celles du milieu), décalées comme le modèle */
+  .nzab__wall { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 112vw; }
+  .nzab__col--1,
+  .nzab__col--5 { display: none; }
+  .nzab__col--3 { margin-top: 36px; }
+  .nzab__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+  .nzab__values-grid { grid-template-columns: 1fr; }
 }

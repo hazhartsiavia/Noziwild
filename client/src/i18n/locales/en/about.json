@@ -1,53 +1,55 @@
 {
+  "eyebrow": "About us",
   "title": "Creating Unforgettable Journeys, Together",
   "text": "From the first idea to the last sunset, our team plans every detail so you can simply enjoy the journey.",
-  "helpLabel": "Need Help?",
-  "label": "Our Promise",
-  "cardTitle": "Why Choose Us?",
-  "imageAlt": "A traveler jumping with a backpack",
-  "talkBadge": "Talk to a Travel Expert / Talk to a Travel Expert /",
+  "quote": "Get a quote",
+  "circuits": "See our circuits",
+  "stats": {
+    "destinations": "Destinations to discover",
+    "circuits": "Multi-day circuits",
+    "excursions": "Day excursions",
+    "activities": "Activities to enjoy"
+  },
+  "missionLabel": "Our mission",
+  "missionTitle": "Our Mission & What We Believe In",
+  "missionText": "We design journeys around the people who take them, with honest advice, fair prices and local knowledge you can trust.",
+  "missionImageAlt": "The Noziwild team in the Red Tsingy",
+  "valuesLabel": "Our values",
+  "valuesTitle": "The values that drive everything we do",
+  "explore": "Explore destinations",
+  "values": [
+    {
+      "title": "A local team",
+      "text": "We live in Madagascar and organize every trip ourselves, on the ground."
+    },
+    {
+      "title": "Tailor-made trips",
+      "text": "Your dates, your pace, your wishes: every itinerary is built around you."
+    },
+    {
+      "title": "Honest advice",
+      "text": "We tell you what is truly worth the detour, and what can wait."
+    },
+    {
+      "title": "Clear prices",
+      "text": "A detailed, free quote, with no unpleasant surprises once you arrive."
+    },
+    {
+      "title": "Easy booking",
+      "text": "One contact for circuits, excursions, accommodation and transport."
+    },
+    {
+      "title": "Respect for the island",
+      "text": "Local guides and small groups, to discover Madagascar gently."
+    }
+  ],
+  "ctaTitle": "Ready to discover Madagascar?",
+  "ctaText": "Tell us what you dream of: we reply with an itinerary and a free quote.",
+  "ctaButton": "Contact us",
   "features": [
     "Numerous Routes",
     "Easy Booking",
     "Accommodation",
     "Best Tour Guidance"
-  ],
-  "missionTitle": "Our Mission & What We Believe In",
-  "missionText": "We design journeys around the people who take them, with honest advice, fair prices and local knowledge you can trust.",
-  "photoAlts": [
-    "A smiling traveler exploring a town",
-    "Two friends planning their trip with a map"
-  ],
-  "missionImageAlt": "A traveler walking along a coastal path",
-  "pillars": [
-    "Our Vision",
-    "Our Mission",
-    "Our Value"
-  ],
-  "expertsTitle": "Meet Our Travel Experts",
-  "show": "Show {name}",
-  "previous": "Previous expert",
-  "next": "Next expert",
-  "experts": [
-    {
-      "role": "Local Experience Curator",
-      "bio": "Sarah builds trips around the places locals actually love, from family-run guesthouses to quiet beaches away from the crowds."
-    },
-    {
-      "role": "Adventure Guide",
-      "bio": "Lorem ipsum dolor sit amet consectetur. Pharetra proin eget iaculis nulla commodo sem vitae. Odio vulputate pellentesque id leo."
-    },
-    {
-      "role": "Senior Travel Consultant",
-      "bio": "With more than ten years of planning experience, Mark turns a rough idea into a smooth, well-paced itinerary."
-    },
-    {
-      "role": "Cultural Tour Specialist",
-      "bio": "Lina shares the history, food and traditions of the island, and connects travelers with the people who keep them alive."
-    },
-    {
-      "role": "Wildlife Guide",
-      "bio": "Hery leads small-group wildlife walks and knows exactly when and where to find the island’s most unusual animals."
-    }
   ]
 }

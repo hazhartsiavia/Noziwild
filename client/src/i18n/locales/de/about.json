@@ -1,53 +1,55 @@
 {
+  "eyebrow": "Über uns",
   "title": "Gemeinsam unvergessliche Reisen gestalten",
-  "text": "Von der ersten Idee bis zum letzten Sonnenuntergang plant unser Team jedes Detail, damit Sie die Reise einfach genießen können.",
-  "helpLabel": "Brauchen Sie Hilfe?",
-  "label": "Unser Versprechen",
-  "cardTitle": "Warum wir?",
-  "imageAlt": "Ein Reisender, der mit einem Rucksack springt",
-  "talkBadge": "Sprechen Sie mit einem Reiseexperten / Sprechen Sie mit einem Reiseexperten /",
+  "text": "Von der ersten Idee bis zum letzten Sonnenuntergang plant unser Team jedes Detail, damit Sie Ihre Reise einfach genießen können.",
+  "quote": "Angebot anfragen",
+  "circuits": "Rundreisen ansehen",
+  "stats": {
+    "destinations": "Reiseziele zum Entdecken",
+    "circuits": "Mehrtägige Rundreisen",
+    "excursions": "Tagesausflüge",
+    "activities": "Aktivitäten zum Erleben"
+  },
+  "missionLabel": "Unsere Mission",
+  "missionTitle": "Unsere Mission und unsere Überzeugungen",
+  "missionText": "Wir gestalten Reisen rund um die Menschen, die sie erleben – mit ehrlicher Beratung, fairen Preisen und lokalem Wissen, dem Sie vertrauen können.",
+  "missionImageAlt": "Das Noziwild-Team in den Roten Tsingy",
+  "valuesLabel": "Unsere Werte",
+  "valuesTitle": "Die Werte, die alles leiten, was wir tun",
+  "explore": "Reiseziele entdecken",
+  "values": [
+    {
+      "title": "Ein lokales Team",
+      "text": "Wir leben in Madagaskar und organisieren jede Reise selbst, vor Ort."
+    },
+    {
+      "title": "Maßgeschneiderte Reisen",
+      "text": "Ihre Daten, Ihr Tempo, Ihre Wünsche: Jedes Programm wird für Sie erstellt."
+    },
+    {
+      "title": "Ehrliche Beratung",
+      "text": "Wir sagen Ihnen, was sich wirklich lohnt – und was warten kann."
+    },
+    {
+      "title": "Klare Preise",
+      "text": "Ein ausführliches, kostenloses Angebot, ohne böse Überraschungen vor Ort."
+    },
+    {
+      "title": "Einfache Buchung",
+      "text": "Ein Ansprechpartner für Rundreisen, Ausflüge, Unterkunft und Transport."
+    },
+    {
+      "title": "Respekt für die Insel",
+      "text": "Einheimische Guides und kleine Gruppen, um Madagaskar behutsam zu entdecken."
+    }
+  ],
+  "ctaTitle": "Bereit, Madagaskar zu entdecken?",
+  "ctaText": "Erzählen Sie uns, wovon Sie träumen: Wir antworten mit einem Programm und einem kostenlosen Angebot.",
+  "ctaButton": "Kontakt",
   "features": [
     "Zahlreiche Routen",
     "Einfache Buchung",
     "Unterkünfte",
     "Beste Reiseführung"
-  ],
-  "missionTitle": "Unsere Mission und woran wir glauben",
-  "missionText": "Wir gestalten Reisen rund um die Menschen, die sie unternehmen – mit ehrlicher Beratung, fairen Preisen und lokalem Wissen, auf das Sie sich verlassen können.",
-  "photoAlts": [
-    "Eine lächelnde Reisende, die eine Stadt erkundet",
-    "Zwei Freunde, die ihre Reise mit einer Karte planen"
-  ],
-  "missionImageAlt": "Ein Reisender auf einem Küstenpfad",
-  "pillars": [
-    "Unsere Vision",
-    "Unsere Mission",
-    "Unsere Werte"
-  ],
-  "expertsTitle": "Lernen Sie unsere Reiseexperten kennen",
-  "show": "{name} anzeigen",
-  "previous": "Vorheriger Experte",
-  "next": "Nächster Experte",
-  "experts": [
-    {
-      "role": "Kuratorin für lokale Erlebnisse",
-      "bio": "Sarah plant Reisen rund um die Orte, die Einheimische wirklich lieben – von familiengeführten Gästehäusern bis zu ruhigen Stränden abseits der Menge."
-    },
-    {
-      "role": "Abenteuer-Guide",
-      "bio": "Lorem ipsum dolor sit amet consectetur. Pharetra proin eget iaculis nulla commodo sem vitae. Odio vulputate pellentesque id leo."
-    },
-    {
-      "role": "Leitender Reiseberater",
-      "bio": "Mit über zehn Jahren Planungserfahrung macht Mark aus einer groben Idee eine reibungslose Reise im richtigen Tempo."
-    },
-    {
-      "role": "Spezialistin für Kulturreisen",
-      "bio": "Lina teilt die Geschichte, die Küche und die Traditionen der Insel und bringt Reisende mit den Menschen zusammen, die sie lebendig halten."
-    },
-    {
-      "role": "Naturführer",
-      "bio": "Hery führt Tierbeobachtungen in kleinen Gruppen und weiß genau, wann und wo man die ungewöhnlichsten Tiere der Insel findet."
-    }
   ]
 }

@@ -1,53 +1,55 @@
 {
+  "eyebrow": "Sobre nosotros",
   "title": "Creamos juntos viajes inolvidables",
-  "text": "De la primera idea a la última puesta de sol, nuestro equipo cuida cada detalle para que usted solo tenga que disfrutar del viaje.",
-  "helpLabel": "¿Necesita ayuda?",
-  "label": "Nuestra promesa",
-  "cardTitle": "¿Por qué elegirnos?",
-  "imageAlt": "Un viajero saltando con una mochila",
-  "talkBadge": "Hable con un experto en viajes / Hable con un experto en viajes /",
+  "text": "Desde la primera idea hasta la última puesta de sol, nuestro equipo organiza cada detalle para que solo tenga que disfrutar del viaje.",
+  "quote": "Pedir presupuesto",
+  "circuits": "Ver los circuitos",
+  "stats": {
+    "destinations": "Destinos por descubrir",
+    "circuits": "Circuitos de varios días",
+    "excursions": "Excursiones de un día",
+    "activities": "Actividades para vivir"
+  },
+  "missionLabel": "Nuestra misión",
+  "missionTitle": "Nuestra misión y nuestras convicciones",
+  "missionText": "Diseñamos los viajes en torno a quienes los viven, con consejos honestos, precios justos y un conocimiento local digno de confianza.",
+  "missionImageAlt": "El equipo de Noziwild en los Tsingy rojos",
+  "valuesLabel": "Nuestros valores",
+  "valuesTitle": "Los valores que guían todo lo que hacemos",
+  "explore": "Descubrir los destinos",
+  "values": [
+    {
+      "title": "Un equipo local",
+      "text": "Vivimos en Madagascar y organizamos cada viaje nosotros mismos, sobre el terreno."
+    },
+    {
+      "title": "Viajes a medida",
+      "text": "Sus fechas, su ritmo, sus deseos: cada programa se construye para usted."
+    },
+    {
+      "title": "Consejos honestos",
+      "text": "Le decimos lo que de verdad merece la pena, y lo que puede esperar."
+    },
+    {
+      "title": "Precios claros",
+      "text": "Un presupuesto detallado y gratuito, sin sorpresas desagradables al llegar."
+    },
+    {
+      "title": "Reserva sencilla",
+      "text": "Un solo interlocutor para circuitos, excursiones, alojamiento y transporte."
+    },
+    {
+      "title": "Respeto por la isla",
+      "text": "Guías de la región y grupos pequeños, para descubrir Madagascar con calma."
+    }
+  ],
+  "ctaTitle": "¿Listo para descubrir Madagascar?",
+  "ctaText": "Cuéntenos lo que sueña: le respondemos con un programa y un presupuesto gratuito.",
+  "ctaButton": "Contáctenos",
   "features": [
     "Numerosas rutas",
     "Reserva fácil",
     "Alojamiento",
     "Los mejores guías"
-  ],
-  "missionTitle": "Nuestra misión y lo que creemos",
-  "missionText": "Diseñamos los viajes en torno a quienes los viven, con consejos honestos, precios justos y un conocimiento local de confianza.",
-  "photoAlts": [
-    "Una viajera sonriente explorando una ciudad",
-    "Dos amigos planificando su viaje con un mapa"
-  ],
-  "missionImageAlt": "Un viajero caminando por un sendero costero",
-  "pillars": [
-    "Nuestra visión",
-    "Nuestra misión",
-    "Nuestros valores"
-  ],
-  "expertsTitle": "Conozca a nuestros expertos en viajes",
-  "show": "Mostrar a {name}",
-  "previous": "Experto anterior",
-  "next": "Experto siguiente",
-  "experts": [
-    {
-      "role": "Creadora de experiencias locales",
-      "bio": "Sarah diseña viajes en torno a los lugares que los locales adoran de verdad, desde casas de huéspedes familiares hasta playas tranquilas lejos de las multitudes."
-    },
-    {
-      "role": "Guía de aventura",
-      "bio": "Lorem ipsum dolor sit amet consectetur. Pharetra proin eget iaculis nulla commodo sem vitae. Odio vulputate pellentesque id leo."
-    },
-    {
-      "role": "Asesor de viajes sénior",
-      "bio": "Con más de diez años de experiencia, Mark convierte una idea aún vaga en un itinerario fluido y bien pensado."
-    },
-    {
-      "role": "Especialista en circuitos culturales",
-      "bio": "Lina comparte la historia, la gastronomía y las tradiciones de la isla, y pone a los viajeros en contacto con quienes las mantienen vivas."
-    },
-    {
-      "role": "Guía de fauna",
-      "bio": "Hery dirige paseos de observación de fauna en grupos pequeños y sabe exactamente cuándo y dónde encontrar los animales más insólitos de la isla."
-    }
   ]
 }
