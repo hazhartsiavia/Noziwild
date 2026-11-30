@@ -9,6 +9,7 @@ import pool from '../config/db.js'
 import { LANGUAGES, toCircuitCard } from './circuits.js'
 import { toDestination } from './destinations.js'
 import { toPostCard } from './posts.js'
+import { toOffer } from './offers.js'
 import { PAGES, WORDS } from './seoPages.js'
 import { isHiddenPath, readHiddenPages } from './sitePages.js'
 
@@ -135,6 +136,44 @@ async function circuitMeta(base, lang, slug) {
         provider: { '@id': `${base}/#organization` },
       },
       breadcrumbs(base, lang, [[w.home, '/'], [w.circuits, '/circuits'], [circuit.title, `/circuits/${row.slug}`]]),
+    ],
+  }
+}
+
+// Activités : adresse /activities/<id>-<titre-en-slug>, le titre change avec la langue (même règle que le site,
+// client/src/utils/activityPath.js) ; seul l'id compte pour retrouver l'activité
+const ACTIVITIES = { en: 'Activities', fr: 'Activités', de: 'Aktivitäten', it: 'Attività', es: 'Actividades' }
+const slugify = (text) =>
+  String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+const activityPath = (row, lang) => `/activities/${row.id}-${slugify(toOffer(row, lang).title)}`
+
+async function activityMeta(base, lang, slug) {
+  const id = Number.parseInt(slug, 10)
+  if (!Number.isInteger(id) || !/^\d+(-|$)/.test(slug)) return null
+  const [[row]] = await pool.execute("SELECT * FROM offers WHERE id = ? AND kind = 'activity' AND is_published = 1", [id])
+  if (!row) return null
+  const activity = toOffer(row, lang)
+  const w = WORDS[lang]
+  const path = activityPath(row, lang)
+  const description = activity.description || activity.text
+  return {
+    title: `${activity.title} | ${SITE_NAME}`,
+    description,
+    image: activity.image,
+    // Chaque langue a son propre titre, donc sa propre adresse
+    canonical: `${base}${localPath(path, lang)}`,
+    alternates: ALL_LANGUAGES.map((l) => [l, `${base}${localPath(activityPath(row, l), l)}`]),
+    jsonLd: [
+      {
+        '@type': 'TouristAttraction',
+        name: activity.title,
+        description: shorten(description, 300),
+        url: `${base}${localPath(path, lang)}`,
+        image: absolute(base, activity.image),
+        inLanguage: lang,
+        containedInPlace: { '@type': 'Country', name: 'Madagascar' },
+      },
+      breadcrumbs(base, lang, [[w.home, '/'], [ACTIVITIES[lang] || ACTIVITIES.en, '/activities'], [activity.title, path]]),
     ],
   }
 }
@@ -267,6 +306,7 @@ export async function pageMeta(req, hidden = []) {
     else if (section === 'destinations' && slug && !placeSlug) found = await destinationMeta(base, lang, slug)
     else if (section === 'destinations' && placeSlug && !extra) found = await placeMeta(base, lang, slug, placeSlug)
     else if (section === 'blog' && slug && !placeSlug) found = await postMeta(base, lang, slug)
+    else if (section === 'activities' && slug && !placeSlug) found = await activityMeta(base, lang, slug)
   } catch (error) {
     // Base injoignable : balises par défaut, sans dire 404 (la page existe peut-être)
     console.error('Balises SEO non lues :', error.code || error.message)
@@ -274,7 +314,7 @@ export async function pageMeta(req, hidden = []) {
   }
   // Adresse inconnue : React affiche la page, mais Google doit savoir qu'elle n'existe pas
   if (!found) return { ...meta, title: `${w.notFound} | ${SITE_NAME}`, noindex: true, status: 404 }
-  return { ...meta, ...found, description: shorten(found.description), canonical, alternates }
+  return { ...meta, canonical, alternates, ...found, description: shorten(found.description) }
 }
 
 /* ------------------------------------------------------------------
@@ -343,14 +383,23 @@ export async function sitemapXml(req) {
   const [posts] = await pool.execute('SELECT slug, updated_at FROM blog_posts WHERE is_published = 1 ORDER BY published_on DESC, id DESC')
   for (const p of posts) pages.push({ path: `/blog/${p.slug}`, lastmod: day(p.updated_at) })
 
+  // Activités : une adresse par langue (le titre de l'activité est traduit)
+  const [activities] = await pool.execute("SELECT * FROM offers WHERE kind = 'activity' AND is_published = 1 ORDER BY sort_order, id")
+  for (const a of activities) {
+    const paths = Object.fromEntries(ALL_LANGUAGES.map((l) => [l, activityPath(a, l)]))
+    pages.push({ path: paths.en || paths[ALL_LANGUAGES[0]], paths, lastmod: day(a.updated_at) })
+  }
+
   const hidden = await readHiddenPages()
   const entries = []
-  for (const { path, lastmod } of pages.filter((page) => !isHiddenPath(hidden, page.path))) {
-    const links = ALL_LANGUAGES.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${escapeHtml(`${base}${localPath(path, l)}`)}"/>`)
-    links.push(`<xhtml:link rel="alternate" hreflang="x-default" href="${escapeHtml(`${base}${path}`)}"/>`)
+  for (const { path, paths, lastmod } of pages.filter((page) => !isHiddenPath(hidden, page.path))) {
+    // paths : adresse propre à chaque langue (activités), sinon la même partout
+    const pathIn = (l) => paths?.[l] || path
+    const links = ALL_LANGUAGES.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${escapeHtml(`${base}${localPath(pathIn(l), l)}`)}"/>`)
+    links.push(`<xhtml:link rel="alternate" hreflang="x-default" href="${escapeHtml(`${base}${localPath(pathIn(ALL_LANGUAGES[0]), ALL_LANGUAGES[0])}`)}"/>`)
     for (const lang of ALL_LANGUAGES) {
       entries.push(
-        `  <url><loc>${escapeHtml(`${base}${localPath(path, lang)}`)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}\n    ${links.join('\n    ')}\n  </url>`,
+        `  <url><loc>${escapeHtml(`${base}${localPath(pathIn(lang), lang)}`)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}\n    ${links.join('\n    ')}\n  </url>`,
       )
     }
   }
