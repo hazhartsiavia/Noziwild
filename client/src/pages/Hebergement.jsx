@@ -13,6 +13,7 @@ import { useScrollReveal } from '../utils/useScrollReveal'
 import { usePhoto } from '../sitePhotos'
 import { A } from '../i18n/router'
 import SiteMedia from '../components/SiteMedia'
+import PageCta, { PAGE_CTA_GOLD } from '../components/PageCta'
 
 /* Constantes partagées : mêmes valeurs que dans les autres pages */
 const SECTION_WIDTH = "w-[90vw] xl:w-[95vw]"
@@ -330,23 +331,9 @@ function Faq() {
 function Cta() {
   const t = useT('accommodation')
   return (
-    <div className={`${SECTION_GAP} relative overflow-hidden rounded-3xl min-h-[380px] md:min-h-[460px] flex`}>
-      <SiteMedia slot="hosting.cta" alt="" className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/10" />
-      <div className="relative flex flex-col justify-end p-6 md:p-12 max-w-2xl">
-        <h2 className={ON_IMAGE_TITLE}>{t('ctaTitle')}</h2>
-        <p className="mt-4 text-sm md:text-lg text-white/85 leading-relaxed">
-          {t('ctaText')}
-        </p>
-        <A
-          href="/contact"
-          className="mt-6 md:mt-8 self-start inline-flex items-center gap-3 rounded-full bg-white hover:bg-white/90 transition text-slate-900 pl-6 pr-2.5 py-2.5 font-medium"
-        >
-          {t('ctaButton')}
-          <span className="w-10 h-10 rounded-full bg-[#C49849] flex items-center justify-center text-white"><ArrowIcon /></span>
-        </A>
-      </div>
-    </div>
+    <PageCta title={t('ctaTitle')} text={t('ctaText')}>
+      <A href="/contact" className={PAGE_CTA_GOLD}>{t('ctaButton')}</A>
+    </PageCta>
   )
 }
 

@@ -18,6 +18,7 @@ import { usePhoto } from '../sitePhotos'
 import { A } from '../i18n/router'
 import Icone from '../assets/logo/icon.svg'
 import './about.css'
+import PageCta, { PAGE_CTA_GOLD, PAGE_CTA_GHOST } from '../components/PageCta'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -141,8 +142,6 @@ function About() {
       gsap.fromTo('.nzab__story-cell', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease, stagger: 0.1, clearProps: 'all', scrollTrigger: once('.nzab__story-grid') })
       gsap.fromTo('.nzab__tile', { clipPath: 'inset(100% 0% 0% 0% round 20px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', duration: 1.6, ease, stagger: 0.12, clearProps: 'clipPath', scrollTrigger: once('.nzab__story-photo') })
       gsap.fromTo('.nzab__tile img', { scale: 1.15 }, { scale: 1, duration: 2, ease, stagger: 0.12, clearProps: 'transform', scrollTrigger: once('.nzab__story-photo') })
-      gsap.fromTo('.nzab__cta', { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.3, ease, clearProps: 'all', scrollTrigger: once('.nzab__cta', 'top 92%') })
-      gsap.fromTo('.nzab__cta-inner > *', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease, stagger: 0.1, delay: 0.2, clearProps: 'all', scrollTrigger: once('.nzab__cta', 'top 92%') })
     })
     return () => mm.revert()
   }, [])
@@ -290,17 +289,11 @@ function About() {
           </div>
         </section>
 
-        {/* 6. Bandeau vert final */}
-        <section className="nzab__cta">
-          <div className="nzab__cta-inner">
-            <h2>{t('ctaTitle')}</h2>
-            <p>{t('ctaText')}</p>
-            <div className="nzab__buttons">
-              <A href="/contact" className="nzab__btn nzab__btn--gold">{t('ctaButton')}</A>
-              <a href={PHONE_LINK} className="nzab__btn nzab__btn--light">{PHONE}</a>
-            </div>
-          </div>
-        </section>
+        {/* 4. Appel final commun (PageCta) */}
+        <PageCta title={t('ctaTitle')} text={t('ctaText')}>
+          <A href="/contact" className={PAGE_CTA_GOLD}>{t('ctaButton')}</A>
+          <a href={PHONE_LINK} className={PAGE_CTA_GHOST}>{PHONE}</a>
+        </PageCta>
       </main>
       <Footer />
     </>

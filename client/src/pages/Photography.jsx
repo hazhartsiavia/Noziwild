@@ -15,7 +15,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { usePhoto } from '../sitePhotos'
 import { A } from '../i18n/router'
-import SiteMedia from '../components/SiteMedia'
+import PageCta, { PAGE_CTA_GOLD, PAGE_CTA_GHOST } from '../components/PageCta'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -425,24 +425,14 @@ function Faq() {
   )
 }
 
-// CTA : grande image centrée
+// Appel final commun (PageCta)
 function Cta() {
   const t = useT('photography')
   return (
-    <div className={`${SECTION_GAP} relative overflow-hidden rounded-3xl min-h-[420px] md:min-h-[520px] flex items-center justify-center text-center text-white`}>
-      <SiteMedia slot="photo.cta" alt="" className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-black/55" />
-      <div className="relative px-6 py-12 max-w-3xl">
-        <h2 className="nz-title">{t('ctaTitle')}</h2>
-        <p className="mt-4 text-sm md:text-lg text-white/85 leading-relaxed">
-          {t('ctaText')}
-        </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <A href="/contact" className={`bg-[#C49849] hover:bg-[#b08339] text-white ${BUTTON}`}>{t('ctaBook')}</A>
-          <A href="#gallery" className={`border border-white/50 hover:bg-white/10 text-white ${BUTTON}`}>{t('ctaBack')}</A>
-        </div>
-      </div>
-    </div>
+    <PageCta title={t('ctaTitle')} text={t('ctaText')}>
+      <A href="/contact" className={PAGE_CTA_GOLD}>{t('ctaBook')}</A>
+      <A href="#gallery" className={PAGE_CTA_GHOST}>{t('ctaBack')}</A>
+    </PageCta>
   )
 }
 

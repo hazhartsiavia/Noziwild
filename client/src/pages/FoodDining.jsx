@@ -460,10 +460,11 @@ function Cta() {
   }
 
   return (
-    <div className={`${SECTION_GAP} grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center rounded-3xl bg-[#084838] text-white p-6 md:p-14`}>
+    // Même bloc que l'appel final commun (index.css : .nz-cta), avec le formulaire
+    <div className={`${SECTION_GAP} mb-16 md:mb-24 nz-cta !max-w-[1280px] grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center`}>
       <div>
-        <h2 className="nz-title">{t('ctaTitle')}</h2>
-        <p className="mt-4 text-sm md:text-lg text-white/75 leading-relaxed max-w-md">
+        <h2 className="nz-cta-title">{t('ctaTitle')}</h2>
+        <p className="nz-cta-text max-w-md">
           {t('ctaText')}
         </p>
       </div>

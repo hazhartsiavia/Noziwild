@@ -33,6 +33,40 @@
   .nz-lead { font-size: var(--nz-lead-size); line-height: 1.5; color: var(--nz-muted); }
   .nz-text { font-size: var(--nz-text-size); line-height: 1.6; color: var(--nz-muted); }
   .nz-card-title { font-size: var(--nz-card-title-size); font-weight: 500; line-height: 1.3; letter-spacing: -.2px; } /* couleur : celle du bloc (blanc sur photo, vert sinon) */
+
+  /* Appel final commun (PageCta.jsx et les blocs à formulaire) : bloc arrondi en dégradé vert forêt,
+     titre en dégradé blanc → or clair, texte, boutons en pilule ; marge dessous avant le bloc suivant */
+  .nz-cta {
+    width: calc(100% - 16px);
+    max-width: 1024px;
+    margin-inline: auto;
+    padding: 40px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #0c3e2e 0%, #062219 100%);
+    color: #fff;
+  }
+  @media (min-width: 768px) { .nz-cta { width: 100%; padding: 64px 40px 64px 80px; } }
+  .nz-cta-title {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -.5px;
+    background: linear-gradient(90deg, #fff 0%, #E6C58A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  @media (min-width: 768px) { .nz-cta-title { font-size: 46px; line-height: 60px; } }
+  .nz-cta-text {
+    margin: 8px 0 0;
+    font-size: 18px;
+    line-height: 1.5;
+    background: linear-gradient(90deg, #fff 0%, #E6C58A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 @layer base {

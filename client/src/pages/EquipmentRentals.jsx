@@ -18,7 +18,6 @@ import { useOffers } from '../utils/useOffers'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { usePhoto } from '../sitePhotos'
-import SiteMedia from '../components/SiteMedia'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -376,13 +375,11 @@ function Cta() {
   }
 
   return (
-    <div className={`${SECTION_GAP} relative overflow-hidden rounded-3xl bg-[#084838] text-white`}>
-      <SiteMedia slot="gear.cta" alt="" className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-[#084838]/80" />
-
-      <div className="relative px-6 py-14 md:px-12 md:py-24 text-center">
-        <h2 className="mx-auto max-w-3xl nz-title">{t('ctaTitle')}</h2>
-        <p className="mx-auto mt-4 max-w-xl text-sm md:text-lg text-white/80 leading-relaxed">
+    // Même bloc que l'appel final commun (index.css : .nz-cta), avec le formulaire de demande
+    <div className={`${SECTION_GAP} mb-16 md:mb-24 nz-cta !py-12 md:!py-16 md:!px-16 text-center`}>
+      <div>
+        <h2 className="mx-auto max-w-3xl nz-cta-title">{t('ctaTitle')}</h2>
+        <p className="mx-auto max-w-xl nz-cta-text">
           {t('ctaText')}
         </p>
 

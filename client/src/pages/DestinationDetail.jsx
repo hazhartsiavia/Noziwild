@@ -6,6 +6,7 @@ import OffersStatus from '../components/OffersStatus'
 import { useDestinations } from './destinationsData'
 import { useT } from '../i18n/LanguageContext'
 import { useScrollReveal } from '../utils/useScrollReveal'
+import PageCta, { PAGE_CTA_GOLD } from '../components/PageCta'
 
 const W = 'w-[90vw] xl:w-[95vw]'
 const GOLD = 'bg-[#C49849] hover:bg-[#a9813a]'
@@ -181,11 +182,10 @@ function DestinationDetail() {
           </section>
         )}
 
-        {/* CTA */}
-        <section className={`${W} mt-16 md:mt-24 rounded-[1.5rem] md:rounded-[2rem] bg-white p-8 md:p-14 flex flex-col md:flex-row md:items-center justify-between gap-6`}>
-          <h2 className={`${H2} max-w-2xl`}>{t('detail.ctaTitle', { name: d.name })}</h2>
-          <A href="/contact" className={`${BTN} ${GOLD} text-white self-start md:self-center`}>{t('detail.ctaButton')}</A>
-        </section>
+        {/* Appel final commun (PageCta) */}
+        <PageCta title={t('detail.ctaTitle', { name: d.name })}>
+          <A href="/contact" className={PAGE_CTA_GOLD}>{t('detail.ctaButton')}</A>
+        </PageCta>
       </main>
       <Footer />
     </>

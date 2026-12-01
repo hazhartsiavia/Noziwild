@@ -9,6 +9,7 @@ import { useOffers } from '../utils/useOffers'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { A } from '../i18n/router'
+import PageCta, { PAGE_CTA_GOLD } from '../components/PageCta'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -254,22 +255,13 @@ function Faq() {
   )
 }
 
-// CTA : bandeau en forme de billet
+// Appel final commun (PageCta)
 function Cta() {
   const t = useT('tickets')
-  const notch = "absolute w-8 h-8 rounded-full bg-[#D5E8E2]"
   return (
-    <div className={`${SECTION_GAP} relative overflow-hidden rounded-3xl bg-[#C49849] text-white grid grid-cols-1 md:grid-cols-[1fr_auto]`}>
-      <div className="p-6 md:p-12">
-        <h2 className="nz-title">{t('ctaTitle')}</h2>
-        <p className="mt-3 max-w-xl text-sm md:text-lg text-white/90 leading-relaxed">{t('ctaText')}</p>
-      </div>
-      <div className="relative flex items-center justify-center p-6 md:p-12 border-t-2 md:border-t-0 md:border-l-2 border-dashed border-white/50">
-        <span className={`${notch} -top-4 -left-4 md:left-[-16px]`} />
-        <span className={`${notch} -top-4 -right-4 md:top-auto md:right-auto md:-bottom-4 md:-left-4`} />
-        <A href="/contact" className={`inline-flex items-center gap-3 bg-[#084838] hover:bg-[#0a5c47] text-white ${BUTTON}`}>{t('ctaButton')} <ArrowIcon /></A>
-      </div>
-    </div>
+    <PageCta title={t('ctaTitle')} text={t('ctaText')}>
+      <A href="/contact" className={PAGE_CTA_GOLD}>{t('ctaButton')}</A>
+    </PageCta>
   )
 }
 
