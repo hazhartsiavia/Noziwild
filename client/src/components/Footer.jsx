@@ -1,13 +1,13 @@
-// Pied de page du site (toutes les pages), d'après le modèle Funway, couleurs et police de l'accueil :
-//   haut : titre + inscription à la lettre d'information, trois colonnes de liens (Noziwild, Voyager, Services)
-//          et « Nous contacter » (e-mail, téléphone, adresse du siège)
-//   bas  : grand nom Noziwild à gauche, copyright et « Retour en haut » à droite
-// Libellés : locales/<langue>/footer.json (textes du pied de page), nav.json (noms des pages, comme le menu),
-// contact.json (adresse). Une page masquée dans l'admin disparaît de ses colonnes.
+// Pied de page du site (toutes les pages), d'après le modèle fourni (PrebuiltUI), couleurs et police de Noziwild :
+//   haut : logo, trait dégradé, phrase et contact ; colonnes de liens (Noziwild, Voyager, Services) ;
+//          inscription à la lettre d'information (pilule avec bouton doré)
+//   bas  : trait dégradé, copyright et « Retour en haut », puis le grand mot « Noziwild » coupé en bas
+// Libellés : locales/<langue>/footer.json (textes du pied de page) et nav.json (noms des pages, comme le menu).
+// Une page masquée dans l'admin disparaît de ses colonnes. Styles : footer.css.
 import React, { useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 import { Link } from '../i18n/router'
-import Wordmark from '../assets/logo/wordmark-blanc.svg'
+import LogoPrincipal from '../assets/logo/principal-sur-vert.svg'
 import { useT } from '../i18n/LanguageContext'
 import { useSitePages } from '../context/SitePagesContext'
 import { subscribeNewsletter } from '../api'
@@ -63,6 +63,7 @@ function Newsletter() {
 
   return (
     <div className="nzf__news">
+      <p className="nzf__col-title">{t('newsLabel')}</p>
       <form onSubmit={submit} className="nzf__form">
         <label htmlFor="footer-email" className="sr-only">{t('emailLabel')}</label>
         <input id="footer-email" name="email" type="email" required autoComplete="email" placeholder={t('emailPlaceholder')} />
@@ -77,7 +78,6 @@ function Newsletter() {
 const Footer = () => {
   const t = useT('footer')
   const nav = useT('nav')
-  const contact = useT('contact')
   const { isHidden } = useSitePages()
 
   const column = (title, links, extra) => {
@@ -104,15 +104,17 @@ const Footer = () => {
 
   return (
     <footer className="nzf">
-      <div className="nzf__box">
-        {/* Nuages très légers en fond, comme le modèle */}
-        <span className="nzf__cloud nzf__cloud--1" aria-hidden="true" />
-        <span className="nzf__cloud nzf__cloud--2" aria-hidden="true" />
-
+      <div className="nzf__inner">
         <div className="nzf__grid">
-          <div className="nzf__lead">
-            <p className="nzf__title">{t('newsTitle')}</p>
-            <Newsletter />
+          {/* Marque : logo, trait dégradé, phrase, contact */}
+          <div className="nzf__brand">
+            <Link to="/" aria-label={t('home')} className="nzf__logo"><img src={LogoPrincipal} alt="" /></Link>
+            <span className="nzf__fade-line" aria-hidden="true" />
+            <p className="nzf__tagline">{t('tagline')}</p>
+            <p className="nzf__contact">
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <a href={PHONE_LINK}>{PHONE}</a>
+            </p>
           </div>
 
           {column('Noziwild', COMPANY, !isHidden('/contact') && (
@@ -120,26 +122,20 @@ const Footer = () => {
           ))}
           {column(nav('travel'), TRAVEL)}
           {column(nav('services'), SERVICES)}
-
-          <div className="nzf__col nzf__contact">
-            <p className="nzf__col-title">{t('contactTitle')}</p>
-            <a href={`mailto:${EMAIL}`} className="nzf__big">{EMAIL}</a>
-            <a href={PHONE_LINK} className="nzf__big">{PHONE}</a>
-            <p className="nzf__address">{contact('address')}</p>
-          </div>
+          <Newsletter />
         </div>
+
+        <span className="nzf__rule" aria-hidden="true" />
 
         <div className="nzf__bottom">
-          <Link to="/" aria-label={t('home')} className="nzf__wordmark">
-            <img src={Wordmark} alt="" draggable="false" />
-          </Link>
-          <div className="nzf__legal">
-            <button type="button" onClick={toTop} className="nzf__top-btn">
-              {t('backToTop')}<span><ArrowUp aria-hidden="true" /></span>
-            </button>
-            <p>© {new Date().getFullYear()} Noziwild · Madagascar</p>
-          </div>
+          <p>© {new Date().getFullYear()} Noziwild · Madagascar</p>
+          <button type="button" onClick={toTop} className="nzf__top-btn">
+            {t('backToTop')}<span><ArrowUp aria-hidden="true" /></span>
+          </button>
         </div>
+
+        {/* Grand mot en fond, coupé en bas comme le modèle */}
+        <p className="nzf__giant" aria-hidden="true">Noziwild</p>
       </div>
     </footer>
   )

@@ -1,236 +1,163 @@
-/* Pied de page (Footer.jsx), d'après le modèle Funway avec les couleurs et la police de l'accueil :
-   carte vert forêt arrondie, titre + lettre d'information, colonnes de liens, contact en grand,
-   grand nom Noziwild en bas à gauche, nuages très légers en fond. */
+/* Pied de page (Footer.jsx), d'après le modèle fourni (PrebuiltUI) avec la police et les couleurs de Noziwild :
+   fond vert forêt très sombre sur toute la largeur, colonnes de liens, pilule d'inscription au bouton doré,
+   grand mot « Noziwild » en fond, coupé en bas. */
 
 .nzf {
   display: flex;
-  justify-content: center;
-  width: 100%;
-  padding: clamp(40px, 4.4vw, 80px) 0 clamp(12px, 1.2vw, 20px);
-  background: #D5E8E2;
-}
-
-.nzf__box {
-  position: relative;
-  isolation: isolate;
-  width: 90vw;
+  flex-direction: column;
+  justify-content: flex-end;
   overflow: hidden;
-  padding: clamp(28px, 3vw, 56px) clamp(24px, 4.6vw, 90px) clamp(22px, 2.2vw, 40px);
-  border-radius: 24px;
-  background: #0c3e2e;
+  width: 100%;
+  padding: 80px 16px 0;
+  background: #072a1f;
   color: #fff;
 }
 
-@media (min-width: 1280px) { .nzf__box { width: 95vw; max-width: 95vw; } }
+@media (min-width: 640px) { .nzf { padding-inline: 24px; } }
+@media (min-width: 1024px) { .nzf { padding-inline: 32px; } }
 
-/* Nuages : grandes taches floues, à peine visibles */
-.nzf__cloud {
-  position: absolute;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(213, 232, 226, .16), rgba(213, 232, 226, 0));
-  filter: blur(14px);
-  pointer-events: none;
-}
+.nzf__inner { width: 100%; max-width: 1280px; margin: 0 auto; }
 
-.nzf__cloud--1 { left: 18%; top: 34%; width: 46%; height: 52%; }
-.nzf__cloud--2 { right: 2%; top: -6%; width: 40%; height: 48%; }
-
-/* ---------- haut : titre + lettre, colonnes, contact ---------- */
-
+/* ---------- haut : marque, colonnes, lettre ---------- */
 .nzf__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, .8fr)) minmax(0, 1.3fr);
-  gap: clamp(24px, 2.4vw, 48px);
+  grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, .8fr)) minmax(0, 1.4fr);
+  gap: 48px 32px;
 }
 
-.nzf__title {
-  max-width: 15em;
-  margin: 0;
-  font-size: clamp(26px, 2.1vw, 38px);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -.3px;
-}
+.nzf__logo { display: inline-block; }
+.nzf__logo img { height: 64px; width: auto; }
 
-.nzf__news { margin-top: clamp(20px, 2vw, 36px); max-width: 500px; }
+/* trait qui s'efface vers la droite */
+.nzf__fade-line { display: block; width: 100%; max-width: 208px; height: 2px; margin-top: 32px; background: linear-gradient(90deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0)); }
 
+.nzf__tagline { max-width: 350px; margin: 24px 0 0; font-size: 14px; line-height: 1.65; color: rgba(255, 255, 255, .6); }
+
+.nzf__contact { display: flex; flex-direction: column; gap: 6px; margin: 18px 0 0; font-size: 14px; }
+.nzf__contact a { color: rgba(255, 255, 255, .85); transition: color .3s; }
+.nzf__contact a:hover { color: #E6C58A; }
+
+.nzf__col-title { margin: 0; font-size: 14px; font-weight: 500; color: #fff; }
+
+.nzf__col ul { display: flex; flex-direction: column; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+
+.nzf__link { font-size: 14px; color: rgba(255, 255, 255, .6); transition: color .3s; }
+.nzf__link:hover { color: #fff; }
+
+/* Pilule d'inscription : contour clair, bouton doré en dégradé */
 .nzf__form {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 8px 8px 26px;
+  width: 100%;
+  max-width: 320px;
+  height: 52px;
+  margin-top: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .2);
   border-radius: 999px;
-  background: rgba(255, 255, 255, .14);
-  backdrop-filter: blur(6px);
 }
+
+.nzf__form:focus-within { border-color: #E6C58A; }
 
 .nzf__form input {
   flex: 1;
   min-width: 0;
+  height: 100%;
+  padding-left: 22px;
   border: 0;
   background: transparent;
   color: #fff;
   font: inherit;
-  font-size: 16px;
+  font-size: 14px;
 }
 
-.nzf__form input::placeholder { color: rgba(255, 255, 255, .75); }
+.nzf__form input::placeholder { font-size: 12px; color: rgba(255, 255, 255, .6); }
 .nzf__form input:focus { outline: none; }
-.nzf__form:focus-within { box-shadow: 0 0 0 2px #E6C58A; }
 
 .nzf__form button {
   flex: none;
-  padding: 12px 22px;
+  height: 40px;
+  margin-right: 6px;
+  padding: 0 20px;
   border-radius: 999px;
-  background: #C49849;
+  background: linear-gradient(180deg, #C49849, #d9b26a);
   color: #fff;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 14px;
   cursor: pointer;
-  transition: background .3s, transform .3s;
+  transition: opacity .3s, transform .2s;
 }
 
-.nzf__form button:hover { background: #a9813a; }
+.nzf__form button:hover { opacity: .9; }
+.nzf__form button:active { transform: scale(.95); }
 .nzf__form button:disabled { opacity: .6; cursor: wait; }
 
-.nzf__msg { margin: 12px 0 0 26px; font-size: 15px; color: #BFE3D3; }
+.nzf__msg { margin: 12px 0 0 22px; font-size: 13px; color: #BFE3D3; }
 .nzf__msg--error { color: #FFC9B9; }
 
-.nzf__col-title {
-  margin: 2px 0 16px;
-  font-size: clamp(20px, 1.4vw, 24px);
-  font-weight: 500;
-  color: #fff;
-}
-
-.nzf__col ul {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Lien : un trait doré se dessine dessous au survol */
-.nzf__link {
-  position: relative;
-  font-size: 15px;
-  color: rgba(255, 255, 255, .72);
-  transition: color .3s;
-}
-
-.nzf__link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -3px;
-  width: 100%;
-  height: 1px;
-  background: #C49849;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
-}
-
-.nzf__link:hover { color: #fff; }
-.nzf__link:hover::after { transform: scaleX(1); }
-
-.nzf__contact { display: flex; flex-direction: column; align-items: flex-start; }
-
-.nzf__big {
-  margin-bottom: 8px;
-  font-size: clamp(17px, 1.25vw, 20px);
-  font-weight: 500;
-  color: #fff;
-  overflow-wrap: anywhere;
-  transition: color .3s;
-}
-
-.nzf__big:hover { color: #E6C58A; }
-
-.nzf__address {
-  max-width: 19em;
-  margin: 6px 0 0;
-  font-size: 15px;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, .72);
-}
-
-.nzf a:focus-visible,
-.nzf button:focus-visible { outline: 2px solid #E6C58A; outline-offset: 4px; border-radius: 4px; }
-
-/* ---------- bas : grand nom + copyright ---------- */
+/* ---------- bas : trait, copyright, retour en haut ---------- */
+.nzf__rule { display: block; height: 2px; margin: 64px 0 16px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .14), rgba(255, 255, 255, 0)); }
 
 .nzf__bottom {
+  position: relative;
+  z-index: 1;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: clamp(24px, 2.6vw, 48px);
-}
-
-.nzf__wordmark { display: block; width: min(26vw, 400px); }
-.nzf__wordmark img { display: block; width: 100%; height: auto; }
-
-.nzf__legal {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
-  font-size: 14px;
-  color: rgba(255, 255, 255, .7);
-}
-
-.nzf__legal p { margin: 0; }
-
-.nzf__top-btn {
-  display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  font-size: 15px;
-  color: rgba(255, 255, 255, .85);
-  cursor: pointer;
+  justify-content: space-between;
+  gap: 16px 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, .6);
 }
+
+.nzf__bottom p { margin: 0; }
+
+.nzf__top-btn { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: rgba(255, 255, 255, .6); cursor: pointer; transition: color .3s; }
+.nzf__top-btn:hover { color: #fff; }
 
 .nzf__top-btn span {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid rgba(255, 255, 255, .3);
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, .2);
   border-radius: 50%;
   transition: background .35s, border-color .35s, transform .45s cubic-bezier(.22, 1, .36, 1);
 }
 
-.nzf__top-btn svg { width: 16px; height: 16px; }
+.nzf__top-btn svg { width: 14px; height: 14px; }
 .nzf__top-btn:hover span { background: #C49849; border-color: #C49849; transform: translateY(-3px); }
 
-/* ---------- écrans moyens, tablette et téléphone ---------- */
-
-@media (max-width: 1279px) {
-  .nzf__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .nzf__lead { grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
-  .nzf__news { margin-top: 0; flex: 0 1 480px; }
-  .nzf__contact { grid-column: 1 / -1; }
+/* Grand mot en fond : à peine plus clair que le fond, coupé en bas */
+.nzf__giant {
+  margin: 24px 0 -0.5%;
+  font-size: clamp(4.5rem, 19.5vw, 25rem);
+  font-weight: 800;
+  line-height: .7;
+  letter-spacing: -.06em;
+  text-align: center;
+  color: #0d3a2c;
+  pointer-events: none;
+  user-select: none;
 }
 
-@media (max-width: 767px) {
-  .nzf__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
-  .nzf__lead { display: block; }
-  .nzf__news { margin-top: 18px; }
-  .nzf__form { padding-left: 18px; }
-  .nzf__form input { font-size: 14px; }
-  .nzf__form button { padding: 12px 18px; font-size: 15px; }
-  .nzf__col-title { margin-bottom: 12px; }
-  .nzf__bottom { flex-direction: column; align-items: flex-start; }
-  .nzf__wordmark { width: 70%; }
-  .nzf__legal { align-items: flex-start; }
+@media (min-width: 768px) { .nzf__giant { margin-top: 48px; } }
+
+.nzf a:focus-visible,
+.nzf button:focus-visible { outline: 2px solid #E6C58A; outline-offset: 4px; border-radius: 4px; }
+
+/* ---------- tablette et téléphone ---------- */
+@media (max-width: 1023px) {
+  .nzf__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nzf__brand,
+  .nzf__news { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  .nzf__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nzf__link::after,
   .nzf__top-btn span,
   .nzf__form button { transition: none; }
 }
