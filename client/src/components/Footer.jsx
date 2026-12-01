@@ -96,7 +96,11 @@ const Footer = () => {
     )
   }
 
-  const toTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  // Avec le défilement doux (SmoothScroll.jsx) : remontée glissée ; sinon, défilement du navigateur
+  const toTop = () => {
+    if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.6 })
+    else window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
 
   return (
     <footer className="nzf">

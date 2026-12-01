@@ -44,6 +44,7 @@ import AdminUsers from "./pages/admin/AdminUsers";
 import AdminUser from "./pages/admin/AdminUser";
 import TextsEditor from "./pages/admin/TextsEditor";
 import PageGate from "./pages/PageGate";
+import SmoothScroll from "./components/SmoothScroll";
 
 // Pages du site public, en anglais à la racine (/circuits) et dans les autres langues sous /fr, /de... (/fr/circuits)
 const publicRoutes = (
@@ -92,6 +93,9 @@ function LanguageRoute() {
 
 function App() {
   return (
+    <>
+    {/* Défilement doux du site public (Lenis + GSAP) */}
+    <SmoothScroll />
     <Routes>
       <Route path="/" element={<PageGate />}>{publicRoutes}</Route>
       <Route path=":lang" element={<LanguageRoute />}>{publicRoutes}</Route>
@@ -118,6 +122,7 @@ function App() {
         <Route path="inbox" element={<AdminInbox />} />
       </Route>
     </Routes>
+    </>
   );
 }
 
