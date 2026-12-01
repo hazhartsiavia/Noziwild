@@ -288,13 +288,13 @@
 /* Ordinateur : toute la section tient dans un écran (tailles calées sur la hauteur de l'écran) */
 @media (min-width: 1024px) {
   .nzab__story { min-height: 100vh; padding-block: 4vh; }
-  .nzab__story-title { font-size: min(4.4vw, 7.2vh); margin-top: min(18px, 2vh); }
-  .nzab__story-body { margin-top: min(3vw, 3.4vh); font-size: min(1.2vw, 2.3vh); }
+  .nzab__story-title { font-size: min(4.7vw, 7.7vh); margin-top: min(18px, 2vh); }
+  .nzab__story-body { margin-top: min(3vw, 3.4vh); font-size: min(1.3vw, 2.5vh); }
   .nzab__story-grid { margin-top: min(4vw, 4.4vh); }
   .nzab__story-cell { padding: min(1.6vw, 2.2vh); }
-  .nzab__story-cell dt { font-size: min(2.4vw, 4.2vh); }
-  .nzab__story-cell dd { margin-top: min(12px, 1.3vh); font-size: min(1.05vw, 2vh); }
-  .nzab__story-values li { padding: min(6px, .7vh) 14px; font-size: min(14px, 1.7vh); }
+  .nzab__story-cell dt { font-size: min(2.6vw, 4.5vh); }
+  .nzab__story-cell dd { margin-top: min(12px, 1.3vh); font-size: min(1.15vw, 2.2vh); }
+  .nzab__story-values li { padding: min(6px, .7vh) 14px; font-size: min(15px, 1.85vh); }
   .nzab__story-photo { justify-self: end; width: auto; height: min(84vh, 800px); max-width: 100%; }
 }
 .nzab__tile img { position: absolute; max-width: none; object-fit: cover; }
