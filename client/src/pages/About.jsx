@@ -40,13 +40,13 @@ const MOSAIC = [
 const pct = (v, total) => `${(v / total) * 100}%`
 // Photo qui s'agrandit au défilement (index dans MOSAIC) : la haute photo du centre
 const GROW = 2
-// Carte « Ce que nous organisons » : pages Voyager [clé de nav.json, adresse] ; celle du milieu en avant
+// Carte « Ce que nous organisons » : pages Services [clé de nav.json, adresse] ; celle du milieu en avant
 const OFFER_LINKS = [
-  ['links.circuits', '/circuits'],
-  ['links.excursions', '/excursions'],
-  ['links.activities', '/activities'],
-  ['links.longStay', '/long-stay'],
-  ['links.tailorMade', '/tailor-made'],
+  ['links.accommodation', '/accommodation'],
+  ['links.transport', '/transport'],
+  ['links.guides', '/guides'],
+  ['links.food', '/food-dining'],
+  ['links.equipment', '/equipment-rentals'],
 ]
 
 /* ---------------------------- Icônes des valeurs ---------------------------- */
