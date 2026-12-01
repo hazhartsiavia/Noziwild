@@ -21,7 +21,7 @@ import './circuits.css'
 gsap.registerPlugin(ScrollTrigger)
 
 const W = 'w-[90vw] max-w-[1300px]'
-const H2 = 'text-[clamp(1.9rem,3vw,2.9rem)] font-semibold text-forest leading-[1.12] tracking-tight'
+const H2 = 'nz-title' // échelle commune (index.css)
 
 // Ports : id (champ `port` des excursions) et nom ; sous-titre et texte dans cruise.json → ports
 const PORTS = [
@@ -212,7 +212,7 @@ function CruiseExcursions() {
               {t('promises').map((p) => (
                 <li key={p.title} className="cr-promise rounded-[20px] bg-white p-6 md:p-8">
                   <span aria-hidden="true" className="block w-10 h-[3px] rounded-full bg-[#C49849]" />
-                  <h3 className="mt-5 text-xl md:text-[22px] font-semibold text-forest">{p.title}</h3>
+                  <h3 className="mt-5 nz-card-title text-forest">{p.title}</h3>
                   <p className="mt-2 text-[15px] md:text-base text-slate-600 leading-relaxed">{p.text}</p>
                 </li>
               ))}

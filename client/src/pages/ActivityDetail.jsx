@@ -18,7 +18,7 @@ import './activities.css'
 gsap.registerPlugin(ScrollTrigger)
 
 const W = 'w-[90vw] max-w-[1300px]'
-const H2 = 'text-[26px] md:text-[34px] font-semibold leading-tight tracking-tight text-forest'
+const H2 = 'nz-h3' // échelle commune (index.css)
 const BTN = 'inline-flex items-center justify-center w-full h-11 rounded-full text-sm md:text-base font-medium active:scale-95 transition'
 
 const ICONS = {
@@ -166,7 +166,7 @@ function ActivityDetail() {
         {/* En-tête (d'après le modèle) : fil d'Ariane, titre, grande photo 1300 × 430 */}
         <header ref={header} className={`${W} pt-6 md:pt-10`}>
           {crumb}
-          <h1 className="ad-title mt-4 md:mt-6 text-[clamp(2rem,3.4vw,3rem)] font-bold leading-[1.15] tracking-tight text-forest max-w-5xl">{activity.title}</h1>
+          <h1 className="ad-title mt-4 md:mt-6 nz-h1 max-w-5xl">{activity.title}</h1>
           <div className="ad-photo relative mt-6 md:mt-10 h-[clamp(240px,33vw,430px)] overflow-hidden rounded-[20px] bg-[#BBD9CF]">
             <img src={activity.image} alt={activity.title} className="w-full h-full object-cover" />
           </div>

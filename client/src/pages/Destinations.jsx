@@ -22,7 +22,7 @@ gsap.registerPlugin(ScrollTrigger)
 const W = 'w-[90vw] xl:w-[95vw]'
 const GOLD = 'bg-[#C49849] hover:bg-[#a9813a]'
 const BTN = 'inline-flex items-center justify-center text-sm font-medium px-6 py-3 rounded-full active:scale-95 transition'
-const H2 = 'text-[clamp(2rem,4.4vw,4rem)] font-bold text-forest leading-[1.08] tracking-tight'
+const H2 = 'nz-title' // échelle commune (index.css)
 
 /* ---------------------------- Données ---------------------------- */
 // Noms, accroches, textes et lieux affichés : les mêmes que la page d'accueil (home.regions, même ordre).

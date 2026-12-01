@@ -235,7 +235,7 @@ function Circuits() {
         <section ref={highlightsRef} className={`${SECTION_WIDTH} mt-16 md:mt-24 grid grid-cols-1 md:grid-cols-3 gap-6`}>
           {t('highlights').map((item) => (
             <div key={item.title} className="highlight rounded-3xl bg-white p-6 md:p-8">
-              <h3 className="text-xl md:text-2xl font-bold text-forest">{item.title}</h3>
+              <h3 className="nz-card-title text-forest">{item.title}</h3>
               <p className="mt-3 text-sm md:text-base text-slate-600 leading-relaxed">{item.text}</p>
             </div>
           ))}

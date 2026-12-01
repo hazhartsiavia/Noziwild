@@ -16,11 +16,11 @@ import SiteMedia from '../components/SiteMedia'
 
 /* Constantes partagées : mêmes valeurs que dans les autres pages */
 const SECTION_WIDTH = "w-[90vw] xl:w-[95vw]"
-const SECTION_TITLE = "text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-medium text-forest leading-[1.15] tracking-tight"
-const SECTION_SUBTITLE = "text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed max-w-3xl"
+const SECTION_TITLE = 'nz-title' // échelle commune (index.css)
+const SECTION_SUBTITLE = 'nz-lead max-w-3xl'
 const META_TEXT = "text-xs sm:text-sm"
 const PAGE_TITLE = "text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-bold uppercase leading-none tracking-tight"
-const ON_IMAGE_TITLE = "text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-medium text-white leading-[1.15] tracking-tight"
+const ON_IMAGE_TITLE = "nz-title !text-white" // échelle commune (index.css), en blanc sur la photo
 const BADGE = "inline-block bg-[#C49849] text-white text-xs sm:text-sm font-medium px-3 py-1.5 rounded-sm"
 const BUTTON = "text-sm font-medium px-5 py-2.5 rounded-full"
 const SECTION_GAP = "mt-[50px] md:mt-[100px]"
@@ -143,7 +143,7 @@ function Intro() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-8 lg:gap-16 items-center">
       <div>
-        <p className="mb-3 text-xs sm:text-sm md:text-base uppercase tracking-wide text-slate-700">{intro.label}</p>
+        <p className="mb-3 nz-eyebrow">{intro.label}</p>
         <h2 className={SECTION_TITLE}>{intro.title}</h2>
         <p className={`mt-5 md:mt-6 ${SECTION_SUBTITLE}`}>{intro.text}</p>
       </div>
@@ -170,7 +170,7 @@ function StayCard({ stay }) {
       </div>
       <div className="flex flex-col flex-1 px-3 pt-5 pb-4">
         <p className={`flex items-center gap-1.5 ${META_TEXT} text-slate-600`}><PinIcon />{stay.place}</p>
-        <h3 className="mt-2 text-xl md:text-2xl leading-snug text-forest">{stay.name}</h3>
+        <h3 className="mt-2 nz-card-title text-forest">{stay.name}</h3>
         <ul className="mt-4 flex flex-wrap gap-2">
           {stay.amenities.map((a) => (
             <li key={a} className="rounded-full border border-slate-300 px-3 py-1 text-xs text-slate-700">{a}</li>
@@ -261,7 +261,7 @@ function Criteria() {
         {criteria.map((c) => (
           <li key={c.id} className="rounded-2xl bg-white p-6 md:p-8">
             <span className="w-12 h-12 rounded-full bg-[#C49849] flex items-center justify-center text-white text-lg font-medium">{c.id}</span>
-            <h3 className="mt-6 text-xl md:text-2xl font-medium text-forest leading-snug">{c.title}</h3>
+            <h3 className="mt-6 nz-card-title text-forest">{c.title}</h3>
             <p className="mt-3 text-sm md:text-base leading-relaxed text-slate-600">{c.text}</p>
           </li>
         ))}

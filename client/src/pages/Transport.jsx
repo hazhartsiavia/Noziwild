@@ -19,13 +19,13 @@ gsap.registerPlugin(ScrollTrigger)
 
 /* Constantes partagées : mêmes valeurs que dans About, Explore, Choose, Trips et Blog */
 const SECTION_WIDTH = "w-[90vw] xl:w-[95vw]"
-const SECTION_TITLE = "text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-medium text-forest leading-[1.15] tracking-tight"
-const SECTION_SUBTITLE = "text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed max-w-3xl"
+const SECTION_TITLE = 'nz-title' // échelle commune (index.css)
+const SECTION_SUBTITLE = 'nz-lead max-w-3xl'
 const META_TEXT = "text-xs sm:text-sm"
 // Une seule ligne à partir de la tablette : la taille se calcule sur la longueur du titre (--chars), qui change selon la langue.
 // Sur téléphone, une ligne serait illisible : le titre passe sur deux lignes.
-const HERO_TITLE = "text-[clamp(1.5rem,7vw,2.25rem)] md:whitespace-nowrap md:text-[min(calc((90vw-4rem)/(var(--chars)*0.58)),3rem)] lg:text-[min(calc((90vw-23rem)/(var(--chars)*0.58)),3.5rem)] font-semibold uppercase leading-[1.1] tracking-tight text-white [text-wrap:balance]"
-const ON_IMAGE_TITLE = "text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-medium text-white leading-[1.15] tracking-tight"
+const HERO_TITLE = "text-[clamp(1.5rem,7vw,2.25rem)] md:whitespace-nowrap md:text-[min(calc((90vw-4rem)/(var(--chars)*0.58)),3rem)] lg:text-[min(calc((90vw-23rem)/(var(--chars)*0.58)),3.5rem)] font-bold uppercase leading-[1.05] tracking-tight text-white [text-wrap:balance]"
+const ON_IMAGE_TITLE = "nz-title !text-white" // échelle commune (index.css), en blanc sur la photo
 const SECTION_GAP = "mt-[50px] md:mt-[100px]"
 const GOLD = "bg-[#C49849]"
 const GREEN = "bg-[#074636]"
@@ -270,7 +270,7 @@ function TransportCard({ item, categoryLabel }) {
           <span className="w-px h-4 bg-slate-700" />
           <span>{item.capacity}</span>
         </p>
-        <h3 className="card-line mt-4 text-xl md:text-2xl leading-snug">{item.name}</h3>
+        <h3 className="card-line mt-4 nz-card-title">{item.name}</h3>
         <p className="card-line mt-3 text-sm text-slate-600 leading-relaxed">{item.text}</p>
         <ul className="mt-4 flex flex-col gap-2 text-sm text-slate-700">
           {item.perks.map((perk) => (
@@ -390,7 +390,7 @@ function HowItWorks() {
             <span className={`step-badge w-12 h-12 rounded-full ${GOLD} flex items-center justify-center text-white text-lg font-medium`}>
               {step.id}
             </span>
-            <h3 className="mt-6 text-xl md:text-2xl font-medium text-forest leading-snug">{step.title}</h3>
+            <h3 className="mt-6 nz-card-title text-forest">{step.title}</h3>
             <p className="mt-3 text-sm md:text-base leading-relaxed text-slate-600">{step.text}</p>
           </li>
         ))}
@@ -436,7 +436,7 @@ function Included() {
             return (
               <div key={item.id} className="inc-card relative rounded-2xl bg-white p-5 pt-12 md:pt-14">
                 <span className={`absolute right-4 -top-5 w-12 h-12 md:w-14 md:h-14 rounded-xl ${GOLD} text-white flex items-center justify-center`}><Icon size={24} aria-hidden="true" /></span>
-                <h3 className="text-lg md:text-xl font-medium leading-snug text-forest">{item.title}</h3>
+                <h3 className="nz-card-title text-forest">{item.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.text}</p>
               </div>
             )

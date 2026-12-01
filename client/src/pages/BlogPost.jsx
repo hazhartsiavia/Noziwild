@@ -107,7 +107,7 @@ function Cta({ block }) {
 function Block({ block }) {
   const { lang } = useLanguage()
   if (block.type === 'heading') {
-    return <h2 className={`${TEXT} mt-12 md:mt-16 text-[clamp(1.6rem,2.4vw,2.25rem)] font-semibold leading-tight tracking-tight text-forest`}>{block.text}</h2>
+    return <h2 className={`${TEXT} mt-12 md:mt-16 nz-h3`}>{block.text}</h2>
   }
   if (block.type === 'paragraph') {
     // Lignes vides : nouveaux paragraphes
@@ -167,7 +167,7 @@ function BlogPost() {
     return (
       <Shell>
         <section className={`${W} mt-16 rounded-3xl bg-white p-10 text-center`}>
-          <h1 className="text-3xl md:text-5xl font-medium tracking-tight text-forest">{t('notFoundTitle')}</h1>
+          <h1 className="nz-h1">{t('notFoundTitle')}</h1>
           <p className="mt-4 text-slate-600">{t('notFoundText')}</p>
           <A href="/blog" className={`${BTN} mt-6 bg-[#074636] hover:bg-[#0a5c47] text-white`}>{t('allArticles')}</A>
         </section>
@@ -187,7 +187,7 @@ function BlogPost() {
               <ChevronRight className="w-4 h-4 text-[#C49849]" aria-hidden="true" />
               <A href="/blog" className="hover:text-[#a9813a]">{t('crumb')}</A>
             </nav>
-            <h1 className="mt-5 md:mt-7 max-w-5xl text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.15] tracking-tight text-forest">{post.title}</h1>
+            <h1 className="mt-5 md:mt-7 max-w-5xl nz-h1">{post.title}</h1>
             <p className="mt-4 md:mt-6 flex items-center gap-3 text-sm md:text-lg text-slate-600">
               <span>{formatDate(post.date, lang)}</span>
               <span aria-hidden="true" className="w-[1.5px] h-4 bg-forest" />
@@ -208,7 +208,7 @@ function BlogPost() {
         {related.length > 0 && (
           <section className={`${W} mt-20 md:mt-28`}>
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="text-[clamp(1.75rem,3vw,2.75rem)] font-medium leading-tight tracking-tight text-forest">{t('related')}</h2>
+              <h2 className="nz-title">{t('related')}</h2>
               <A href="/blog" className="text-sm md:text-base font-medium text-forest underline-offset-4 hover:underline">{t('allArticles')}</A>
             </div>
             <div className="nzb__grid !mt-8 md:!mt-10">

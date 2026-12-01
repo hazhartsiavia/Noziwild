@@ -29,7 +29,7 @@ const W = 'w-[90vw] max-w-[1300px]'
 const GOLD = 'bg-[#C49849] hover:bg-[#a9813a]'
 const DARK = 'bg-[#074636]'
 const BTN = 'inline-flex items-center justify-center text-sm md:text-base font-medium px-6 py-3 rounded-full active:scale-95 transition disabled:opacity-40 disabled:pointer-events-none'
-const H2 = 'text-[clamp(1.9rem,3vw,2.9rem)] font-semibold text-forest leading-[1.12] tracking-tight'
+const H2 = 'nz-title' // échelle commune (index.css)
 const FIELD = 'w-full h-12 rounded-full border border-slate-300 bg-white px-5 text-base text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#E6C58A]'
 const LABEL = 'block mb-2 text-sm md:text-base text-white/85'
 const QUESTION = 'text-3xl sm:text-4xl md:text-5xl font-semibold leading-[1.1] tracking-tight text-white'
@@ -410,7 +410,7 @@ function TailorMade() {
                 <span aria-hidden="true" className="step-in absolute left-0 top-7 md:top-9 z-10 flex w-9 h-9 items-center justify-center rounded-full bg-[#C49849] text-white text-sm font-semibold">{i + 1}</span>
                 <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3 md:gap-10 items-center py-6 md:py-8 border-b border-[rgba(12,62,46,.15)]">
                   <div>
-                    <h3 className="step-in text-[22px] md:text-[26px] font-semibold text-forest">{s.title}</h3>
+                    <h3 className="step-in nz-h3">{s.title}</h3>
                     <p className="step-in mt-2 max-w-2xl text-base md:text-lg text-slate-600 leading-relaxed">{s.text}</p>
                   </div>
                   <span className="step-in justify-self-start md:justify-self-end rounded-full border border-[#C49849] px-4 py-2 text-sm font-medium text-[#8a6a2e]">{s.deliverable}</span>

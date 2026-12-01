@@ -23,7 +23,7 @@ import './activities.css'
 gsap.registerPlugin(ScrollTrigger)
 
 const W = 'w-[90vw] max-w-[1300px]'
-const H2 = 'text-[clamp(1.9rem,3vw,2.9rem)] font-semibold text-forest leading-[1.12] tracking-tight'
+const H2 = 'nz-title' // échelle commune (index.css)
 
 // Lieux des 4 semaines (noms propres, non traduits) ; textes dans longstay.json → weeks
 const WEEK_PLACES = ['Antananarivo', 'Diego Suarez', 'Ambanja', 'Nosy Be']
@@ -153,7 +153,7 @@ function Formats() {
             </div>
             <div className="fmt-body px-3 pb-5 lg:p-0">
               <p className="text-sm md:text-base font-semibold text-[#a9813a]">{f.tab}</p>
-              <h3 className="mt-2 text-[26px] md:text-[34px] font-semibold leading-tight tracking-tight text-forest">{f.title}</h3>
+              <h3 className="mt-2 nz-h3">{f.title}</h3>
               <p className="mt-4 text-base md:text-lg text-slate-600 leading-[1.7]">{f.text}</p>
               <ul className="mt-6 flex flex-col gap-3">
                 {f.points.map((p) => (
@@ -201,7 +201,7 @@ function Weeks() {
             <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-5 md:gap-10 items-center py-6 md:py-8 border-b border-[rgba(12,62,46,.15)]">
               <div className="wk-text">
                 <p className="text-sm md:text-base font-medium text-[#a9813a]">{w.week}</p>
-                <h3 className="mt-1 text-[22px] md:text-[26px] font-semibold text-forest">{WEEK_PLACES[i]}</h3>
+                <h3 className="mt-1 nz-h3">{WEEK_PLACES[i]}</h3>
                 <p className="mt-2 max-w-2xl text-base md:text-lg text-slate-600 leading-relaxed">{w.text}</p>
               </div>
               <div className="wk-shot relative w-full sm:w-[220px] md:w-[260px] aspect-[4/3] overflow-hidden rounded-[14px] bg-[#BBD9CF]">

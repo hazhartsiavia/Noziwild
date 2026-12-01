@@ -13,7 +13,7 @@ import { useScrollReveal } from '../utils/useScrollReveal'
 const W = 'w-[90vw] xl:w-[95vw]'
 const GOLD = 'bg-[#C49849] hover:bg-[#a9813a]'
 const BTN = 'inline-flex items-center justify-center text-sm md:text-base font-medium px-6 py-3 rounded-full active:scale-95 transition'
-const H2 = 'text-2xl md:text-4xl font-medium leading-tight tracking-tight text-slate-900'
+const H2 = 'nz-h3' // échelle commune (index.css)
 const FIELD = 'w-full h-12 rounded-full border border-slate-300 bg-white px-5 text-base text-slate-800 focus:outline-none focus:border-slate-700 focus:ring-1 focus:ring-slate-700'
 
 const ICONS = {
@@ -158,7 +158,7 @@ function PlaceDetail() {
           <nav aria-label="Breadcrumb" className="text-sm md:text-base text-slate-700">
             <A href="/" className="hover:underline">{t('place.home')}</A> / <A href="/destinations" className="hover:underline">{t('place.destinations')}</A> / <A href={`/destinations/${d.slug}`} className="hover:underline">{d.name}</A> / {place.name}
           </nav>
-          <h1 className="mt-5 text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-semibold leading-[1.05] tracking-tight text-forest max-w-5xl">{place.name}</h1>
+          <h1 className="mt-5 nz-h1 max-w-5xl">{place.name}</h1>
           <p className="mt-3 text-lg md:text-2xl text-slate-700 max-w-3xl">{place.text}</p>
 
           <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-2 text-sm md:text-base text-slate-700">
@@ -209,7 +209,7 @@ function PlaceDetail() {
               <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5">
                 {[[t('place.included'), place.included, '✓'], [t('place.excluded'), place.excluded, '×']].map(([title, list, mark]) => list && (
                   <div key={title} className="rounded-3xl bg-white p-6 md:p-8">
-                    <h3 className="text-xl font-bold text-forest">{title}</h3>
+                    <h3 className="nz-card-title text-forest">{title}</h3>
                     <ul className="mt-4 flex flex-col gap-2">
                       {list.map((x) => <li key={x} className="flex gap-3 text-sm md:text-base text-slate-700"><span aria-hidden="true" className="text-[#a9813a] font-semibold">{mark}</span>{x}</li>)}
                     </ul>
@@ -219,7 +219,7 @@ function PlaceDetail() {
             )}
 
             <div className="mt-8 rounded-3xl bg-[#074636] text-white p-6 md:p-8">
-              <h3 className="text-xl font-bold">{t('place.goodToKnow')}</h3>
+              <h3 className="nz-card-title">{t('place.goodToKnow')}</h3>
               <p className="mt-3 text-sm md:text-base text-white/75 leading-relaxed">{t('place.bestTime', { time: d.best })} {d.tip}</p>
             </div>
           </div>

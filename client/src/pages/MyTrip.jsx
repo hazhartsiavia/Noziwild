@@ -15,7 +15,7 @@ import { useSitePages } from '../context/SitePagesContext'
 import { useScrollReveal } from '../utils/useScrollReveal'
 
 const CARD = 'rounded-3xl bg-white p-5 md:p-7'
-const H1 = 'text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-slate-900'
+const H1 = 'nz-h1'
 const MUTED = 'text-sm md:text-base text-slate-600'
 const TEXTAREA = 'w-full rounded-3xl border border-slate-300 bg-white px-6 py-3 text-base text-slate-800 focus:outline-none focus:border-slate-700 focus:ring-1 focus:ring-slate-700 transition'
 const SMALL_FIELD = 'h-10 rounded-full border border-slate-300 bg-white px-4 text-sm text-slate-800 focus:outline-none focus:border-slate-700 focus:ring-1 focus:ring-slate-700'
@@ -56,7 +56,7 @@ function ItemCard({ item }) {
         )}
         <div className="min-w-0 flex-1">
           <p className="text-xs md:text-sm uppercase tracking-wide text-[#9a742f]">{kinds[item.kind] || item.kind}</p>
-          <h3 className="mt-1 text-lg md:text-xl font-bold leading-snug text-forest">
+          <h3 className="mt-1 text-lg md:nz-card-title leading-snug text-forest">
             {item.link ? <Link to={item.link} className="hover:underline">{item.title}</Link> : item.title}
           </h3>
           {item.details && <p className="mt-1 text-sm text-slate-600 break-words">{item.details}</p>}

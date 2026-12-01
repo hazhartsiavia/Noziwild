@@ -50,7 +50,7 @@
 .nzac__name {
   margin: 0;
   padding: clamp(16px, 1.4vw, 22px) 8px clamp(14px, 1.2vw, 18px);
-  font-size: clamp(18px, 1.35vw, 24px);
+  font-size: var(--nz-card-title-size);
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -.2px;

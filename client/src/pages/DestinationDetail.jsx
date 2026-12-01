@@ -10,7 +10,7 @@ import { useScrollReveal } from '../utils/useScrollReveal'
 const W = 'w-[90vw] xl:w-[95vw]'
 const GOLD = 'bg-[#C49849] hover:bg-[#a9813a]'
 const BTN = 'inline-flex items-center justify-center text-sm font-medium px-6 py-3 rounded-full active:scale-95 transition'
-const H2 = 'text-[clamp(2rem,4.4vw,4rem)] font-bold text-forest leading-[1.08] tracking-tight'
+const H2 = 'nz-title' // échelle commune (index.css)
 
 function NotFound() {
   const t = useT('destinations')
@@ -68,7 +68,7 @@ function PlacesCarousel({ d }) {
               <div className="aspect-[4/3] overflow-hidden rounded-[1.5rem]">
                 <img src={v.image} alt={v.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
               </div>
-              <h3 className="mt-4 text-xl md:text-2xl font-bold text-forest group-hover:underline">{v.name}</h3>
+              <h3 className="mt-4 nz-card-title text-forest group-hover:underline">{v.name}</h3>
               <p className="mt-2 text-sm md:text-base text-slate-600 leading-relaxed">{v.text}</p>
               <span className="mt-3 inline-block text-sm font-medium text-[#a9813a]">{t('detail.readMore')}</span>
             </A>
@@ -141,7 +141,7 @@ function DestinationDetail() {
                 <img src={item.image} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#072a1f]/85 via-[#072a1f]/10 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6">
-                  <h3 className="text-xl md:text-2xl font-bold">{item.title}</h3>
+                  <h3 className="nz-card-title">{item.title}</h3>
                   <p className="mt-2 text-sm text-white/80 leading-snug">{item.text}</p>
                 </div>
               </li>
@@ -154,11 +154,11 @@ function DestinationDetail() {
         {/* Pratique */}
         <section className={`${W} mt-16 md:mt-24 rounded-[1.5rem] md:rounded-[2rem] bg-[#074636] text-white p-6 sm:p-10 md:p-14 grid grid-cols-1 md:grid-cols-2 gap-10`}>
           <div>
-            <h3 className="text-xl md:text-2xl font-bold">{t('detail.getting')}</h3>
+            <h3 className="nz-card-title">{t('detail.getting')}</h3>
             <p className="mt-3 text-sm md:text-base text-white/75 leading-relaxed">{d.getting}</p>
           </div>
           <div>
-            <h3 className="text-xl md:text-2xl font-bold">{t('detail.tip')}</h3>
+            <h3 className="nz-card-title">{t('detail.tip')}</h3>
             <p className="mt-3 text-sm md:text-base text-white/75 leading-relaxed">{d.tip}</p>
           </div>
         </section>

@@ -17,7 +17,7 @@ gsap.registerPlugin(ScrollTrigger)
 const W = 'w-[90vw] max-w-[1300px]'
 const GOLD = 'bg-[#C49849] hover:bg-[#a9813a]'
 const BTN = 'inline-flex items-center justify-center text-sm md:text-base font-medium px-6 py-3 rounded-full active:scale-95 transition'
-const H2 = 'text-2xl md:text-[28px] font-semibold leading-tight tracking-tight text-forest'
+const H2 = 'nz-h3' // échelle commune (index.css)
 const FIELD = 'w-full h-11 rounded-full border border-slate-300 bg-white px-5 text-[15px] text-slate-800 focus:outline-none focus:border-slate-700 focus:ring-1 focus:ring-slate-700'
 const LABEL = 'block mb-1.5 text-sm text-slate-700'
 
@@ -607,7 +607,7 @@ function CircuitDetail() {
             <span aria-hidden="true" className="text-[#C49849]">›</span>
             <Link to="/circuits" className="hover:text-[#a9813a]">{t('circuits')}</Link>
           </nav>
-          <h1 className="detail-title mt-4 text-[clamp(2rem,3.4vw,3rem)] font-medium leading-[1.15] tracking-tight text-forest max-w-5xl">{circuit.title}</h1>
+          <h1 className="detail-title mt-4 nz-h1 max-w-5xl">{circuit.title}</h1>
 
           <div className="detail-meta mt-3 flex flex-wrap items-center gap-x-8 gap-y-2 text-sm md:text-base text-slate-600">
             <span className="flex items-center gap-2"><Icon name="compass" className="w-5 h-5 text-[#C49849]" />{t('inMadagascar', { region: circuit.regionLabel || circuit.region })}</span>
@@ -671,7 +671,7 @@ function CircuitDetail() {
             <Itinerary circuit={circuit} />
 
             <div className="gs-know mt-12 rounded-[10px] bg-[#0c3e2e] text-white p-6 md:p-8">
-              <h3 className="text-xl font-bold">{t('goodToKnow')}</h3>
+              <h3 className="nz-card-title">{t('goodToKnow')}</h3>
               <p className="mt-3 text-sm md:text-base text-white/75 leading-relaxed">
                 {circuit.bestTime && `${t('bestTime', { time: circuit.bestTime })} `}{circuit.tip} {t('adaptable')}
               </p>

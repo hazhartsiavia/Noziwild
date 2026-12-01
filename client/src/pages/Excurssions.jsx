@@ -21,7 +21,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const W = 'w-[90vw] max-w-[1480px]'
 const BTN = 'inline-flex items-center justify-center text-sm md:text-base font-medium px-6 py-3 rounded-full active:scale-95 transition'
-const H2 = 'text-[clamp(1.9rem,3vw,2.9rem)] font-semibold text-forest leading-[1.12] tracking-tight'
+const H2 = 'nz-title' // échelle commune (index.css)
 
 // Ordre des onglets : les lieux connus d'abord, un lieu ajouté depuis l'admin s'ajoute à la fin
 const REGION_ORDER = ['Nosy Be', 'Diego Suarez']
@@ -176,7 +176,7 @@ function Excursions() {
             {t('steps').map((s, i) => (
               <li key={s.title} className="day-step relative flex flex-col items-center text-center">
                 <span className="relative z-10 flex w-9 h-9 items-center justify-center rounded-full bg-[#C49849] text-white text-sm font-semibold">{i + 1}</span>
-                <h3 className="mt-5 text-lg md:text-xl font-semibold text-forest">{s.title}</h3>
+                <h3 className="mt-5 nz-card-title text-forest">{s.title}</h3>
                 <p className="mt-2 max-w-[16rem] text-[15px] md:text-base text-slate-600 leading-relaxed">{s.text}</p>
               </li>
             ))}

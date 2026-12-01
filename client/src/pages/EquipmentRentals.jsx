@@ -24,10 +24,10 @@ gsap.registerPlugin(ScrollTrigger)
 
 /* Constantes partagées : mêmes valeurs que dans les autres pages */
 const SECTION_WIDTH = "w-[90vw] xl:w-[95vw]"
-const SECTION_TITLE = "text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-medium text-forest leading-[1.15] tracking-tight"
-const SECTION_SUBTITLE = "text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed max-w-3xl"
+const SECTION_TITLE = 'nz-title' // échelle commune (index.css)
+const SECTION_SUBTITLE = 'nz-lead max-w-3xl'
 const META_TEXT = "text-xs sm:text-sm"
-const STATEMENT_TITLE = "text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-medium uppercase leading-[1.15] tracking-tight text-forest"
+const STATEMENT_TITLE = "text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold uppercase leading-[1.05] tracking-tight text-forest" // même poids que la bannière commune (PageHero)
 const BUTTON = "text-sm font-medium px-5 py-2.5 rounded-full md:px-6 md:py-3 active:scale-95 transition"
 const SECTION_GAP = "mt-[60px] md:mt-[120px]"
 
@@ -86,7 +86,7 @@ function Hero({ counts, onPick }) {
     <section>
       <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-6 lg:gap-16 lg:items-end">
         <div>
-          <p data-hero className="mb-4 text-xs sm:text-sm md:text-base uppercase tracking-wide text-slate-700">{t('eyebrow')}</p>
+          <p data-hero className="mb-4 nz-eyebrow">{t('eyebrow')}</p>
           <h1 data-hero className={STATEMENT_TITLE}>{t('title')}</h1>
         </div>
         <div data-hero>
@@ -133,7 +133,7 @@ function GearCard({ item, qty, onChange }) {
         <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-slate-800">{label}</span>
       </div>
       <div className="flex flex-col flex-1 p-4 md:p-5">
-        <h3 className="text-lg md:text-xl font-medium text-forest">{item.name}</h3>
+        <h3 className="nz-card-title text-forest">{item.name}</h3>
         <p className="mt-2 text-sm text-slate-600 leading-relaxed">{item.text}</p>
         <ul className="mt-3 flex flex-wrap gap-2">
           {item.specs.map((s) => <li key={s} className="rounded-full bg-[#D5E8E2] px-3 py-1 text-xs text-slate-700">{s}</li>)}
@@ -235,7 +235,7 @@ function Catalog({ category, setCategory, gear, status }) {
         {/* Liste de location : reste visible au défilement sur grand écran */}
         <aside className="lg:sticky lg:top-8 rounded-3xl bg-[#084838] text-white p-5 md:p-7">
           <div className="flex items-center justify-between gap-3">
-            <h3 className="text-xl md:text-2xl font-medium">{t('listTitle')}</h3>
+            <h3 className="nz-card-title">{t('listTitle')}</h3>
             <span className="rounded-full bg-white/15 px-3 py-1 text-sm tabular-nums">{itemCount === 1 ? t('itemOne') : t('items', { count: itemCount })}</span>
           </div>
 
@@ -310,7 +310,7 @@ function Pickup() {
           <li key={p.id} className="flex items-center gap-4 md:gap-6 rounded-2xl bg-white p-4 md:p-6">
             <span className="shrink-0 w-12 h-12 md:w-16 md:h-16 rounded-full bg-[#084838] text-white flex items-center justify-center">{pickupIcons[p.icon]}</span>
             <div className="flex-1">
-              <h3 className="text-base md:text-2xl font-medium text-forest">{p.title}</h3>
+              <h3 className="nz-card-title text-forest">{p.title}</h3>
               <p className="mt-1 text-sm md:text-base text-slate-600 leading-relaxed">{p.text}</p>
             </div>
           </li>
@@ -381,7 +381,7 @@ function Cta() {
       <div className="absolute inset-0 bg-[#084838]/80" />
 
       <div className="relative px-6 py-14 md:px-12 md:py-24 text-center">
-        <h2 className="mx-auto max-w-3xl text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.15] tracking-tight">{t('ctaTitle')}</h2>
+        <h2 className="mx-auto max-w-3xl nz-title">{t('ctaTitle')}</h2>
         <p className="mx-auto mt-4 max-w-xl text-sm md:text-lg text-white/80 leading-relaxed">
           {t('ctaText')}
         </p>

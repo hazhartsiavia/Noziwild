@@ -14,8 +14,8 @@ gsap.registerPlugin(ScrollTrigger)
 
 /* Constantes partagées : mêmes valeurs que dans les autres pages */
 const SECTION_WIDTH = "w-[90vw] xl:w-[95vw]"
-const SECTION_TITLE = "text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-medium text-forest leading-[1.15] tracking-tight"
-const SECTION_SUBTITLE = "text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed max-w-3xl"
+const SECTION_TITLE = 'nz-title' // échelle commune (index.css)
+const SECTION_SUBTITLE = 'nz-lead max-w-3xl'
 const META_TEXT = "text-xs sm:text-sm"
 const BADGE = "inline-block bg-[#C49849] text-white text-xs sm:text-sm font-medium px-3 py-1.5 rounded-sm"
 const BUTTON = "text-sm font-medium px-5 py-2.5 rounded-full md:px-6 md:py-3 active:scale-95 transition"
@@ -81,7 +81,7 @@ function Hero() {
       <div className="relative grid grid-cols-1 lg:grid-cols-[1fr_290px] overflow-hidden rounded-3xl bg-[#084838] text-white">
         <div className="p-6 md:p-14">
           <span data-hero className={BADGE}>{t('badge')}</span>
-          <h1 data-hero className="mt-6 text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-medium uppercase leading-[1.1] tracking-tight">
+          <h1 data-hero className="mt-6 text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold uppercase leading-[1.05] tracking-tight">
             {t('title')}
           </h1>
           <p data-hero className="mt-6 max-w-xl text-sm md:text-lg text-white/80 leading-relaxed">
@@ -114,7 +114,7 @@ function TicketCard({ t }) {
       <img src={t.image} alt={t.name} className="w-[30%] sm:w-[34%] object-cover" />
       <div className="flex-1 min-w-0 p-4 md:p-5">
         <p className={`flex items-center gap-1.5 ${META_TEXT} text-slate-600`}><PinIcon />{t.place}</p>
-        <h3 className="mt-1 text-lg md:text-2xl font-medium leading-snug text-forest">{t.name}</h3>
+        <h3 className="mt-1 nz-card-title text-forest">{t.name}</h3>
         <ul className="mt-3 flex flex-wrap gap-2">
           {t.perks.map((p) => <li key={p} className="rounded-full bg-[#D5E8E2] px-3 py-1 text-xs text-slate-700">{p}</li>)}
         </ul>
@@ -189,7 +189,7 @@ function HowItWorks() {
         {steps.map((s) => (
           <li key={s.id} className="relative flex flex-col items-center text-center">
             <span className="w-16 h-16 rounded-full bg-[#C49849] text-white text-2xl font-medium flex items-center justify-center ring-8 ring-[#D5E8E2]">{s.id}</span>
-            <h3 className="mt-6 text-xl md:text-2xl font-medium text-forest">{s.title}</h3>
+            <h3 className="mt-6 nz-card-title text-forest">{s.title}</h3>
             <p className="mt-2 max-w-xs text-sm md:text-base text-slate-600 leading-relaxed">{s.text}</p>
           </li>
         ))}
@@ -217,7 +217,7 @@ function AppSection() {
       </div>
 
       <div>
-        <p className="mb-3 text-xs sm:text-sm md:text-base uppercase tracking-wide text-slate-700">{t('whyEyebrow')}</p>
+        <p className="mb-3 nz-eyebrow">{t('whyEyebrow')}</p>
         <h2 className={SECTION_TITLE}>{t('whyTitle')}</h2>
         <ul className="mt-8 flex flex-col gap-4">
           {t('benefits').map((b) => (
@@ -245,7 +245,7 @@ function Faq() {
         {t('faqs').map((f, i) => (
           <article key={f.q} className="rounded-2xl bg-white p-6 md:p-7">
             <span className="w-9 h-9 rounded-full bg-[#C49849] text-white text-sm font-medium flex items-center justify-center">{i + 1}</span>
-            <h3 className="mt-4 text-lg md:text-xl font-medium text-forest leading-snug">{f.q}</h3>
+            <h3 className="mt-4 nz-card-title text-forest">{f.q}</h3>
             <p className="mt-2 text-sm md:text-base text-slate-600 leading-relaxed">{f.a}</p>
           </article>
         ))}
@@ -261,7 +261,7 @@ function Cta() {
   return (
     <div className={`${SECTION_GAP} relative overflow-hidden rounded-3xl bg-[#C49849] text-white grid grid-cols-1 md:grid-cols-[1fr_auto]`}>
       <div className="p-6 md:p-12">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.15] tracking-tight">{t('ctaTitle')}</h2>
+        <h2 className="nz-title">{t('ctaTitle')}</h2>
         <p className="mt-3 max-w-xl text-sm md:text-lg text-white/90 leading-relaxed">{t('ctaText')}</p>
       </div>
       <div className="relative flex items-center justify-center p-6 md:p-12 border-t-2 md:border-t-0 md:border-l-2 border-dashed border-white/50">
