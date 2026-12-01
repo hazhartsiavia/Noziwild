@@ -154,6 +154,15 @@ function About() {
         if (wall) gsap.set('.nzab__shot--grow img', { objectPosition: '50% 50%' })
       })
 
+      // Téléphone et tablette : le contenu sur photo monte en douceur quand il arrive à l'écran
+      mm.add('(max-width: 1023px)', () => {
+        gsap.fromTo('.nzab__imm-bg', { scale: 1.2 }, { scale: 1, duration: 2, ease, clearProps: 'transform', scrollTrigger: once('.nzab__imm', 'top 90%') })
+        gsap.fromTo('.nzab__imm-top > *, .nzab__imm-buttons > *', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease, stagger: 0.08, clearProps: 'all', scrollTrigger: once('.nzab__imm', 'top 80%') })
+        gsap.utils.toArray('.nzab__imm-card').forEach((card) => {
+          gsap.fromTo(card, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease, clearProps: 'all', scrollTrigger: once(card, 'top 92%') })
+        })
+      })
+
       // Chiffres, mission, valeurs, bandeau final : montée douce en cascade
       gsap.fromTo('.nzab__stat', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease, stagger: 0.1, clearProps: 'all', scrollTrigger: once('.nzab__stats') })
       gsap.fromTo('.nzab__mission-photo', { clipPath: 'inset(0% 100% 0% 0% round 20px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', duration: 1.6, ease, clearProps: 'clipPath', scrollTrigger: once('.nzab__mission') })
@@ -208,6 +217,7 @@ function About() {
             {/* Sur la photo en plein écran : titre, boutons, texte, puis 4 cartes vitrées (apparition au défilement).
                 Téléphone : bloc vert normal sous la mosaïque. */}
             <div className="nzab__imm">
+              <img className="nzab__imm-bg" src={photo(`about.gallery.${GROW + 1}`)} alt="" loading="lazy" />
               <div className="nzab__imm-shade" aria-hidden="true" />
               <div className="nzab__imm-top">
                 <div>
