@@ -74,14 +74,23 @@
 /* ---------- 2. mosaïque de photos ---------- */
 /* Bloc aux proportions du modèle (1 901 × 981), d'un bord à l'autre de l'écran ; positions en % (About.jsx).
    Il remonte sous les boutons : les photos des bords se placent à côté du texte, celles du milieu dessous. */
+.nzab__pin { width: 100%; margin-top: calc(-112 / 1901 * 100vw); }
+
 .nzab__wall {
   position: relative;
   width: 100%;
   aspect-ratio: 1901 / 981;
-  margin-top: calc(-112 / 1901 * 100vw);
 }
 
 .nzab__shot { position: absolute; overflow: hidden; border-radius: clamp(12px, 1.3vw, 26px); background: #BBD9CF; }
+
+/* Ordinateur : la mosaïque reste collée en haut de l'écran sur 130 % de hauteur d'écran de défilement,
+   le temps que la photo du milieu s'agrandisse (About.jsx). Collage CSS (sticky) : pas d'à-coups. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .nzab__pin { height: calc(max(100vh, 100vw * 981 / 1901) + 130vh); }
+  .nzab__sticky { position: sticky; top: 0; height: max(100vh, 100vw * 981 / 1901); }
+  .nzab__shot--grow { z-index: 2; }
+}
 .nzab__shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- 3. chiffres ---------- */
@@ -190,7 +199,8 @@
 
 @media (max-width: 767px) {
   /* Mosaïque élargie et centrée : les trois photos du milieu restent lisibles, celles des bords débordent */
-  .nzab__wall { width: 170vw; margin-top: 28px; }
+  .nzab__pin { margin-top: 28px; }
+  .nzab__wall { width: 170vw; margin-left: -35vw; }
   .nzab__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
   .nzab__values-grid { grid-template-columns: 1fr; }
 }

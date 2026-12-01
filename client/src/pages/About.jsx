@@ -37,6 +37,8 @@ const MOSAIC = [
   [1547, 541, 354, 313], // 7
 ]
 const pct = (v, total) => `${(v / total) * 100}%`
+// Photo qui s'agrandit au défilement (index dans MOSAIC) : la haute photo du centre
+const GROW = 2
 
 /* ---------------------------- Icônes des valeurs ---------------------------- */
 const ICONS = {
@@ -117,6 +119,20 @@ function About() {
       })
       gsap.fromTo('.nzab__shot img', { scale: 1.25 }, { scale: 1, duration: 2, ease, stagger: { each: 0.08, from: 'center' }, delay: 0.25, clearProps: 'transform' })
 
+      // Ordinateur : pendant que la mosaïque reste à l'écran, la photo du milieu grandit jusqu'à le remplir
+      // (coins qui s'effacent) et les autres s'écartent en fondu. Suit le défilement, dans les deux sens.
+      mm.add('(min-width: 1024px)', () => {
+        const wall = root.current.querySelector('.nzab__wall')
+        const scroll = { trigger: '.nzab__pin', start: 'top top', end: 'bottom bottom', scrub: 0.8, invalidateOnRefresh: true }
+        gsap.timeline({ scrollTrigger: scroll })
+          .to('.nzab__shot--grow', {
+            left: 0, top: 0, width: '100%', height: () => window.innerHeight, borderRadius: 0, ease: 'power2.inOut', duration: 1,
+          }, 0)
+          .to('.nzab__shot:not(.nzab__shot--grow)', { opacity: 0, scale: 0.92, ease: 'power1.in', duration: 0.6 }, 0)
+        // La photo agrandie reste centrée dans son cadre pendant qu'il change de forme
+        if (wall) gsap.set('.nzab__shot--grow img', { objectPosition: '50% 50%' })
+      })
+
       // Chiffres, mission, valeurs, bandeau final : montée douce en cascade
       gsap.fromTo('.nzab__stat', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease, stagger: 0.1, clearProps: 'all', scrollTrigger: once('.nzab__stats') })
       gsap.fromTo('.nzab__mission-photo', { clipPath: 'inset(0% 100% 0% 0% round 20px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', duration: 1.6, ease, clearProps: 'clipPath', scrollTrigger: once('.nzab__mission') })
@@ -152,17 +168,22 @@ function About() {
           </div>
         </header>
 
-        {/* 2. Mosaïque de photos (fixe, comme le modèle) */}
-        <div className="nzab__wall" aria-hidden="true">
-          {MOSAIC.map(([x, y, w, h], i) => (
-            <div
-              key={i}
-              className="nzab__shot"
-              style={{ left: pct(x, MOSAIC_W), top: pct(y, MOSAIC_H), width: pct(w, MOSAIC_W), height: pct(h, MOSAIC_H) }}
-            >
-              <img src={photo(`about.gallery.${i + 1}`)} alt="" />
+        {/* 2. Mosaïque de photos ; sur ordinateur, elle reste à l'écran pendant le défilement
+            et la photo du milieu s'agrandit jusqu'à le remplir (about.css : .nzab__pin, .nzab__sticky) */}
+        <div className="nzab__pin">
+          <div className="nzab__sticky">
+            <div className="nzab__wall" aria-hidden="true">
+              {MOSAIC.map(([x, y, w, h], i) => (
+                <div
+                  key={i}
+                  className={`nzab__shot${i === GROW ? ' nzab__shot--grow' : ''}`}
+                  style={{ left: pct(x, MOSAIC_W), top: pct(y, MOSAIC_H), width: pct(w, MOSAIC_W), height: pct(h, MOSAIC_H) }}
+                >
+                  <img src={photo(`about.gallery.${i + 1}`)} alt="" />
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
 
         {/* 3. Chiffres réels */}
