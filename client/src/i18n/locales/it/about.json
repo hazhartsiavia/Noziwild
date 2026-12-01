@@ -51,5 +51,16 @@
     "Prenotazione facile",
     "Alloggi",
     "Le migliori guide"
-  ]
+  ],
+  "imm": {
+    "title": "Il Madagascar, organizzato da chi ci vive.",
+    "text": "Prepariamo ogni viaggio sul posto, con le nostre guide, i nostri autisti e i nostri indirizzi, perché viviate l'isola senza pensieri.",
+    "cardTitle": "Un team locale",
+    "cardText": "Viaggi pensati per voi, sul posto.",
+    "offer": "Cosa organizziamo",
+    "quote": "Vi diciamo cosa vale davvero la deviazione, e cosa può aspettare. Poi pensiamo noi a tutto il resto.",
+    "sign": "Il team Noziwild",
+    "signRole": "La vostra agenzia di viaggi locale",
+    "photoAlt": "Una guida Noziwild con un sifaka"
+  }
 }

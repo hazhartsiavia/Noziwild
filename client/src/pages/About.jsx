@@ -18,6 +18,7 @@ import Footer from '../components/Footer'
 import SiteMedia from '../components/SiteMedia'
 import { usePhoto } from '../sitePhotos'
 import { A } from '../i18n/router'
+import Icone from '../assets/logo/icon.svg'
 import './about.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -39,6 +40,14 @@ const MOSAIC = [
 const pct = (v, total) => `${(v / total) * 100}%`
 // Photo qui s'agrandit au défilement (index dans MOSAIC) : la haute photo du centre
 const GROW = 2
+// Carte « Ce que nous organisons » : pages Voyager [clé de nav.json, adresse] ; celle du milieu en avant
+const OFFER_LINKS = [
+  ['links.circuits', '/circuits'],
+  ['links.excursions', '/excursions'],
+  ['links.activities', '/activities'],
+  ['links.longStay', '/long-stay'],
+  ['links.tailorMade', '/tailor-made'],
+]
 
 /* ---------------------------- Icônes des valeurs ---------------------------- */
 const ICONS = {
@@ -101,6 +110,7 @@ function CountUp({ value }) {
 /* ---------------------------- Page ---------------------------- */
 function About() {
   const t = useT('about')
+  const nav = useT('nav')
   const photo = usePhoto()
   const stats = useRealStats()
   const root = useRef(null)
@@ -124,11 +134,22 @@ function About() {
       mm.add('(min-width: 1024px)', () => {
         const wall = root.current.querySelector('.nzab__wall')
         const scroll = { trigger: '.nzab__pin', start: 'top top', end: 'bottom bottom', scrub: 0.8, invalidateOnRefresh: true }
+        // Puis, sur la photo en plein écran : voile sombre, titre, boutons et texte, enfin les 4 cartes qui montent
+        const ease2 = 'power3.out'
         gsap.timeline({ scrollTrigger: scroll })
           .to('.nzab__shot--grow', {
             left: 0, top: 0, width: '100%', height: () => window.innerHeight, borderRadius: 0, ease: 'power2.inOut', duration: 1,
           }, 0)
           .to('.nzab__shot:not(.nzab__shot--grow)', { opacity: 0, scale: 0.92, ease: 'power1.in', duration: 0.6 }, 0)
+          .fromTo('.nzab__imm', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15, ease: 'none' }, 0.95)
+          .fromTo('.nzab__imm-shade', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'none' }, 0.95)
+          .fromTo('.nzab__imm-title', { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: ease2 }, 1.05)
+          .fromTo('.nzab__imm-buttons > *', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: ease2 }, 1.2)
+          .fromTo('.nzab__imm-text', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: ease2 }, 1.25)
+          .fromTo('.nzab__imm-card', { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.09, ease: ease2 }, 1.35)
+          .fromTo('.nzab__imm-pill', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, stagger: 0.05, ease: ease2 }, 1.6)
+          .fromTo('.nzab__imm-bar span', { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: ease2 }, 1.65)
+          .to({}, { duration: 0.35 }) // un temps de lecture avant que la page reprenne
         // La photo agrandie reste centrée dans son cadre pendant qu'il change de forme
         if (wall) gsap.set('.nzab__shot--grow img', { objectPosition: '50% 50%' })
       })
@@ -182,6 +203,55 @@ function About() {
                   <img src={photo(`about.gallery.${i + 1}`)} alt="" />
                 </div>
               ))}
+            </div>
+
+            {/* Sur la photo en plein écran : titre, boutons, texte, puis 4 cartes vitrées (apparition au défilement).
+                Téléphone : bloc vert normal sous la mosaïque. */}
+            <div className="nzab__imm">
+              <div className="nzab__imm-shade" aria-hidden="true" />
+              <div className="nzab__imm-top">
+                <div>
+                  <h2 className="nzab__imm-title">{t('imm.title')}</h2>
+                  <div className="nzab__imm-buttons">
+                    <A href="/contact?type=quote" className="nzab__btn nzab__btn--white">{t('quote')}</A>
+                    <A href="/circuits" className="nzab__btn nzab__btn--light">{t('circuits')}</A>
+                  </div>
+                </div>
+                <p className="nzab__imm-text">{t('imm.text')}</p>
+              </div>
+
+              <div className="nzab__imm-cards">
+                {/* 1. Équipe locale + un vrai chiffre du site */}
+                <div className="nzab__glass nzab__imm-card">
+                  <h3>{t('imm.cardTitle')}</h3>
+                  <p>{t('imm.cardText')}</p>
+                  {stats[0] && (
+                    <div className="nzab__imm-stat">
+                      <p className="nzab__imm-stat-value">{stats[0].value}</p>
+                      <p>{stats[0].label}</p>
+                      <span className="nzab__imm-bar" aria-hidden="true"><span /></span>
+                    </div>
+                  )}
+                </div>
+                {/* 2. Photo */}
+                <div className="nzab__imm-card nzab__imm-photo">
+                  <img src={photo('about.gallery.7')} alt={t('imm.photoAlt')} loading="lazy" />
+                </div>
+                {/* 3. Ce que nous organisons : liens des pages Voyager */}
+                <nav className="nzab__glass nzab__imm-card nzab__imm-offer" aria-label={t('imm.offer')}>
+                  {OFFER_LINKS.map(([key, href], i) => (
+                    <A key={href} href={href} className={`nzab__imm-pill${i === 2 ? ' is-on' : ''}`}>{nav(key)}</A>
+                  ))}
+                </nav>
+                {/* 4. Notre promesse, signée de l'équipe (pas un avis client) */}
+                <figure className="nzab__imm-card nzab__imm-quote">
+                  <blockquote>{t('imm.quote')}</blockquote>
+                  <figcaption>
+                    <img src={Icone} alt="" />
+                    <span><strong>{t('imm.sign')}</strong>{t('imm.signRole')}</span>
+                  </figcaption>
+                </figure>
+              </div>
             </div>
           </div>
         </div>

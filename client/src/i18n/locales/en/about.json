@@ -51,5 +51,16 @@
     "Easy Booking",
     "Accommodation",
     "Best Tour Guidance"
-  ]
+  ],
+  "imm": {
+    "title": "Madagascar, planned by the people who live there.",
+    "text": "We prepare every trip on the ground, with our own guides, drivers and addresses, so you can live the island without a single worry.",
+    "cardTitle": "A local team",
+    "cardText": "Trips designed for you, on the ground.",
+    "offer": "What we organize",
+    "quote": "We tell you what is truly worth the detour, and what can wait. Then we take care of everything else.",
+    "sign": "The Noziwild team",
+    "signRole": "Your local travel agency",
+    "photoAlt": "A Noziwild guide with a sifaka"
+  }
 }

@@ -51,5 +51,16 @@
     "Réservation facile",
     "Hébergement",
     "Les meilleurs guides"
-  ]
+  ],
+  "imm": {
+    "title": "Madagascar, organisé par ceux qui y vivent.",
+    "text": "Nous préparons chaque voyage sur place, avec nos guides, nos chauffeurs et nos adresses, pour que vous viviez l'île sans vous soucier de rien.",
+    "cardTitle": "Une équipe locale",
+    "cardText": "Des voyages pensés pour vous, sur le terrain.",
+    "offer": "Ce que nous organisons",
+    "quote": "Nous vous disons ce qui vaut vraiment le détour, et ce qui peut attendre. Puis nous nous occupons de tout le reste.",
+    "sign": "L'équipe Noziwild",
+    "signRole": "Votre agence de voyage locale",
+    "photoAlt": "Un guide Noziwild avec un sifaka"
+  }
 }

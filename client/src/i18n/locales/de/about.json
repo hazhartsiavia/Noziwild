@@ -51,5 +51,16 @@
     "Einfache Buchung",
     "Unterkünfte",
     "Beste Reiseführung"
-  ]
+  ],
+  "imm": {
+    "title": "Madagaskar, geplant von denen, die dort leben.",
+    "text": "Wir bereiten jede Reise vor Ort vor, mit unseren Guides, Fahrern und Adressen, damit Sie die Insel ganz ohne Sorgen erleben.",
+    "cardTitle": "Ein lokales Team",
+    "cardText": "Reisen für Sie gestaltet, direkt vor Ort.",
+    "offer": "Was wir organisieren",
+    "quote": "Wir sagen Ihnen, was sich wirklich lohnt – und was warten kann. Um alles andere kümmern wir uns.",
+    "sign": "Das Noziwild-Team",
+    "signRole": "Ihr lokales Reisebüro",
+    "photoAlt": "Ein Noziwild-Guide mit einem Sifaka"
+  }
 }
