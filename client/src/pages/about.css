@@ -85,41 +85,20 @@
 .nzab__shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- 3. chiffres ---------- */
-/* Bandeau clair arrondi : carte vert forêt à gauche, chiffres alignés à droite (d'après la référence) */
 .nzab__stats {
-  display: grid;
-  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(28px, 4vw, 72px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(28px, 5vw, 96px);
   width: var(--nzab-w);
-  margin-top: clamp(48px, 5vw, 90px);
-  padding: clamp(12px, 1.3vw, 22px);
-  border-radius: 28px;
-  background: #F6F1E7;
-}
-
-.nzab__stats-card {
-  padding: clamp(26px, 2.6vw, 40px) clamp(24px, 2.4vw, 36px);
-  border-radius: 20px;
-  background: var(--nzab-forest);
-  color: #fff;
-}
-
-.nzab__stats-big { margin: 0; font-size: clamp(40px, 3.8vw, 60px); font-weight: 700; line-height: 1; letter-spacing: -1px; }
-.nzab__stats-card h2 { margin: 18px 0 0; font-size: clamp(20px, 1.7vw, 26px); font-weight: 600; line-height: 1.25; }
-.nzab__stats-card p:last-child { margin: 12px 0 0; font-size: 15px; font-weight: 500; line-height: 1.6; color: rgba(255, 255, 255, .82); }
-
-.nzab__stats-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: clamp(24px, 3vw, 48px);
-  margin: 0;
-  padding: 0 clamp(0px, 2vw, 32px) 0 0;
+  margin: clamp(56px, 6vw, 110px) 0 0;
+  padding: 0;
   list-style: none;
+  text-align: center;
 }
 
-.nzab__stat-value { margin: 0; font-size: clamp(44px, 4.4vw, 72px); font-weight: 600; line-height: 1; letter-spacing: -1.5px; color: var(--nzab-forest); }
-.nzab__stat-label { max-width: 12em; margin: 14px 0 0; font-size: clamp(14px, 1vw, 16px); font-weight: 500; line-height: 1.5; color: #334155; }
+.nzab__stat-value { margin: 0; font-size: clamp(48px, 5.2vw, 84px); font-weight: 600; line-height: 1; letter-spacing: -1.5px; color: var(--nzab-forest); }
+.nzab__stat-label { margin: 12px 0 0; font-size: clamp(14px, 1vw, 16px); color: #475569; }
 
 /* ---------- 4. mission ---------- */
 .nzab__mission {
@@ -204,8 +183,6 @@
 
 /* ---------- tablette et téléphone ---------- */
 @media (max-width: 1023px) {
-  .nzab__stats { grid-template-columns: 1fr; }
-  .nzab__stats-list { padding: 4px 12px 14px; }
   .nzab__mission { grid-template-columns: 1fr; }
   .nzab__mission-text { padding: 0 8px 12px; }
   .nzab__values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -214,6 +191,6 @@
 @media (max-width: 767px) {
   /* Mosaïque élargie et centrée : les trois photos du milieu restent lisibles, celles des bords débordent */
   .nzab__wall { width: 170vw; margin-top: 28px; }
-  .nzab__stats-list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px 12px 18px; }
+  .nzab__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
   .nzab__values-grid { grid-template-columns: 1fr; }
 }
