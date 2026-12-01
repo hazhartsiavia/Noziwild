@@ -41,12 +41,13 @@ const pct = (v, total) => `${(v / total) * 100}%`
 // Photo qui s'agrandit au défilement (index dans MOSAIC) : la haute photo du centre
 const GROW = 2
 // Carte « Ce que nous organisons » : pages Services [clé de nav.json, adresse] ; celle du milieu en avant
+// Ordre « en losange » comme le modèle : courtes en haut et en bas, la plus longue au milieu
 const OFFER_LINKS = [
-  ['links.accommodation', '/accommodation'],
   ['links.transport', '/transport'],
-  ['links.guides', '/guides'],
   ['links.food', '/food-dining'],
+  ['links.guides', '/guides'],
   ['links.equipment', '/equipment-rentals'],
+  ['links.accommodation', '/accommodation'],
 ]
 
 /* ---------------------------- Icônes des valeurs ---------------------------- */
@@ -230,7 +231,7 @@ function About() {
                 {/* 3. Ce que nous organisons : liens des pages Voyager */}
                 <nav className="nzab__glass nzab__imm-card nzab__imm-offer" aria-label={t('imm.offer')}>
                   {OFFER_LINKS.map(([key, href], i) => (
-                    <A key={href} href={href} className={`nzab__imm-pill${i === 2 ? ' is-on' : ''}`}>{nav(key)}</A>
+                    <A key={href} href={href} className={`nzab__imm-pill${i === 2 ? ' is-on' : Math.abs(i - 2) === 1 ? ' is-near' : ''}`}>{nav(key)}</A>
                   ))}
                 </nav>
                 {/* 4. Notre promesse, signée de l'équipe (pas un avis client) */}

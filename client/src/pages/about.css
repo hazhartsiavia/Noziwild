@@ -164,17 +164,19 @@
 
 .nzab__imm-offer { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding-block: 24px; }
 
+/* Pastilles en losange : petites aux bords, moyennes autour du milieu, grande crème au milieu */
 .nzab__imm-pill {
-  padding: 7px 20px;
+  padding: 6px 20px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, .16);
-  color: rgba(255, 255, 255, .9);
-  font-size: 14px;
+  background: rgba(255, 255, 255, .14);
+  color: rgba(255, 255, 255, .85);
+  font-size: 13px;
   white-space: nowrap;
   transition: background .3s, color .3s;
 }
 
 .nzab__imm-pill:hover { background: rgba(255, 255, 255, .28); }
+.nzab__imm-pill.is-near { padding: 8px 32px; background: rgba(255, 255, 255, .2); color: #fff; font-size: 15px; }
 .nzab__imm-pill.is-on { padding: 10px 30px; background: #F6F1E7; color: var(--nzab-forest); font-size: 16px; font-weight: 500; }
 
 .nzab__imm-quote {
@@ -242,6 +244,7 @@
 @media (min-width: 1024px) and (max-height: 760px) and (prefers-reduced-motion: no-preference) {
   .nzab__imm-card:first-child > p { display: none; }
   .nzab__imm-pill { padding: 5px 16px; font-size: 13px; }
+  .nzab__imm-pill.is-near { padding: 6px 24px; font-size: 14px; }
   .nzab__imm-pill.is-on { padding: 7px 24px; font-size: 15px; }
 }
 
