@@ -1,7 +1,7 @@
 // Page « À propos », d'après le modèle Glamping X (About), couleurs et police de l'accueil :
 //   1. titre centré, texte et deux boutons
-//   2. mosaïque de 7 photos d'un bord à l'autre de l'écran (celles des bords à côté du titre)
-//   3. chiffres réels du site (destinations, circuits, excursions, activités)
+//   2. mosaïque de 7 photos ; en défilant, celle du milieu remplit l'écran et un contenu apparaît dessus
+//      (titre, boutons, texte, 4 cartes dont les chiffres réels du site : destinations, circuits, excursions, activités)
 //   4. notre mission : grande photo + texte
 //   5. nos valeurs : 6 points avec icône
 //   6. bandeau vert final (contact)
@@ -86,27 +86,6 @@ function useRealStats() {
   ].filter(([, value]) => value).map(([key, value]) => ({ key, value, label: t(`stats.${key}`) }))
 }
 
-// Chiffre qui compte de 0 à sa valeur quand il entre à l'écran
-function CountUp({ value }) {
-  const ref = useRef(null)
-  useLayoutEffect(() => {
-    const el = ref.current
-    if (!el) return undefined
-    const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const n = { v: 0 }
-      el.textContent = '0'
-      gsap.to(n, {
-        v: value, duration: 1.8, ease: 'expo.out',
-        onUpdate: () => { el.textContent = String(Math.round(n.v)) },
-        scrollTrigger: { trigger: el, start: 'top 92%', once: true },
-      })
-    })
-    return () => { mm.revert(); el.textContent = String(value) }
-  }, [value])
-  return <span ref={ref}>{value}</span>
-}
-
 /* ---------------------------- Page ---------------------------- */
 function About() {
   const t = useT('about')
@@ -147,8 +126,8 @@ function About() {
           .fromTo('.nzab__imm-buttons > *', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: ease2 }, 1.2)
           .fromTo('.nzab__imm-text', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: ease2 }, 1.25)
           .fromTo('.nzab__imm-card', { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.09, ease: ease2 }, 1.35)
+          .fromTo('.nzab__imm-stat', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, stagger: 0.05, ease: ease2 }, 1.55)
           .fromTo('.nzab__imm-pill', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, stagger: 0.05, ease: ease2 }, 1.6)
-          .fromTo('.nzab__imm-bar span', { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: ease2 }, 1.65)
           .to({}, { duration: 0.35 }) // un temps de lecture avant que la page reprenne
         // La photo agrandie reste centrée dans son cadre pendant qu'il change de forme
         if (wall) gsap.set('.nzab__shot--grow img', { objectPosition: '50% 50%' })
@@ -164,7 +143,6 @@ function About() {
       })
 
       // Chiffres, mission, valeurs, bandeau final : montée douce en cascade
-      gsap.fromTo('.nzab__stat', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease, stagger: 0.1, clearProps: 'all', scrollTrigger: once('.nzab__stats') })
       gsap.fromTo('.nzab__mission-photo', { clipPath: 'inset(0% 100% 0% 0% round 20px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', duration: 1.6, ease, clearProps: 'clipPath', scrollTrigger: once('.nzab__mission') })
       gsap.fromTo('.nzab__mission-photo img, .nzab__mission-photo video', { scale: 1.2 }, { scale: 1, duration: 2, ease, clearProps: 'transform', scrollTrigger: once('.nzab__mission') })
       gsap.fromTo('.nzab__mission-text > *', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease, stagger: 0.1, delay: 0.2, clearProps: 'all', scrollTrigger: once('.nzab__mission') })
@@ -231,16 +209,18 @@ function About() {
               </div>
 
               <div className="nzab__imm-cards">
-                {/* 1. Équipe locale + un vrai chiffre du site */}
+                {/* 1. Équipe locale + les 4 chiffres réels du site (destinations, circuits, excursions, activités) */}
                 <div className="nzab__glass nzab__imm-card">
                   <h3>{t('imm.cardTitle')}</h3>
-                  <p>{t('imm.cardText')}</p>
-                  {stats[0] && (
-                    <div className="nzab__imm-stat">
-                      <p className="nzab__imm-stat-value">{stats[0].value}</p>
-                      <p>{stats[0].label}</p>
-                      <span className="nzab__imm-bar" aria-hidden="true"><span /></span>
-                    </div>
+                  {stats.length > 0 && (
+                    <ul className="nzab__imm-stats">
+                      {stats.map((s) => (
+                        <li key={s.key} className="nzab__imm-stat">
+                          <p className="nzab__imm-stat-value">{s.value}</p>
+                          <p>{s.label}</p>
+                        </li>
+                      ))}
+                    </ul>
                   )}
                 </div>
                 {/* 2. Photo */}
@@ -265,18 +245,6 @@ function About() {
             </div>
           </div>
         </div>
-
-        {/* 3. Chiffres réels */}
-        {stats.length > 0 && (
-          <ul className="nzab__stats">
-            {stats.map((s) => (
-              <li key={s.key} className="nzab__stat">
-                <p className="nzab__stat-value"><CountUp value={s.value} /></p>
-                <p className="nzab__stat-label">{s.label}</p>
-              </li>
-            ))}
-          </ul>
-        )}
 
         {/* 4. Notre mission */}
         <section className="nzab__mission">

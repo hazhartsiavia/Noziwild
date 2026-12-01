@@ -146,17 +146,18 @@
 .nzab__imm-card h3 { margin: 0; font-size: clamp(20px, 1.5vw, 26px); font-weight: 500; letter-spacing: -.02em; }
 .nzab__imm-card > p { margin: 6px 0 0; font-size: clamp(14px, 1vw, 16px); line-height: 1.45; color: rgba(255, 255, 255, .8); }
 
-.nzab__imm-stat {
-  margin-top: 16px;
-  padding: 14px 16px 16px;
-  border-radius: 14px;
-  background: rgba(196, 152, 73, .35);
+.nzab__imm-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.nzab__imm-stat p { margin: 0; font-size: 14px; color: rgba(255, 255, 255, .9); }
-.nzab__imm-stat .nzab__imm-stat-value { margin-bottom: 4px; font-size: clamp(28px, 2.2vw, 38px); font-weight: 500; line-height: 1; color: #fff; }
-.nzab__imm-bar { display: block; height: 7px; margin-top: 12px; border-radius: 999px; background: rgba(255, 255, 255, .25); overflow: hidden; }
-.nzab__imm-bar span { display: block; height: 100%; border-radius: inherit; background: #fff; transform-origin: left; }
+.nzab__imm-stat { padding: 12px 14px; border-radius: 14px; background: rgba(196, 152, 73, .32); }
+.nzab__imm-stat p { margin: 0; font-size: 13px; line-height: 1.3; color: rgba(255, 255, 255, .9); }
+.nzab__imm-stat .nzab__imm-stat-value { margin-bottom: 4px; font-size: clamp(26px, 2vw, 34px); font-weight: 500; line-height: 1; color: #fff; }
 
 .nzab__imm-photo { aspect-ratio: 4 / 3; }
 .nzab__imm-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -229,7 +230,10 @@
   .nzab__imm-card { height: min(32vh, 300px); }
   .nzab__glass, .nzab__imm-quote { padding: min(1.4vw, 2.6vh); }
   .nzab__imm-card:first-child { display: flex; flex-direction: column; }
-  .nzab__imm-stat { margin-top: auto; }
+  .nzab__imm-stats { margin-top: auto; gap: 6px; }
+  .nzab__imm-stat { padding: min(.7vw, 1.3vh) min(.9vw, 1.6vh); }
+  .nzab__imm-stat .nzab__imm-stat-value { font-size: min(1.9vw, 3.6vh); }
+  .nzab__imm-stat p { font-size: min(.75vw, 1.5vh); }
   .nzab__imm-photo { aspect-ratio: auto; }
   .nzab__imm-offer { padding-block: 0; }
 }
@@ -240,22 +244,6 @@
   .nzab__imm-pill { padding: 5px 16px; font-size: 13px; }
   .nzab__imm-pill.is-on { padding: 7px 24px; font-size: 15px; }
 }
-
-/* ---------- 3. chiffres ---------- */
-.nzab__stats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(28px, 5vw, 96px);
-  width: var(--nzab-w);
-  margin: clamp(56px, 6vw, 110px) 0 0;
-  padding: 0;
-  list-style: none;
-  text-align: center;
-}
-
-.nzab__stat-value { margin: 0; font-size: clamp(48px, 5.2vw, 84px); font-weight: 600; line-height: 1; letter-spacing: -1.5px; color: var(--nzab-forest); }
-.nzab__stat-label { margin: 12px 0 0; font-size: clamp(14px, 1vw, 16px); color: #475569; }
 
 /* ---------- 4. mission ---------- */
 .nzab__mission {
@@ -349,6 +337,5 @@
   /* Mosaïque élargie et centrée : les trois photos du milieu restent lisibles, celles des bords débordent */
   .nzab__pin { margin-top: 28px; }
   .nzab__wall { width: 170vw; margin-left: -35vw; }
-  .nzab__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
   .nzab__values-grid { grid-template-columns: 1fr; }
 }
