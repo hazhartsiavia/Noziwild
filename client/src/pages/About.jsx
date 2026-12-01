@@ -165,16 +165,23 @@ function About() {
           ))}
         </div>
 
-        {/* 3. Chiffres réels */}
+        {/* 3. Chiffres réels : bandeau clair, carte verte « Noziwild » à gauche, chiffres à droite */}
         {stats.length > 0 && (
-          <ul className="nzab__stats">
-            {stats.map((s) => (
-              <li key={s.key} className="nzab__stat">
-                <p className="nzab__stat-value"><CountUp value={s.value} /></p>
-                <p className="nzab__stat-label">{s.label}</p>
-              </li>
-            ))}
-          </ul>
+          <section className="nzab__stats">
+            <div className="nzab__stats-card">
+              <p className="nzab__stats-big">Noziwild</p>
+              <h2>{t('statsTitle')}</h2>
+              <p>{t('statsText')}</p>
+            </div>
+            <ul className="nzab__stats-list">
+              {stats.map((s) => (
+                <li key={s.key} className="nzab__stat">
+                  <p className="nzab__stat-value"><CountUp value={s.value} /></p>
+                  <p className="nzab__stat-label">{s.label}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
 
         {/* 4. Notre mission */}
