@@ -2,9 +2,8 @@
 //   1. titre centré, texte et deux boutons
 //   2. mosaïque de 7 photos ; en défilant, celle du milieu remplit l'écran et un contenu apparaît dessus
 //      (titre, boutons, texte, 4 cartes dont les chiffres réels du site : destinations, circuits, excursions, activités)
-//   4. notre mission : grande photo + texte
-//   5. nos valeurs : 6 points avec icône
-//   6. bandeau vert final (contact)
+//   3. notre histoire : mission, vision et valeurs, avec une photo découpée en 4 cadres
+//   4. bandeau vert final (contact)
 // Textes : locales/<langue>/about.json. Photos : admin > Pages & photos > About (about.gallery.*, about.mission).
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
@@ -15,7 +14,6 @@ import { useOffers } from '../utils/useOffers'
 import { PHONE, PHONE_LINK } from '../contactInfo'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-import SiteMedia from '../components/SiteMedia'
 import { usePhoto } from '../sitePhotos'
 import { A } from '../i18n/router'
 import Icone from '../assets/logo/icon.svg'
@@ -41,6 +39,14 @@ const pct = (v, total) => `${(v / total) * 100}%`
 // Photo qui s'agrandit au défilement (index dans MOSAIC) : la haute photo du centre
 const GROW = 2
 // Carte « Ce que nous organisons » : pages Services [clé de nav.json, adresse] ; celle du milieu en avant
+// Photo de « Notre histoire » découpée en 4 cadres : [x, y, largeur, hauteur] en fraction du bloc
+// (comme la référence : colonne gauche coupée haut, colonne droite coupée bas)
+const STORY_TILES = [
+  [0, 0, 0.44, 0.37],
+  [0, 0.37, 0.44, 0.63],
+  [0.44, 0, 0.56, 0.71],
+  [0.44, 0.71, 0.56, 0.29],
+]
 // Ordre « en losange » comme le modèle : courtes en haut et en bas, la plus longue au milieu
 const OFFER_LINKS = [
   ['links.transport', '/transport'],
@@ -49,20 +55,6 @@ const OFFER_LINKS = [
   ['links.equipment', '/equipment-rentals'],
   ['links.accommodation', '/accommodation'],
 ]
-
-/* ---------------------------- Icônes des valeurs ---------------------------- */
-const ICONS = {
-  team: <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6" /></>,
-  compass: <><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></>,
-  chat: <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" />,
-  tag: <><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z" /><circle cx="7.5" cy="7.5" r="1.5" /></>,
-  calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4M8.5 15l2 2 4-4" /></>,
-  leaf: <><path d="M11 20A7 7 0 0 1 4 13c0-6 6-9 16-10-1 10-4 16-10 16" /><path d="M4 20c4-5 7-7 11-9" /></>,
-}
-const VALUE_ICONS = ['team', 'compass', 'chat', 'tag', 'calendar', 'leaf']
-const Icon = ({ name }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[name]}</svg>
-)
 
 /* ---------------------------- Chiffres réels ---------------------------- */
 // Lus dans la base : rien n'est inventé ; un chiffre indisponible n'est pas affiché
@@ -144,11 +136,11 @@ function About() {
       })
 
       // Chiffres, mission, valeurs, bandeau final : montée douce en cascade
-      gsap.fromTo('.nzab__mission-photo', { clipPath: 'inset(0% 100% 0% 0% round 20px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', duration: 1.6, ease, clearProps: 'clipPath', scrollTrigger: once('.nzab__mission') })
-      gsap.fromTo('.nzab__mission-photo img, .nzab__mission-photo video', { scale: 1.2 }, { scale: 1, duration: 2, ease, clearProps: 'transform', scrollTrigger: once('.nzab__mission') })
-      gsap.fromTo('.nzab__mission-text > *', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease, stagger: 0.1, delay: 0.2, clearProps: 'all', scrollTrigger: once('.nzab__mission') })
-      gsap.fromTo('.nzab__values-head > *', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease, stagger: 0.1, clearProps: 'all', scrollTrigger: once('.nzab__values-head') })
-      gsap.fromTo('.nzab__value', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease, stagger: 0.08, clearProps: 'all', scrollTrigger: once('.nzab__values-grid') })
+      // Notre histoire : texte qui monte, cases de la grille en cascade, les 4 morceaux de photo se dévoilent
+      gsap.fromTo('.nzab__story-text > :not(dl)', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease, stagger: 0.1, clearProps: 'all', scrollTrigger: once('.nzab__story') })
+      gsap.fromTo('.nzab__story-cell', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease, stagger: 0.1, clearProps: 'all', scrollTrigger: once('.nzab__story-grid') })
+      gsap.fromTo('.nzab__tile', { clipPath: 'inset(100% 0% 0% 0% round 20px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', duration: 1.6, ease, stagger: 0.12, clearProps: 'clipPath', scrollTrigger: once('.nzab__story-photo') })
+      gsap.fromTo('.nzab__tile img', { scale: 1.15 }, { scale: 1, duration: 2, ease, stagger: 0.12, clearProps: 'transform', scrollTrigger: once('.nzab__story-photo') })
       gsap.fromTo('.nzab__cta', { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.3, ease, clearProps: 'all', scrollTrigger: once('.nzab__cta', 'top 92%') })
       gsap.fromTo('.nzab__cta-inner > *', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease, stagger: 0.1, delay: 0.2, clearProps: 'all', scrollTrigger: once('.nzab__cta', 'top 92%') })
     })
@@ -247,39 +239,55 @@ function About() {
           </div>
         </div>
 
-        {/* 4. Notre mission */}
-        <section className="nzab__mission">
-          <div className="nzab__mission-photo">
-            <SiteMedia slot="about.mission" alt={t('missionImageAlt')} className="w-full h-full object-cover" />
+        {/* 3. Notre histoire : mission, vision et valeurs en une section (d'après la référence) :
+            texte et grille encadrée à gauche, une photo découpée en 4 morceaux à droite */}
+        <section className="nzab__story">
+          <div className="nzab__story-text">
+            <p className="nzab__story-eyebrow"><span aria-hidden="true" />{t('story.eyebrow')}</p>
+            <h2 className="nzab__story-title">{t('missionTitle')}</h2>
+            <p className="nzab__story-body"><strong>{t('story.lead')}</strong> {t('missionText')}</p>
+            <dl className="nzab__story-grid">
+              <div className="nzab__story-cell">
+                <dt>{t('story.mission')}</dt>
+                <dd>{t('story.missionText')}</dd>
+              </div>
+              <div className="nzab__story-cell">
+                <dt>{t('story.vision')}</dt>
+                <dd>{t('story.visionText')}</dd>
+              </div>
+              <div className="nzab__story-cell nzab__story-cell--wide">
+                <dt>{t('story.values')}</dt>
+                <dd>
+                  <ul className="nzab__story-values">
+                    {Array.isArray(values) && values.map((v) => <li key={v.title}>{v.title}</li>)}
+                  </ul>
+                </dd>
+              </div>
+            </dl>
           </div>
-          <div className="nzab__mission-text">
-            <p className="nzab__eyebrow">{t('missionLabel')}</p>
-            <h2 className="nzab__h2">{t('missionTitle')}</h2>
-            <p className="nzab__body">{t('missionText')}</p>
-          </div>
-        </section>
 
-        {/* 5. Nos valeurs */}
-        <section className="nzab__values">
-          <div className="nzab__values-head">
-            <div>
-              <p className="nzab__eyebrow">{t('valuesLabel')}</p>
-              <h2 className="nzab__h2">{t('valuesTitle')}</h2>
-            </div>
-            <div className="nzab__buttons">
-              <A href="/contact?type=quote" className="nzab__btn nzab__btn--gold">{t('quote')}</A>
-              <A href="/destinations" className="nzab__btn nzab__btn--ghost">{t('explore')}</A>
-            </div>
-          </div>
-          <ul className="nzab__values-grid">
-            {Array.isArray(values) && values.map((v, i) => (
-              <li key={v.title} className="nzab__value">
-                <span className="nzab__value-icon"><Icon name={VALUE_ICONS[i]} /></span>
-                <h3>{v.title}</h3>
-                <p>{v.text}</p>
-              </li>
+          {/* Une seule photo, montrée à travers 4 cadres arrondis séparés par un fin espace */}
+          <div className="nzab__story-photo" role="img" aria-label={t('missionImageAlt')}>
+            {STORY_TILES.map(([x, y, w, h], i) => (
+              <div
+                key={i}
+                className="nzab__tile"
+                style={{
+                  left: `calc(${x * 100}% + ${x ? 3 : 0}px)`,
+                  top: `calc(${y * 100}% + ${y ? 3 : 0}px)`,
+                  width: `calc(${w * 100}% - ${(x ? 3 : 0) + (x + w < 1 ? 3 : 0)}px)`,
+                  height: `calc(${h * 100}% - ${(y ? 3 : 0) + (y + h < 1 ? 3 : 0)}px)`,
+                }}
+              >
+                <img
+                  src={photo('about.mission')}
+                  alt=""
+                  loading="lazy"
+                  style={{ width: `${100 / w}%`, height: `${100 / h}%`, left: `${(-x / w) * 100}%`, top: `${(-y / h) * 100}%` }}
+                />
+              </div>
             ))}
-          </ul>
+          </div>
         </section>
 
         {/* 6. Bandeau vert final */}

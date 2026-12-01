@@ -62,5 +62,14 @@
     "sign": "El equipo de Noziwild",
     "signRole": "Su agencia de viajes local",
     "photoAlt": "Un guía de Noziwild con un sifaka"
+  },
+  "story": {
+    "eyebrow": "Nuestra historia",
+    "lead": "Vivimos en Madagascar y organizamos cada viaje nosotros mismos.",
+    "mission": "Nuestra misión",
+    "missionText": "Diseñar cada viaje en torno a quienes lo viven, con consejos honestos y precios justos.",
+    "vision": "Nuestra visión",
+    "visionText": "Dar a conocer Madagascar de otra manera: un viaje preparado por gente de aquí, con respeto por la isla.",
+    "values": "Nuestros valores"
   }
 }
