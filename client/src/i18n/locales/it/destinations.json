@@ -75,5 +75,19 @@
     "bestTime": "Periodo migliore: {time}.",
     "home": "Home",
     "destinations": "Destinazioni"
+  },
+  "book": {
+    "eyebrow": "Diario di viaggio",
+    "title": "Le nostre destinazioni, pagina dopo pagina",
+    "text": "Sfogliate il nostro diario: ogni doppia pagina è una destinazione che conosciamo bene, con cosa vedere e quando andarci.",
+    "coverTitle": "Il diario delle destinazioni Noziwild",
+    "coverText": "Luoghi che il nostro team percorre tutto l'anno, dal Nord agli Altopiani, dall'Ovest all'Est.",
+    "count": "{count} destinazioni da sfogliare",
+    "hint": "Girate le pagine con le frecce, un clic o scorrendo.",
+    "toc": "Sommario",
+    "label": "Diario delle destinazioni",
+    "prev": "Pagina precedente",
+    "next": "Pagina successiva",
+    "page": "Pagina {n} / {total}"
   }
 }

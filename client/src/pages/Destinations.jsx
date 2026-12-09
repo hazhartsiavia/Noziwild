@@ -11,7 +11,8 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import PageHero from '../components/PageHero'
 import PageCta, { PAGE_CTA_GOLD, PAGE_CTA_GHOST } from '../components/PageCta'
-import { slugify } from './destinationsData'
+import { useDestinations } from './destinationsData'
+import DestinationBook from '../components/DestinationBook'
 import { useLanguage, useT } from '../i18n/LanguageContext'
 import { monthName } from '../utils/format'
 import { usePhoto } from '../sitePhotos'
@@ -20,8 +21,6 @@ import { A } from '../i18n/router'
 gsap.registerPlugin(ScrollTrigger)
 
 const W = 'w-[90vw] xl:w-[95vw]'
-const GOLD = 'bg-[#C49849] hover:bg-[#a9813a]'
-const BTN = 'inline-flex items-center justify-center text-sm font-medium px-6 py-3 rounded-full active:scale-95 transition'
 const H2 = 'nz-title' // échelle commune (index.css)
 
 /* ---------------------------- Données ---------------------------- */
@@ -111,128 +110,7 @@ function useGsap(scope, setup, deps = []) {
 
 /* -------------------------- Composants --------------------------- */
 
-function RegionNav() {
-  const root = useRef(null)
-  const t = useT('destinations')
-  const names = useT('home')('regions').map((r) => r.name)
-
-  useGsap(root, () => {
-    // Pastille active : suit la région visible à l'écran
-    const links = gsap.utils.toArray('.region-link')
-    const setActive = (id) =>
-      links.forEach((l) => {
-        const on = l.getAttribute('href') === `#${id}`
-        l.classList.toggle('bg-[#074636]', on)
-        l.classList.toggle('text-white', on)
-      })
-
-    regions.forEach((r) => {
-      ScrollTrigger.create({
-        trigger: `#${r.id}`,
-        start: 'top 55%',
-        end: 'bottom 55%',
-        onToggle: (self) => self.isActive && setActive(r.id),
-      })
-    })
-
-    // Apparition de la barre
-    gsap.from(root.current, {
-      y: 30,
-      opacity: 0,
-      duration: 0.8,
-      ease: 'power3.out',
-      clearProps: 'opacity,transform',
-      scrollTrigger: { trigger: root.current, start: 'top 95%', once: true },
-    })
-  })
-
-  return (
-    <nav ref={root} aria-label={t('list.regions')} id="regions" className="sticky top-3 z-20 mt-16 md:mt-24 scroll-mt-4">
-      <ul className="flex gap-2 rounded-full bg-white/85 backdrop-blur-md p-2 shadow-sm overflow-x-auto max-w-[90vw] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {regions.map((r, i) => (
-          <li key={r.id} className="shrink-0">
-            <A href={`#${r.id}`} className="region-link block rounded-full px-5 py-2.5 text-sm md:text-base text-slate-800 hover:bg-[#074636] hover:text-white transition">
-              {names[i]}
-            </A>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  )
-}
-
-function Region({ region, flip }) {
-  const photo = usePhoto()
-  const root = useRef(null)
-  const t = useT('destinations')
-  const { lang } = useLanguage()
-  const first = region.months[0]
-  const last = region.months[region.months.length - 1]
-
-  useGsap(root, () => {
-    const tl = gsap.timeline({
-      defaults: { ease: 'power3.out' },
-      scrollTrigger: { trigger: root.current, start: 'top 70%', once: true },
-    })
-
-    // Révélation de l'image par un clip-path + dézoom
-    tl.fromTo(
-      '.region-frame',
-      { clipPath: 'inset(12% 12% 12% 12% round 3rem)' },
-      { clipPath: 'inset(0% 0% 0% 0% round 3rem)', duration: 1.3, ease: 'expo.out', clearProps: 'clipPath' }
-    )
-      .from('.region-badge', { x: -20, opacity: 0, duration: 0.6 }, '-=0.6')
-      .from('.region-text > *', { y: 30, opacity: 0, duration: 0.8, stagger: 0.1, clearProps: 'all' }, '-=1')
-      .from('.region-place', { y: 40, opacity: 0, duration: 0.7, stagger: 0.1, clearProps: 'all' }, '-=0.5')
-
-    // Léger dézoom de l'image au scroll (scrub), sans changer sa taille de base
-    gsap.fromTo(
-      '.region-img',
-      { scale: 1.12 },
-      {
-        scale: 1,
-        ease: 'none',
-        scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true },
-      }
-    )
-  })
-
-  return (
-    <section ref={root} id={region.id} className={`${W} mt-16 md:mt-28 scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center`}>
-      <div className={`region-frame relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-[1.5rem] md:rounded-[2rem] ${flip ? 'lg:order-2' : ''}`}>
-        <img src={photo(region.slot)} alt={region.name} className="region-img absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#072a1f]/60 via-transparent to-transparent" />
-        <span className="region-badge absolute left-5 top-5 bg-[#C49849] text-white text-xs sm:text-sm font-medium px-3 py-1.5 rounded-sm">
-          {t('list.bestFrom', { from: monthName(first, lang, 'long'), to: monthName(last, lang, 'long') })}
-        </span>
-      </div>
-
-      <div className="region-text">
-        <h2 className={H2}>{region.name}</h2>
-        <p className="mt-3 text-lg md:text-2xl text-slate-700">{region.tagline}</p>
-        <p className="mt-5 text-sm md:text-base text-slate-600 leading-relaxed max-w-xl">{region.text}</p>
-
-        <p className="mt-8 mb-3 text-sm md:text-base font-medium text-slate-800">{t('list.mustSee')}</p>
-        <ul className="grid grid-cols-3 gap-3 md:gap-4">
-          {region.places.map((p) => (
-            <li key={p.name} className="region-place">
-              <A href={`/destinations/${slugify(p.name)}`} className="group block">
-                <div className="aspect-square overflow-hidden rounded-2xl md:rounded-3xl">
-                  <img src={photo(p.slot)} alt={p.label} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                </div>
-                <p className="mt-2 text-xs sm:text-sm md:text-base text-slate-800 leading-snug group-hover:underline">{p.label}</p>
-              </A>
-            </li>
-          ))}
-        </ul>
-
-        <A href="/circuits" className={`${BTN} ${GOLD} text-white mt-8`}>{t('list.seeCircuits')}</A>
-      </div>
-    </section>
-  )
-}
-
-function Planner() {
+function Planner({ onPick }) {
   const photo = usePhoto()
   const root = useRef(null)
   const list = useRef(null)
@@ -297,7 +175,7 @@ function Planner() {
           <ul className="mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {good.map((r) => (
               <li key={r.id} className="planner-card">
-                <A href={`#${r.id}`} className="group relative block aspect-[3/4] overflow-hidden rounded-[1.5rem]">
+                <A href="#carnet" onClick={(e) => { e.preventDefault(); onPick(r.name) }} className="group relative block aspect-[3/4] overflow-hidden rounded-[1.5rem]">
                   <img src={photo(r.slot)} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#072a1f]/85 to-transparent" />
                   <p className="absolute inset-x-0 bottom-0 p-4 text-lg md:text-xl font-medium">{names[regions.indexOf(r)]}</p>
@@ -315,7 +193,9 @@ function Planner() {
 
 function Destinations() {
   const t = useT('destinations')
-  const texts = useT('home')('regions')
+  // Destinations réelles (admin > Destinations), dans la langue du site, feuilletées dans le carnet
+  const { destinations } = useDestinations()
+  const book = useRef(null)
   // Recalcule les positions une fois les images chargées
   useLayoutEffect(() => {
     const refresh = () => ScrollTrigger.refresh()
@@ -331,16 +211,11 @@ function Destinations() {
     <>
       <main className="w-full overflow-x-clip bg-[#D5E8E2] flex flex-col items-center">
         <Navbar />
-        <PageHero slot="dest.hero.2" title={`${t('list.title1')} ${t('list.title2')}`} crumb={t('list.eyebrow')} text={t('list.intro')} moreHref="#regions" moreLabel={t('list.explore')} />
-        <RegionNav />
-        {regions.map((r, i) => (
-          <Region
-            key={r.id}
-            region={{ ...r, ...texts[i], places: r.places.map((p, n) => ({ ...p, label: texts[i].places[n] })) }}
-            flip={i % 2 === 1}
-          />
-        ))}
-        <Planner />
+        <PageHero slot="dest.hero.2" title={`${t('list.title1')} ${t('list.title2')}`} crumb={t('list.eyebrow')} text={t('list.intro')} moreHref="#carnet" moreLabel={t('list.explore')} />
+        {/* Carnet de destinations : on tourne les pages (DestinationBook.jsx) */}
+        <DestinationBook ref={book} destinations={Object.values(destinations)} />
+        {/* Quand partir : un clic sur une région ouvre sa première destination dans le carnet */}
+        <Planner onPick={(region) => book.current?.goTo(region)} />
         <PageCta slot="dest.cta" title={t('list.ctaTitle')} text={t('list.ctaText')} floats={['dest.hero.1', 'dest.hero.3']}>
           <A href="/contact" className={PAGE_CTA_GOLD}>{t('list.ctaExpert')}</A>
           <A href="/circuits" className={PAGE_CTA_GHOST}>{t('list.ctaCircuits')}</A>

@@ -75,5 +75,19 @@
     "bestTime": "Mejor época: {time}.",
     "home": "Inicio",
     "destinations": "Destinos"
+  },
+  "book": {
+    "eyebrow": "Cuaderno de viaje",
+    "title": "Nuestros destinos, página a página",
+    "text": "Hojee nuestro cuaderno: cada doble página es un destino que conocemos bien, con qué ver y cuándo ir.",
+    "coverTitle": "El cuaderno de destinos de Noziwild",
+    "coverText": "Lugares que nuestro equipo recorre todo el año, del Norte a las Tierras Altas, del Oeste al Este.",
+    "count": "{count} destinos para hojear",
+    "hint": "Pase las páginas con las flechas, un clic o deslizando.",
+    "toc": "Índice",
+    "label": "Cuaderno de destinos",
+    "prev": "Página anterior",
+    "next": "Página siguiente",
+    "page": "Página {n} / {total}"
   }
 }

@@ -1,0 +1,328 @@
+/* Carnet de destinations (DestinationBook.jsx) : livre ouvert sur fond vert menthe, pages couleur papier,
+   reliure ombrée au milieu, feuille qui pivote en 3D. Tailles des textes en unités de page (cqw) :
+   le contenu garde ses proportions quelle que soit la taille du livre. */
+
+.nzbk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: clamp(56px, 7vw, 120px);
+}
+
+.nzbk__head { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(90vw, 760px); text-align: center; }
+.nzbk__head .nz-title { margin: 0; }
+.nzbk__head .nz-lead { margin: 0; }
+
+/* ---------- scène et livre ---------- */
+.nzbk__stage { width: 100%; margin-top: clamp(32px, 4vw, 56px); perspective: 2400px; display: flex; justify-content: center; }
+
+.nzbk__book {
+  --paper: #fbf8f1;
+  position: relative;
+  width: min(86vw, calc(86vh * 1.5));
+  aspect-ratio: 3 / 2;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  outline: none;
+}
+
+/* ombre du livre posé sur la table */
+.nzbk__book::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: -5%;
+  height: 10%;
+  z-index: -2;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(7, 42, 31, .38), rgba(7, 42, 31, 0));
+  filter: blur(14px);
+  transform: translateZ(-4px);
+  pointer-events: none;
+}
+
+/* couverture rigide en toile verte, qui dépasse des pages, avec un filet doré */
+.nzbk__cover {
+  position: absolute;
+  inset: -2.2% -1.9%;
+  z-index: -1;
+  border-radius: 20px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, #145a43 0%, #0c3e2e 45%, #072a1f 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(230, 197, 138, .0),
+    inset 0 0 0 9px #0b3a2b,
+    inset 0 0 0 10px rgba(230, 197, 138, .45),
+    0 2px 0 #062219,
+    0 26px 50px -10px rgba(7, 42, 31, .45);
+  transform: translateZ(-3px);
+}
+
+/* tranche des pages : épaisseur qui passe d'un côté à l'autre au fil de la lecture (--p de 0 à 1) */
+.nzbk__stack {
+  position: absolute;
+  top: .8%;
+  bottom: .8%;
+  z-index: 0;
+  background: repeating-linear-gradient(90deg, #f4eedf 0 1px, #d8cdb4 1px 2px);
+  transform: translateZ(-1px);
+  pointer-events: none;
+}
+
+.nzbk__stack--l { left: calc(-1 * (3px + var(--p, 0) * 9px)); width: calc(3px + var(--p, 0) * 9px); border-radius: 6px 0 0 6px; }
+.nzbk__stack--r { right: calc(-1 * (3px + (1 - var(--p, 0)) * 9px)); width: calc(3px + (1 - var(--p, 0)) * 9px); border-radius: 0 6px 6px 0; }
+.nzbk__stack { transition: width .9s cubic-bezier(.22, 1, .36, 1), left .9s cubic-bezier(.22, 1, .36, 1), right .9s cubic-bezier(.22, 1, .36, 1); }
+
+/* marque-page en ruban doré qui dépasse en bas */
+.nzbk__ribbon {
+  position: absolute;
+  top: -1.4%;
+  left: calc(50% + 2.2%);
+  z-index: 6;
+  width: 1.5%;
+  height: 104%;
+  background: linear-gradient(90deg, #a9813a, #d9b26a 45%, #b48a3e);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 96.5%, 0 100%);
+  box-shadow: 1px 0 2px rgba(0, 0, 0, .15);
+  pointer-events: none;
+}
+
+/* ombre portée par la feuille qui tourne sur la page d'en dessous */
+.nzbk__cast { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 3; opacity: 0; pointer-events: none; }
+.nzbk__cast--r { right: 0; background: linear-gradient(90deg, rgba(7, 42, 31, .38), rgba(7, 42, 31, .12) 35%, rgba(7, 42, 31, 0) 70%); }
+.nzbk__cast--l { left: 0; background: linear-gradient(270deg, rgba(7, 42, 31, .38), rgba(7, 42, 31, .12) 35%, rgba(7, 42, 31, 0) 70%); }
+
+.nzbk__book:focus-visible { box-shadow: 0 0 0 3px #E6C58A; border-radius: 16px; }
+
+.nzbk__half,
+.nzbk__leaf { position: absolute; top: 0; width: 50%; height: 100%; }
+/* la page entière sert de mesure aux textes (cqw = 1 % de la largeur de la page) */
+.nzbk__half,
+.nzbk__face,
+.nzbk__single { container-type: size; }
+
+.nzbk__half--left { left: 0; }
+.nzbk__half--right { right: 0; }
+
+/* bords de pages empilées (tranche) */
+.nzbk__half--left::before,
+.nzbk__half--right::before {
+  content: "";
+  position: absolute;
+  inset: 6px 0 -6px;
+  z-index: -1;
+  border-radius: inherit;
+  background: #ece5d6;
+  box-shadow: 0 3px 0 #e2d9c6;
+}
+
+.nzbk__half--left::before { left: -6px; border-radius: 16px 0 0 16px; }
+.nzbk__half--right::before { right: -6px; border-radius: 0 16px 16px 0; }
+
+/* feuille qui tourne : pivote autour de la reliure */
+.nzbk__leaf { left: 50%; z-index: 5; transform-origin: left center; transform-style: preserve-3d; }
+
+.nzbk__face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.nzbk__face--back { transform: rotateY(180deg); }
+.nzbk__shade { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; background: linear-gradient(90deg, rgba(7, 42, 31, .55), rgba(7, 42, 31, .08) 60%, rgba(7, 42, 31, 0)); }
+.nzbk__face--back .nzbk__shade { background: linear-gradient(270deg, rgba(7, 42, 31, .55), rgba(7, 42, 31, .08) 60%, rgba(7, 42, 31, 0)); }
+
+/* reliure : ombre douce au milieu */
+.nzbk__spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 4;
+  width: 70px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(7, 42, 31, 0) 0%, rgba(7, 42, 31, .14) 46%, rgba(7, 42, 31, .22) 50%, rgba(7, 42, 31, .14) 54%, rgba(7, 42, 31, 0) 100%);
+  pointer-events: none;
+}
+
+/* ---------- une page ---------- */
+.nzbk__pg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .15  0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 45%, rgba(120, 95, 50, .05)),
+    var(--paper);
+  color: #0c3e2e;
+}
+
+.nzbk__half--left .nzbk__pg,
+.nzbk__face--back .nzbk__pg { border-radius: 16px 0 0 16px; }
+.nzbk__half--right .nzbk__pg,
+.nzbk__face--front .nzbk__pg { border-radius: 0 16px 16px 0; }
+/* le verso est retourné : son bord arrondi visible est à gauche */
+.nzbk__face--back .nzbk__pg { border-radius: 0 16px 16px 0; }
+
+/* ombre du creux de la reliure sur chaque page */
+.nzbk__half--left .nzbk__pg::after,
+.nzbk__face--back .nzbk__pg::after,
+.nzbk__half--right .nzbk__pg::after,
+.nzbk__face--front .nzbk__pg::after { content: ""; position: absolute; top: 0; bottom: 0; width: 16%; pointer-events: none; }
+.nzbk__half--left .nzbk__pg::after { right: 0; background: linear-gradient(270deg, rgba(7, 42, 31, .26) 0%, rgba(7, 42, 31, .08) 22%, rgba(255, 255, 255, .35) 40%, rgba(255, 255, 255, 0) 70%); }
+.nzbk__face--back .nzbk__pg::after { left: 0; background: linear-gradient(90deg, rgba(7, 42, 31, .26) 0%, rgba(7, 42, 31, .08) 22%, rgba(255, 255, 255, .35) 40%, rgba(255, 255, 255, 0) 70%); }
+.nzbk__half--right .nzbk__pg::after,
+.nzbk__face--front .nzbk__pg::after { left: 0; background: linear-gradient(90deg, rgba(7, 42, 31, .26) 0%, rgba(7, 42, 31, .08) 22%, rgba(255, 255, 255, .35) 40%, rgba(255, 255, 255, 0) 70%); }
+
+/* présentation */
+.nzbk__intro { display: flex; flex-direction: column; justify-content: center; gap: 2.6cqw; padding: 10cqw 11cqw; }
+.nzbk__logo { width: 13cqw; height: auto; margin-bottom: 2cqw; padding: 2.2cqw; border-radius: 50%; background: #0c3e2e; }
+.nzbk__intro-title { margin: 0; font-size: 8.6cqw; font-weight: 400; line-height: 1.08; letter-spacing: -.02em; }
+.nzbk__intro-text { margin: 0; font-size: 3.4cqw; line-height: 1.55; color: #55625c; }
+.nzbk__intro-count { margin: 2cqw 0 0; padding-top: 3cqw; border-top: 1px solid rgba(12, 62, 46, .15); font-size: 3.1cqw; font-weight: 500; }
+.nzbk__hint { margin: 0; font-size: 2.7cqw; color: #8a6a2e; }
+
+/* sommaire */
+.nzbk__toc { padding: 10cqw 10cqw 8cqw; }
+.nzbk__toc ol { margin: 5cqw 0 0; padding: 0; list-style: none; }
+.nzbk__toc li + li { border-top: 1px solid rgba(12, 62, 46, .12); }
+.nzbk__toc button {
+  display: flex;
+  align-items: baseline;
+  gap: 2.4cqw;
+  width: 100%;
+  padding: 3cqw 0;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nzbk__toc-num { font-size: 2.8cqw; font-weight: 500; color: #C49849; }
+.nzbk__toc-name { font-size: 4.4cqw; line-height: 1.2; transition: color .3s; }
+.nzbk__toc-dots { flex: 1; border-bottom: 1px dotted rgba(12, 62, 46, .3); transform: translateY(-.8cqw); }
+.nzbk__toc-region { font-size: 2.8cqw; color: #55625c; white-space: nowrap; }
+.nzbk__toc button:hover .nzbk__toc-name { color: #a9813a; }
+
+/* page photo */
+.nzbk__photo-pg { display: flex; flex-direction: column; padding: 6cqw 6cqw 5cqw; }
+.nzbk__photo { position: relative; flex: 1; overflow: hidden; border-radius: 1.6cqw; background: #BBD9CF; }
+.nzbk__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nzbk__photo-tag { position: absolute; left: 3cqw; top: 3cqw; padding: 1.2cqw 2.4cqw; border-radius: 1cqw; background: #C49849; color: #fff; font-size: 2.6cqw; font-weight: 500; }
+.nzbk__caption { display: flex; align-items: baseline; gap: 2.4cqw; margin: 3.6cqw 0 0; font-size: 3.8cqw; }
+.nzbk__caption span { font-size: 2.8cqw; font-weight: 500; color: #C49849; }
+
+/* page texte */
+.nzbk__text-pg { display: flex; flex-direction: column; padding: 8cqw 9cqw 7cqw; }
+.nzbk__name { margin: 2cqw 0 0; font-size: 7.4cqw; font-weight: 400; line-height: 1.08; letter-spacing: -.02em; }
+.nzbk__tagline { margin: 1.6cqw 0 0; font-size: 3.6cqw; line-height: 1.35; color: #8a6a2e; }
+.nzbk__intro-p {
+  display: -webkit-box;
+  margin: 3cqw 0 0;
+  overflow: hidden;
+  font-size: 3cqw;
+  line-height: 1.6;
+  color: #55625c;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+}
+
+.nzbk__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4cqw; margin: 4cqw 0 0; }
+.nzbk__facts div { padding: 2cqw 2.6cqw; border-radius: 1.4cqw; background: rgba(196, 152, 73, .12); }
+.nzbk__facts dt { font-size: 2.4cqw; color: #8a6a2e; }
+.nzbk__facts dd { margin: .6cqw 0 0; font-size: 2.9cqw; font-weight: 500; }
+
+.nzbk__see { margin: 4cqw 0 0; font-size: 2.8cqw; font-weight: 500; }
+.nzbk__places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4cqw; margin: 2cqw 0 0; padding: 0; list-style: none; }
+.nzbk__places a { display: block; color: inherit; }
+.nzbk__place-img { display: block; overflow: hidden; aspect-ratio: 1; border-radius: 1.4cqw; background: #BBD9CF; }
+.nzbk__place-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+.nzbk__places a:hover img { transform: scale(1.06); }
+.nzbk__place-name { display: block; margin-top: 1.2cqw; font-size: 2.5cqw; line-height: 1.3; }
+
+.nzbk__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6cqw;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 2.2cqw 4.4cqw;
+  border-radius: 999px;
+  background: #0c3e2e;
+  color: #fff;
+  font-size: 2.8cqw;
+  font-weight: 500;
+  transition: background .3s;
+}
+
+.nzbk__go svg { width: 3cqw; height: 3cqw; color: #E6C58A; transition: transform .45s cubic-bezier(.76, 0, .24, 1); }
+.nzbk__go:hover { background: #072a1f; }
+.nzbk__go:hover svg { transform: rotate(45deg); }
+
+.nzbk__blank { background: var(--paper); }
+
+/* numéro imprimé en bas de chaque page */
+.nzbk__num { position: absolute; bottom: 3.2cqh; z-index: 2; font-size: 1.9cqw; font-weight: 500; color: #8a6a2e; letter-spacing: .08em; pointer-events: none; }
+.nzbk__num--l { left: 6cqw; }
+.nzbk__num--r { right: 6cqw; }
+
+/* ---------- navigation ---------- */
+.nzbk__nav { display: flex; align-items: center; gap: 18px; margin-top: clamp(24px, 3vw, 40px); }
+.nzbk__nav p { margin: 0; min-width: 9ch; text-align: center; font-size: 15px; font-weight: 500; color: #0c3e2e; font-variant-numeric: tabular-nums; }
+
+.nzbk__nav button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #C49849;
+  color: #fff;
+  cursor: pointer;
+  transition: background .3s, opacity .3s, transform .3s;
+}
+
+.nzbk__nav button svg { width: 20px; height: 20px; }
+.nzbk__nav button:hover { background: #a9813a; }
+.nzbk__nav button:disabled { opacity: .35; cursor: default; }
+.nzbk__nav button:focus-visible { outline: 2px solid #0c3e2e; outline-offset: 3px; }
+
+/* ---------- téléphone et tablette : une page à la fois ---------- */
+.nzbk__book--single { width: min(86vw, 520px, calc(86vh * .64)); aspect-ratio: 3 / 4.7; }
+.nzbk__book--single .nzbk__cover { inset: -2.4% -3.2% -2.4% -1.6%; border-radius: 18px; }
+.nzbk__book--single .nzbk__stack--l { display: none; }
+.nzbk__book--single .nzbk__ribbon { top: 94%; left: 80%; width: 4%; height: 10%; } /* sur téléphone : il dépasse seulement en bas */
+.nzbk__single { position: absolute; inset: 0; }
+.nzbk__single .nzbk__pg,
+.nzbk__leaf--single .nzbk__pg { border-radius: 16px; }
+.nzbk__leaf--single { left: 0; width: 100%; }
+.nzbk__leaf--single .nzbk__face--back .nzbk__pg { border-radius: 16px; }
+
+.nzbk__book--single .nzbk__intro { padding: 12cqw 9cqw; gap: 4cqw; }
+.nzbk__book--single .nzbk__intro-title { font-size: 10cqw; }
+.nzbk__book--single .nzbk__intro-text { font-size: 4.4cqw; }
+.nzbk__book--single .nzbk__intro-count { font-size: 4cqw; }
+.nzbk__book--single .nzbk__hint { font-size: 3.6cqw; }
+.nzbk__book--single .nzbk__logo { width: 16cqw; padding: 3cqw; }
+
+.nzbk__mobile-pg { display: flex; flex-direction: column; padding: 4.5cqw 4.5cqw 6cqw; }
+.nzbk__photo--mobile { flex: none; height: 46%; border-radius: 2.6cqw; }
+.nzbk__mobile-pg .nzbk__photo-tag { font-size: 3.6cqw; padding: 1.6cqw 3cqw; }
+.nzbk__mobile-pg .nzbk__name { margin-top: 5cqw; padding-inline: 2cqw; font-size: 8.4cqw; }
+.nzbk__mobile-pg .nzbk__tagline { padding-inline: 2cqw; font-size: 4.4cqw; }
+.nzbk__mobile-pg .nzbk__intro-p { padding-inline: 2cqw; font-size: 3.9cqw; -webkit-line-clamp: 4; }
+.nzbk__mobile-pg .nzbk__facts { padding-inline: 2cqw; }
+.nzbk__mobile-pg .nzbk__facts dt { font-size: 3.2cqw; }
+.nzbk__mobile-pg .nzbk__facts dd { font-size: 3.8cqw; }
+.nzbk__mobile-pg .nzbk__go { margin-left: 2cqw; padding: 3cqw 6cqw; font-size: 3.9cqw; }
+.nzbk__mobile-pg .nzbk__go svg { width: 4cqw; height: 4cqw; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nzbk__place-img img,
+  .nzbk__go svg { transition: none; }
+}

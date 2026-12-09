@@ -75,5 +75,19 @@
     "bestTime": "Best time: {time}.",
     "home": "Home",
     "destinations": "Destinations"
+  },
+  "book": {
+    "eyebrow": "Travel journal",
+    "title": "Our destinations, page by page",
+    "text": "Leaf through our journal: each spread is a destination we know well, with what to see and when to go.",
+    "coverTitle": "The Noziwild destination journal",
+    "coverText": "Places our team travels all year round, from the North to the Highlands, from the West to the East.",
+    "count": "{count} destinations to browse",
+    "hint": "Turn the pages with the arrows, a click or a swipe.",
+    "toc": "Contents",
+    "label": "Destination journal",
+    "prev": "Previous page",
+    "next": "Next page",
+    "page": "Page {n} / {total}"
   }
 }

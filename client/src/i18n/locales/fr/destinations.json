@@ -75,5 +75,19 @@
     "bestTime": "Meilleure période : {time}.",
     "home": "Accueil",
     "destinations": "Destinations"
+  },
+  "book": {
+    "eyebrow": "Carnet de voyage",
+    "title": "Nos destinations, page après page",
+    "text": "Feuilletez notre carnet : chaque double page est une destination que nous connaissons bien, avec ce qu'il faut y voir et quand y aller.",
+    "coverTitle": "Le carnet des destinations Noziwild",
+    "coverText": "Des lieux que notre équipe parcourt toute l'année, du Nord aux Hautes Terres, de l'Ouest à l'Est.",
+    "count": "{count} destinations à feuilleter",
+    "hint": "Tournez les pages avec les flèches, un clic ou en faisant glisser.",
+    "toc": "Sommaire",
+    "label": "Carnet des destinations",
+    "prev": "Page précédente",
+    "next": "Page suivante",
+    "page": "Page {n} / {total}"
   }
 }

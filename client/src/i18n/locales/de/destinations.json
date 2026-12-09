@@ -75,5 +75,19 @@
     "bestTime": "Beste Reisezeit: {time}.",
     "home": "Startseite",
     "destinations": "Reiseziele"
+  },
+  "book": {
+    "eyebrow": "Reisetagebuch",
+    "title": "Unsere Reiseziele, Seite für Seite",
+    "text": "Blättern Sie in unserem Reisetagebuch: Jede Doppelseite ist ein Reiseziel, das wir gut kennen – mit Sehenswertem und der besten Reisezeit.",
+    "coverTitle": "Das Noziwild-Reisetagebuch",
+    "coverText": "Orte, die unser Team das ganze Jahr über bereist – vom Norden ins Hochland, vom Westen in den Osten.",
+    "count": "{count} Reiseziele zum Durchblättern",
+    "hint": "Blättern Sie mit den Pfeilen, per Klick oder durch Wischen.",
+    "toc": "Inhalt",
+    "label": "Reisetagebuch der Reiseziele",
+    "prev": "Vorherige Seite",
+    "next": "Nächste Seite",
+    "page": "Seite {n} / {total}"
   }
 }
