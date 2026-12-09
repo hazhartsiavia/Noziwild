@@ -88,6 +88,14 @@
     "label": "Cuaderno de destinos",
     "prev": "Página anterior",
     "next": "Página siguiente",
-    "page": "Página {n} / {total}"
+    "page": "Página {n} / {total}",
+    "countOne": "1 destino para hojear"
+  },
+  "shelf": {
+    "title": "Elija su cuaderno",
+    "text": "Un cuaderno por región. Abra el que le apetezca y hojee sus destinos.",
+    "open": "Abrir el cuaderno: {name}",
+    "soon": "Próximamente",
+    "back": "Todos los cuadernos"
   }
 }

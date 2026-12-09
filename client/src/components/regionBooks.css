@@ -1,0 +1,95 @@
+/* Étagère des carnets (RegionBooks.jsx) : livres posés à plat, légèrement inclinés, couvertures pastel,
+   grand titre blanc avec ombre décalée, illustration plate ; tranche des pages visible à droite. */
+
+.nzrb { display: flex; flex-direction: column; align-items: center; width: 100%; margin-top: clamp(56px, 7vw, 120px); }
+.nzrb__head { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(90vw, 760px); text-align: center; }
+.nzrb__head .nz-title,
+.nzrb__head .nz-lead { margin: 0; }
+
+/* table : 3 livres puis 2, un peu serrés comme sur une table */
+.nzrb__table {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(18px, 2.4vw, 40px) clamp(14px, 2vw, 34px);
+  width: min(92vw, 1180px);
+  margin: clamp(36px, 4vw, 64px) 0 0;
+  padding: 0;
+  list-style: none;
+  perspective: 1600px;
+}
+
+.nzrb__item { width: clamp(220px, 26vw, 330px); transform: rotate(var(--tilt, 0deg)); }
+
+.nzrb__book {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4.1;
+  padding: 0;
+  border-radius: 6px 14px 14px 6px;
+  cursor: pointer;
+  container-type: size; /* les tailles de la couverture se mesurent sur le livre (cqw) */
+  transform-style: preserve-3d;
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1), filter .6s;
+  filter: drop-shadow(0 14px 18px rgba(7, 42, 31, .22));
+}
+
+.nzrb__book:hover { transform: translateY(-10px) rotate(calc(-1 * var(--tilt, 0deg))); filter: drop-shadow(0 26px 30px rgba(7, 42, 31, .28)); }
+.nzrb__book:focus-visible { outline: 3px solid #0c3e2e; outline-offset: 6px; }
+.nzrb__book.is-soon { cursor: default; }
+.nzrb__book.is-soon:hover { transform: none; }
+
+/* couverture : couleur de la région, grain de toile, reliure plus sombre à gauche */
+.nzrb__face {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 9cqw 9cqw 7cqw 12cqw;
+  border-radius: inherit;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, rgba(0, 0, 0, .18) 0, rgba(0, 0, 0, .05) 5%, rgba(255, 255, 255, .12) 7%, rgba(255, 255, 255, 0) 12%),
+    var(--cover);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  text-align: left;
+}
+
+/* grand titre blanc, ombre décalée de la couleur de la région */
+.nzrb__title {
+  font-size: 15cqw;
+  font-weight: 800;
+  line-height: .95;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: .9cqw .9cqw 0 var(--ink);
+}
+
+.nzrb__sub { margin-top: 2.4cqw; font-size: 6cqw; font-weight: 700; letter-spacing: .04em; color: var(--ink); }
+.nzrb__art { width: 100%; height: auto; margin: auto 0 0; }
+.nzrb__count { margin-top: 3cqw; font-size: 4.2cqw; font-weight: 500; color: var(--ink); }
+.nzrb__book.is-soon .nzrb__count { align-self: flex-start; padding: 1cqw 3cqw; border-radius: 999px; background: rgba(255, 255, 255, .7); }
+.nzrb__book.is-soon .nzrb__face { filter: saturate(.75); }
+
+/* tranche des pages, visible à droite et en bas sous la couverture */
+.nzrb__edge {
+  position: absolute;
+  inset: 2% -2.5% -2% 3%;
+  z-index: 1;
+  border-radius: 4px 10px 10px 4px;
+  background: repeating-linear-gradient(90deg, #f6f0e2 0 1px, #dcd1b8 1px 2px);
+}
+
+@media (max-width: 767px) {
+  .nzrb__table { gap: 22px 14px; }
+  .nzrb__item { width: calc(50% - 10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nzrb__book { transition: none; }
+}

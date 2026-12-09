@@ -22,14 +22,14 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefe
 /* ---------------------------- Pages ---------------------------- */
 
 // Couverture intérieure : titre du carnet, texte, logo
-function IntroPage({ t, count }) {
+function IntroPage({ t, count, title }) {
   return (
     <div className="nzbk__pg nzbk__intro">
       <img src={Icone} alt="" className="nzbk__logo" />
       <p className="nz-eyebrow">{t('book.eyebrow')}</p>
-      <h3 className="nzbk__intro-title">{t('book.coverTitle')}</h3>
+      <h3 className="nzbk__intro-title">{title || t('book.coverTitle')}</h3>
       <p className="nzbk__intro-text">{t('book.coverText')}</p>
-      <p className="nzbk__intro-count">{t('book.count', { count })}</p>
+      <p className="nzbk__intro-count">{t(count === 1 ? 'book.countOne' : 'book.count', { count })}</p>
       <p className="nzbk__hint">{t('book.hint')}</p>
     </div>
   )
@@ -128,7 +128,8 @@ function MobilePage({ d, n, t }) {
 /* ---------------------------- Livre ---------------------------- */
 
 // ref.goTo(slugOuRégion) : ouvre la page d'une destination (ou de la 1re destination d'une région)
-const DestinationBook = forwardRef(function DestinationBook({ destinations }, ref) {
+// title / color : carnet d'une région (titre et couleur de couverture du livre choisi) ; onClose : retour aux livres
+const DestinationBook = forwardRef(function DestinationBook({ destinations, title, color, onClose }, ref) {
   const t = useT('destinations')
   const root = useRef(null)
   const bookRef = useRef(null)
@@ -162,10 +163,10 @@ const DestinationBook = forwardRef(function DestinationBook({ destinations }, re
   // Ordinateur : doubles pages [gauche, droite] ; téléphone : pages seules
   const num = (node, n, side) => <>{node}<span className={`nzbk__num nzbk__num--${side}`} aria-hidden="true">{n}</span></>
   const spreads = [
-    { left: num(<TocPage t={t} items={destinations} onGo={(i) => go(i)} />, 2, 'l'), right: num(<IntroPage t={t} count={destinations.length} />, 3, 'r') },
+    { left: num(<TocPage t={t} items={destinations} onGo={(i) => go(i)} />, 2, 'l'), right: num(<IntroPage t={t} count={destinations.length} title={title} />, 3, 'r') },
     ...destinations.map((d, i) => ({ left: num(<PhotoPage d={d} n={i + 1} />, 2 * i + 4, 'l'), right: num(<TextPage d={d} t={t} />, 2 * i + 5, 'r') })),
   ]
-  const singles = [<IntroPage key="intro" t={t} count={destinations.length} />, ...destinations.map((d, i) => <MobilePage key={d.slug} d={d} n={i + 1} t={t} />)]
+  const singles = [<IntroPage key="intro" t={t} count={destinations.length} title={title} />, ...destinations.map((d, i) => <MobilePage key={d.slug} d={d} n={i + 1} t={t} />)]
 
   useImperativeHandle(ref, () => ({
     goTo(key) {
@@ -223,7 +224,7 @@ const DestinationBook = forwardRef(function DestinationBook({ destinations }, re
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const trigger = { trigger: root.current, start: 'top 80%', once: true }
       gsap.fromTo('.nzbk__head > *', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', stagger: 0.1, clearProps: 'all', scrollTrigger: trigger })
-      gsap.fromTo('.nzbk__book', { y: 60, opacity: 0, rotateX: 8 }, { y: 0, opacity: 1, rotateX: 0, duration: 1.5, ease: 'expo.out', delay: 0.15, clearProps: 'all', scrollTrigger: trigger })
+      gsap.fromTo('.nzbk__book', { y: 60, opacity: 0, rotateX: 8 }, { y: 0, opacity: 1, rotateX: 0, duration: 1.5, ease: 'expo.out', delay: 0.15, clearProps: 'transform,opacity', scrollTrigger: trigger })
     }, root.current)
     return () => mm.revert()
   }, [])
@@ -274,15 +275,16 @@ const DestinationBook = forwardRef(function DestinationBook({ destinations }, re
     <section ref={root} id="carnet" className="nzbk scroll-mt-8" aria-roledescription="carnet">
       <div className="nzbk__head">
         <p className="nz-eyebrow">{t('book.eyebrow')}</p>
-        <h2 className="nz-title">{t('book.title')}</h2>
+        <h2 className="nz-title">{title || t('book.title')}</h2>
         <p className="nz-lead">{t('book.text')}</p>
+        {onClose && <button type="button" className="nzbk__back" onClick={onClose}><ArrowLeft aria-hidden="true" />{t('shelf.back')}</button>}
       </div>
 
       <div className="nzbk__stage">
         <div
           ref={bookRef}
           className={`nzbk__book${mobile ? ' nzbk__book--single' : ''}`}
-          style={{ '--p': total > 1 ? current / (total - 1) : 0 }}
+          style={{ '--p': total > 1 ? current / (total - 1) : 0, ...(color && { '--cover-color': color }) }}
           tabIndex={0}
           role="group"
           aria-label={t('book.label')}

@@ -14,6 +14,11 @@
 .nzbk__head .nz-title { margin: 0; }
 .nzbk__head .nz-lead { margin: 0; }
 
+/* retour à l'étagère des carnets */
+.nzbk__back { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 10px 20px; border: 1px solid rgba(12, 62, 46, .25); border-radius: 999px; font-size: 14px; font-weight: 500; color: #0c3e2e; cursor: pointer; transition: background .3s; }
+.nzbk__back svg { width: 16px; height: 16px; }
+.nzbk__back:hover { background: rgba(255, 255, 255, .55); }
+
 /* ---------- scène et livre ---------- */
 .nzbk__stage { width: 100%; margin-top: clamp(32px, 4vw, 56px); perspective: 2400px; display: flex; justify-content: center; }
 
@@ -51,12 +56,12 @@
   border-radius: 20px;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(160deg, #145a43 0%, #0c3e2e 45%, #072a1f 100%);
+    linear-gradient(160deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, .22) 100%),
+    var(--cover-color, #0c3e2e);
   box-shadow:
-    inset 0 0 0 2px rgba(230, 197, 138, .0),
-    inset 0 0 0 9px #0b3a2b,
-    inset 0 0 0 10px rgba(230, 197, 138, .45),
-    0 2px 0 #062219,
+    inset 0 0 0 9px rgba(0, 0, 0, .12),
+    inset 0 0 0 10px rgba(255, 255, 255, .35),
+    0 2px 0 rgba(0, 0, 0, .25),
     0 26px 50px -10px rgba(7, 42, 31, .45);
   transform: translateZ(-3px);
 }

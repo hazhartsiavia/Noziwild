@@ -88,6 +88,14 @@
     "label": "Reisetagebuch der Reiseziele",
     "prev": "Vorherige Seite",
     "next": "Nächste Seite",
-    "page": "Seite {n} / {total}"
+    "page": "Seite {n} / {total}",
+    "countOne": "1 Reiseziel zum Durchblättern"
+  },
+  "shelf": {
+    "title": "Wählen Sie Ihr Reisetagebuch",
+    "text": "Ein Reisetagebuch pro Region. Öffnen Sie das, was Sie reizt, und blättern Sie durch seine Reiseziele.",
+    "open": "Reisetagebuch öffnen: {name}",
+    "soon": "Demnächst",
+    "back": "Alle Reisetagebücher"
   }
 }

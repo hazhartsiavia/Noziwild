@@ -88,6 +88,14 @@
     "label": "Carnet des destinations",
     "prev": "Page précédente",
     "next": "Page suivante",
-    "page": "Page {n} / {total}"
+    "page": "Page {n} / {total}",
+    "countOne": "1 destination à feuilleter"
+  },
+  "shelf": {
+    "title": "Choisissez votre carnet",
+    "text": "Un carnet par région. Ouvrez celui qui vous fait envie et feuilletez ses destinations.",
+    "open": "Ouvrir le carnet : {name}",
+    "soon": "Bientôt",
+    "back": "Tous les carnets"
   }
 }

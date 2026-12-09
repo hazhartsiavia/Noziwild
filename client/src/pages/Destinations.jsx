@@ -13,6 +13,8 @@ import PageHero from '../components/PageHero'
 import PageCta, { PAGE_CTA_GOLD, PAGE_CTA_GHOST } from '../components/PageCta'
 import { useDestinations } from './destinationsData'
 import DestinationBook from '../components/DestinationBook'
+import RegionBooks from '../components/RegionBooks'
+import { REGION_BOOKS } from '../components/regionBooksData'
 import { useLanguage, useT } from '../i18n/LanguageContext'
 import { monthName } from '../utils/format'
 import { usePhoto } from '../sitePhotos'
@@ -195,7 +197,16 @@ function Destinations() {
   const t = useT('destinations')
   // Destinations réelles (admin > Destinations), dans la langue du site, feuilletées dans le carnet
   const { destinations } = useDestinations()
-  const book = useRef(null)
+  const all = Object.values(destinations)
+  const names = useT('home')('regions').map((r) => r.name)
+  const counts = all.reduce((c, d) => ({ ...c, [d.region]: (c[d.region] || 0) + 1 }), {})
+  // Région ouverte (nom anglais) : son carnet remplace l'étagère ; null = les 5 livres posés
+  const [open, setOpen] = useState(null)
+  const openIdx = regions.findIndex((r) => r.name === open)
+  const show = (region) => {
+    setOpen(counts[region] ? region : null)
+    requestAnimationFrame(() => document.getElementById(counts[region] ? 'carnet' : 'carnets')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }
   // Recalcule les positions une fois les images chargées
   useLayoutEffect(() => {
     const refresh = () => ScrollTrigger.refresh()
@@ -211,11 +222,21 @@ function Destinations() {
     <>
       <main className="w-full overflow-x-clip bg-[#D5E8E2] flex flex-col items-center">
         <Navbar />
-        <PageHero slot="dest.hero.2" title={`${t('list.title1')} ${t('list.title2')}`} crumb={t('list.eyebrow')} text={t('list.intro')} moreHref="#carnet" moreLabel={t('list.explore')} />
-        {/* Carnet de destinations : on tourne les pages (DestinationBook.jsx) */}
-        <DestinationBook ref={book} destinations={Object.values(destinations)} />
-        {/* Quand partir : un clic sur une région ouvre sa première destination dans le carnet */}
-        <Planner onPick={(region) => book.current?.goTo(region)} />
+        <PageHero slot="dest.hero.2" title={`${t('list.title1')} ${t('list.title2')}`} crumb={t('list.eyebrow')} text={t('list.intro')} moreHref="#carnets" moreLabel={t('list.explore')} />
+        {/* Carnets : un livre par région (RegionBooks.jsx) ; un clic ouvre celui de la région (DestinationBook.jsx) */}
+        {open ? (
+          <DestinationBook
+            key={open}
+            destinations={all.filter((d) => d.region === open)}
+            title={names[openIdx]}
+            color={REGION_BOOKS[open]?.color}
+            onClose={() => show(null)}
+          />
+        ) : (
+          <RegionBooks regions={regions} names={names} counts={counts} onOpen={(r) => show(r)} />
+        )}
+        {/* Quand partir : un clic sur une région ouvre son carnet */}
+        <Planner onPick={(region) => show(region)} />
         <PageCta slot="dest.cta" title={t('list.ctaTitle')} text={t('list.ctaText')} floats={['dest.hero.1', 'dest.hero.3']}>
           <A href="/contact" className={PAGE_CTA_GOLD}>{t('list.ctaExpert')}</A>
           <A href="/circuits" className={PAGE_CTA_GHOST}>{t('list.ctaCircuits')}</A>

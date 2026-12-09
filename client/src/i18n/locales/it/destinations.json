@@ -88,6 +88,14 @@
     "label": "Diario delle destinazioni",
     "prev": "Pagina precedente",
     "next": "Pagina successiva",
-    "page": "Pagina {n} / {total}"
+    "page": "Pagina {n} / {total}",
+    "countOne": "1 destinazione da sfogliare"
+  },
+  "shelf": {
+    "title": "Scegliete il vostro diario",
+    "text": "Un diario per regione. Aprite quello che vi ispira e sfogliate le sue destinazioni.",
+    "open": "Apri il diario: {name}",
+    "soon": "Prossimamente",
+    "back": "Tutti i diari"
   }
 }

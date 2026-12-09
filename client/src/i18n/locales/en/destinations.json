@@ -88,6 +88,14 @@
     "label": "Destination journal",
     "prev": "Previous page",
     "next": "Next page",
-    "page": "Page {n} / {total}"
+    "page": "Page {n} / {total}",
+    "countOne": "1 destination to browse"
+  },
+  "shelf": {
+    "title": "Choose your journal",
+    "text": "One journal per region. Open the one you like and leaf through its destinations.",
+    "open": "Open the journal: {name}",
+    "soon": "Coming soon",
+    "back": "All journals"
   }
 }
