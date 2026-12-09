@@ -1,10 +1,11 @@
-// Livres de l'étagère des carnets (RegionBooks.jsx) : couleur de couverture, couleur d'encre (titre, texte,
-// et couverture du carnet ouvert) et légère inclinaison sur la table, par région (nom anglais de la base)
+// Livres de l'étagère des carnets (RegionBooks.jsx), par région (nom anglais de la base) :
+//   color : couleur pastel (couverture du carnet ouvert) ; ink : couleur foncée ; title : titre de la couverture ;
+//   tilt : légère inclinaison du livre posé sur la table
 export const REGION_BOOKS = {
-  'The North': { color: '#7FC8C9', ink: '#0d5b5c', tilt: -3 },
-  'The Highlands': { color: '#B9D3A6', ink: '#3f6b2e', tilt: 2 },
-  'The West': { color: '#F2A65A', ink: '#9a4a10', tilt: -1.5 },
-  'The South': { color: '#EBC98B', ink: '#8a5a1c', tilt: 3 },
-  'The East': { color: '#F1B3C2', ink: '#8e3550', tilt: -2.5 },
+  'The North': { color: '#7FC8C9', ink: '#0d5b5c', tilt: -3, title: '#1FA0A3' },
+  'The Highlands': { color: '#B9D3A6', ink: '#3f6b2e', tilt: 2, title: '#5E9C3F' },
+  'The West': { color: '#F2A65A', ink: '#9a4a10', tilt: -1.5, title: '#F2A93B' },
+  'The South': { color: '#EBC98B', ink: '#8a5a1c', tilt: 3, title: '#D9822B' },
+  'The East': { color: '#F1B3C2', ink: '#8e3550', tilt: -2.5, title: '#E0708C' },
 }
 

@@ -1,5 +1,5 @@
-// Étagère des carnets (page Destinations) : un livre par région, posés à plat comme des carnets de voyage
-// (couverture pastel, grand titre blanc, illustration plate). Un clic ouvre le livre : la couverture pivote,
+// Étagère des carnets (page Destinations) : un livre cartonné par région, posé à plat comme sur la photo de
+// référence (couverture blanc cassé, grand titre en couleur, grande illustration plate au centre). Un clic ouvre le livre : la couverture pivote,
 // puis la page affiche le carnet de cette région (DestinationBook). Une région sans destination dans l'admin
 // porte la mention « Bientôt » et ne s'ouvre pas. Styles : regionBooks.css.
 import React, { useLayoutEffect, useRef } from 'react'
@@ -84,18 +84,18 @@ function Cover({ region, name, count, soon, onOpen }) {
       <button
         type="button"
         className={`nzrb__book${soon ? ' is-soon' : ''}`}
-        style={{ '--cover': look.color, '--ink': look.ink }}
+        style={{ '--cover': look.color, '--ink': look.ink, '--title': look.title }}
         onClick={(e) => !soon && onOpen(region.name, e.currentTarget)}
         disabled={soon}
         aria-label={soon ? `${name} — ${t('shelf.soon')}` : t('shelf.open', { name })}
       >
         <span className="nzrb__face">
           <span className="nzrb__title">{name}</span>
-          <span className="nzrb__sub">Madagascar</span>
           <svg className="nzrb__art" viewBox="0 0 200 200" aria-hidden="true">{ART[region.name]}</svg>
           <span className="nzrb__count">{soon ? t('shelf.soon') : t(count === 1 ? 'book.countOne' : 'book.count', { count })}</span>
         </span>
         <span className="nzrb__edge" aria-hidden="true" />
+        <span className="nzrb__spine" aria-hidden="true" />
       </button>
     </li>
   )
