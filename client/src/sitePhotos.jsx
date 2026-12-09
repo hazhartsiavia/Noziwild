@@ -18,6 +18,7 @@ import bg3 from './assets/images/hero/bg3-2400.jpg'
 import bg5 from './assets/images/hero/bg5-2400.jpg'
 import bg6 from './assets/images/hero/bg6-2000.jpg'
 import GuideSifaka from './assets/images/site/guide-with-sifaka.jpg'
+import CoverNord from './assets/images/site/cover-nord.webp'
 import { PHOTO_CHOICES } from './sitePhotoChoices'
 
 const list = (prefix, label, sources) =>
@@ -66,7 +67,12 @@ export const PHOTO_PAGES = [
   },
   {
     id: 'destinations', label: 'Destinations', page: '/destinations',
-    slots: { ...list('dest.hero', 'Hero photo', [Ramena, TeamLookout, NosyLonjo]), 'dest.cta': { label: 'Final banner', src: Ramena } },
+    slots: {
+      ...list('dest.hero', 'Hero photo', [Ramena, TeamLookout, NosyLonjo]),
+      'dest.cta': { label: 'Final banner', src: Ramena },
+      // Couverture photo d'un livre de l'étagère des carnets (titre et logo compris dans l'image)
+      'dest.book.north': { label: 'Journal cover: the North', src: CoverNord },
+    },
   },
   {
     id: 'blog', label: 'Blog', page: '/blog',

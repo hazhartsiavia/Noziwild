@@ -73,7 +73,13 @@
   transform-origin: left center;
   backface-visibility: hidden;
   text-align: center;
+  isolation: isolate;
 }
+
+/* couverture photo : l'image remplit le plat, le reflet du pelliculage passe par-dessus */
+.nzrb__face--photo { padding: 0; }
+.nzrb__photo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.nzrb__face--photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .22) 42%, rgba(255, 255, 255, 0) 55%), linear-gradient(90deg, rgba(0, 0, 0, .25), rgba(0, 0, 0, 0) 6%); pointer-events: none; }
 
 /* grand titre imprimé en couleur, centré (comme « VENICE ») */
 .nzrb__title {

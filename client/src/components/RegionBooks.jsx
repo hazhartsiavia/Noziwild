@@ -6,6 +6,7 @@ import React, { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useT } from '../i18n/LanguageContext'
+import { usePhoto } from '../sitePhotos'
 import './regionBooks.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -78,6 +79,7 @@ const ART = {
 
 function Cover({ region, name, count, soon, onOpen }) {
   const t = useT('destinations')
+  const photo = usePhoto()
   const look = REGION_BOOKS[region.name]
   return (
     <li className="nzrb__item" style={{ '--tilt': `${look.tilt}deg` }}>
@@ -89,11 +91,18 @@ function Cover({ region, name, count, soon, onOpen }) {
         disabled={soon}
         aria-label={soon ? `${name} — ${t('shelf.soon')}` : t('shelf.open', { name })}
       >
-        <span className="nzrb__face">
-          <span className="nzrb__title">{name}</span>
-          <svg className="nzrb__art" viewBox="0 0 200 200" aria-hidden="true">{ART[region.name]}</svg>
-          <span className="nzrb__count">{soon ? t('shelf.soon') : t(count === 1 ? 'book.countOne' : 'book.count', { count })}</span>
-        </span>
+        {look.slot ? (
+          // Couverture photo : le titre et le logo sont dans l'image
+          <span className="nzrb__face nzrb__face--photo">
+            <img src={photo(look.slot)} alt="" className="nzrb__photo" />
+          </span>
+        ) : (
+          <span className="nzrb__face">
+            <span className="nzrb__title">{name}</span>
+            <svg className="nzrb__art" viewBox="0 0 200 200" aria-hidden="true">{ART[region.name]}</svg>
+            <span className="nzrb__count">{soon ? t('shelf.soon') : t(count === 1 ? 'book.countOne' : 'book.count', { count })}</span>
+          </span>
+        )}
         <span className="nzrb__edge" aria-hidden="true" />
         <span className="nzrb__spine" aria-hidden="true" />
       </button>
