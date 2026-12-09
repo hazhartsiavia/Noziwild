@@ -76,10 +76,20 @@
   isolation: isolate;
 }
 
-/* couverture photo : l'image remplit le plat, le reflet du pelliculage passe par-dessus */
-.nzrb__face--photo { padding: 0; }
-.nzrb__photo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
-.nzrb__face--photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .22) 42%, rgba(255, 255, 255, 0) 55%), linear-gradient(90deg, rgba(0, 0, 0, .25), rgba(0, 0, 0, 0) 6%); pointer-events: none; }
+/* livre en image (fond transparent) : l'image est le livre ; l'ombre de contact suit sa forme */
+.nzrb__book--mock,
+.nzrb__book--mock:hover { filter: none; }
+.nzrb__mock { position: absolute; inset: 0; display: block; }
+.nzrb__mock img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(7, 42, 31, .25)) drop-shadow(0 14px 16px rgba(7, 42, 31, .2)) drop-shadow(0 30px 32px rgba(7, 42, 31, .12));
+  transition: filter .6s;
+}
+.nzrb__book--mock:hover .nzrb__mock img { filter: drop-shadow(0 2px 2px rgba(7, 42, 31, .2)) drop-shadow(0 22px 24px rgba(7, 42, 31, .22)) drop-shadow(0 44px 44px rgba(7, 42, 31, .14)); }
+.nzrb__book--mock.is-soon .nzrb__mock img { filter: saturate(.8) drop-shadow(0 14px 16px rgba(7, 42, 31, .2)); }
+.nzrb__soon { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); padding: 1.6cqw 4.4cqw; border-radius: 999px; background: rgba(255, 255, 255, .92); color: #0c3e2e; font-size: 4.4cqw; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; box-shadow: 0 4px 12px rgba(0, 0, 0, .15); }
 
 /* grand titre imprimé en couleur, centré (comme « VENICE ») */
 .nzrb__title {

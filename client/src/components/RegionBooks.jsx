@@ -85,26 +85,29 @@ function Cover({ region, name, count, soon, onOpen }) {
     <li className="nzrb__item" style={{ '--tilt': `${look.tilt}deg` }}>
       <button
         type="button"
-        className={`nzrb__book${soon ? ' is-soon' : ''}`}
+        className={`nzrb__book${soon ? ' is-soon' : ''}${look.slot ? ' nzrb__book--mock' : ''}`}
         style={{ '--cover': look.color, '--ink': look.ink, '--title': look.title }}
         onClick={(e) => !soon && onOpen(region.name, e.currentTarget)}
         disabled={soon}
         aria-label={soon ? `${name} — ${t('shelf.soon')}` : t('shelf.open', { name })}
       >
         {look.slot ? (
-          // Couverture photo : le titre et le logo sont dans l'image
-          <span className="nzrb__face nzrb__face--photo">
-            <img src={photo(look.slot)} alt="" className="nzrb__photo" />
+          // Image d'un livre entier (dos, épaisseur et reflet compris) : posée telle quelle sur la table
+          <span className="nzrb__mock">
+            <img src={photo(look.slot)} alt="" />
+            {soon && <span className="nzrb__soon">{t('shelf.soon')}</span>}
           </span>
         ) : (
-          <span className="nzrb__face">
-            <span className="nzrb__title">{name}</span>
-            <svg className="nzrb__art" viewBox="0 0 200 200" aria-hidden="true">{ART[region.name]}</svg>
-            <span className="nzrb__count">{soon ? t('shelf.soon') : t(count === 1 ? 'book.countOne' : 'book.count', { count })}</span>
-          </span>
+          <>
+            <span className="nzrb__face">
+              <span className="nzrb__title">{name}</span>
+              <svg className="nzrb__art" viewBox="0 0 200 200" aria-hidden="true">{ART[region.name]}</svg>
+              <span className="nzrb__count">{soon ? t('shelf.soon') : t(count === 1 ? 'book.countOne' : 'book.count', { count })}</span>
+            </span>
+            <span className="nzrb__edge" aria-hidden="true" />
+            <span className="nzrb__spine" aria-hidden="true" />
+          </>
         )}
-        <span className="nzrb__edge" aria-hidden="true" />
-        <span className="nzrb__spine" aria-hidden="true" />
       </button>
     </li>
   )
@@ -133,7 +136,7 @@ function RegionBooks({ regions, names, counts, onOpen }) {
     gsap.timeline({ onComplete: () => onOpen(region) })
       .to(others, { opacity: 0, y: 30, duration: 0.5, ease: 'power2.in', stagger: 0.03 }, 0)
       .to(el, { scale: 1.08, rotate: 0, duration: 0.45, ease: 'power2.out' }, 0)
-      .to(el.querySelector('.nzrb__face'), { rotateY: -150, duration: 0.75, ease: 'power2.inOut' }, 0.3)
+      .to(el.querySelector('.nzrb__face, .nzrb__mock img'), { rotateY: -150, transformOrigin: 'left center', duration: 0.75, ease: 'power2.inOut' }, 0.3)
       .to(el, { opacity: 0, duration: 0.25 }, 0.85)
   }
 
