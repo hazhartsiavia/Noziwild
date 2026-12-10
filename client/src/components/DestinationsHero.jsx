@@ -3,7 +3,8 @@
 //   - à gauche : titre (avec une petite photo en pilule), texte, boutons, trait pointillé avec le numéro,
 //     puis les cartes des destinations (admin > Destinations), avec compteur, points et flèches ;
 //   - à droite : grande photo de la destination choisie, ses lieux à voir en étiquettes flottantes,
-//     région / meilleure période / durée conseillée en pastilles, et « Concevoir mon voyage » dans l'encoche.
+//     région / meilleure période / durée conseillée en pastilles ; sur grand écran, la photo prend toute la
+//     hauteur et le haut de la barre de navigation (langue, connexion, devis) se loge dans son encoche.
 // Les destinations défilent seules toutes les 6 s (sauf au survol ou si l'utilisateur limite les animations).
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
@@ -101,7 +102,6 @@ function DestinationsHero({ ready = true }) {
           </h1>
           <p className="nzhd__text">{tl('intro')}</p>
           <div className="nzhd__actions">
-            <A href="#carnets" className="nzhd__btn">{tl('explore')}</A>
             <A href={current ? `/destinations/${current.slug}` : '/destinations'} className="nzhd__round" aria-label={t('heroExplore')}>
               <ArrowUpRight aria-hidden="true" />
             </A>
@@ -167,13 +167,9 @@ function DestinationsHero({ ready = true }) {
             </ul>
           )}
 
-          {/* encoche en haut à droite : concevoir son voyage */}
-          <div className="nzhd__tab">
-            <A href="/tailor-made" className="nzhd__tab-link">
-              <span className="nzhd__tab-icon"><CalendarDays aria-hidden="true" /></span>
-              {t('ctaDesign')}
-            </A>
-          </div>
+          {/* encoche en haut à droite : sur grand écran, la photo monte jusque sous la bande du haut et
+              le drapeau, « Connexion » et « Demander un devis » de la barre de navigation s'y logent */}
+          <span className="nzhd__tab" aria-hidden="true" />
         </div>
       </div>
     </section>

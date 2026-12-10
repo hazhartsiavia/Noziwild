@@ -6,21 +6,18 @@
 .nzhd { display: flex; flex-direction: column; align-items: center; width: 100%; }
 
 .nzhd__card {
-  --cream: #F6F1E7;
+  --cream: #D5E8E2; /* couleur de la page : encoches et panneau des cartes s'y fondent */
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
   gap: clamp(20px, 2.4vw, 40px);
   width: min(95vw, 1600px);
   height: clamp(620px, calc(100vh - 150px), 860px);
-  padding: clamp(16px, 1.6vw, 24px);
-  border-radius: 32px;
-  background: var(--cream);
-  box-shadow: 0 30px 60px -30px rgba(7, 42, 31, .25);
+  padding: 0 0 16px;
 }
 
 /* ---------- colonne de gauche ---------- */
-.nzhd__left { position: relative; z-index: 2; display: flex; flex-direction: column; min-width: 0; padding: clamp(18px, 3vw, 56px) 0 0 clamp(12px, 3.6vw, 64px); }
+.nzhd__left { position: relative; z-index: 2; display: flex; flex-direction: column; min-width: 0; padding: clamp(18px, 3vw, 56px) 0 0; }
 
 .nzhd__eyebrow { margin: 0 0 14px; }
 .nzhd__title { margin: 0; font-size: clamp(40px, 4.2vw, 76px); font-weight: 500; line-height: 1.08; letter-spacing: -.03em; color: #0c3e2e; }
@@ -50,7 +47,7 @@
 /* cartes des destinations : débordent sur la photo, dans une encoche crème */
 .nzhd__cards-wrap {
   position: absolute;
-  left: clamp(12px, 3.6vw, 64px);
+  left: 0;
   right: calc(-1 * clamp(140px, 16vw, 300px));
   bottom: 0;
   display: grid;
@@ -145,16 +142,32 @@
 .nzhd__chip { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px; background: #fff; color: #0c3e2e; font-size: 13px; font-weight: 500; box-shadow: 0 6px 16px rgba(7, 42, 31, .12); }
 .nzhd__chip svg { width: 15px; height: 15px; color: #C49849; }
 
-/* encoche crème en haut à droite, avec coins rentrants */
-.nzhd__tab { position: absolute; top: 0; right: 0; z-index: 3; padding: 0 0 14px 14px; border-radius: 0 0 0 24px; background: var(--cream, #F6F1E7); }
-.nzhd__tab::before,
-.nzhd__tab::after { content: ""; position: absolute; width: 24px; height: 24px; background: radial-gradient(circle at 0 100%, transparent 23.5px, var(--cream, #F6F1E7) 24px); }
-.nzhd__tab::before { top: 0; left: -24px; background: radial-gradient(circle at 0 100%, transparent 23.5px, var(--cream, #F6F1E7) 24px); }
-.nzhd__tab::after { right: 0; bottom: -24px; }
-.nzhd__tab-link { display: inline-flex; align-items: center; gap: 10px; padding: 6px 18px 6px 6px; border-radius: 999px; color: #0c3e2e; font-size: 14px; font-weight: 500; transition: background .3s; }
-.nzhd__tab-link:hover { background: rgba(12, 62, 46, .06); }
-.nzhd__tab-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #0c3e2e; color: #fff; }
-.nzhd__tab-icon svg { width: 18px; height: 18px; }
+/* Grand écran : la photo prend toute la hauteur, de la bande du haut jusqu'en bas de l'écran ;
+   l'encoche (couleur de la page, coins rentrants) laisse passer la langue, « Connexion » et « Demander un devis »
+   de la barre de navigation (Navbar.jsx), qui restent au-dessus. Mesures : bande du haut 20 + 47 px,
+   ligne de la barre 80 px ; groupe de droite environ 410 px de large. */
+.nzhd__tab { display: none; }
+
+@media (min-width: 1280px) {
+  .nzhd__card { height: calc(100vh - 151px); min-height: 600px; }
+  .nzhd__visual { margin-top: -73px; }
+  .nzhd__tab {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 3;
+    display: block;
+    width: 432px;
+    height: 82px;
+    border-radius: 0 0 0 26px;
+    background: var(--cream);
+  }
+  .nzhd__tab::before,
+  .nzhd__tab::after { content: ""; position: absolute; width: 26px; height: 26px; background: radial-gradient(circle at 0 100%, transparent 25.5px, var(--cream) 26px); }
+  .nzhd__tab::before { top: 0; left: -26px; }
+  .nzhd__tab::after { right: 0; bottom: -26px; }
+  .nzhd__name { top: 22px; }
+}
 
 /* ---------- tablette et téléphone : tout empilé ---------- */
 @media (max-width: 1023px) {
