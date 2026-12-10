@@ -200,10 +200,9 @@
   .nzhd__eyebrow { margin-top: 20px; }
   .nzhd__visual { order: 2; aspect-ratio: 4 / 5; max-height: 76vh; }
   .nzhd__cards-wrap::before, .nzhd__cards-wrap::after { display: none; }
-  .nzhd__cards-wrap { position: relative; margin-right: 0; order: 3; margin-top: 24px; grid-template-columns: 1fr; }
-  .nzhd__count { grid-row: auto; display: flex; align-items: center; justify-content: space-between; padding: 0 4px 10px; }
-  .nzhd__count .nzhd__dots { margin-top: 0; }
-  .nzhd__cards { --n: 2; --pad: 2px; padding: 10px 2px 8px; border-radius: 0; }
+  .nzhd__cards-wrap { position: relative; margin-right: 0; order: 3; margin-top: 24px; }
+  .nzhd__count { padding-bottom: 46px; } /* compteur à gauche des cartes, comme sur grand écran */
+  .nzhd__cards { --n: 3; --pad: 2px; padding: 10px 2px 8px; border-radius: 0; }
   .nzhd__arrows { padding: 8px 0 0; }
   .nzhd__rule { margin-top: 22px; }
   .nzhd__tag { font-size: 12px; padding: 6px 12px; }
@@ -212,6 +211,11 @@
 }
 
 @media (max-width: 640px) {
+  .nzhd__cards { --n: 2; }
+  /* téléphone : le compteur repasse au-dessus des cartes, pour qu'elles restent assez larges */
+  .nzhd__cards-wrap { grid-template-columns: 1fr; }
+  .nzhd__count { grid-row: auto; display: flex; align-items: center; justify-content: space-between; padding: 0 4px 10px; }
+  .nzhd__count .nzhd__dots { margin-top: 0; }
   .nzhd__card { width: calc(100vw - 16px); border-radius: 24px; padding: 10px; }
   .nzhd__tag--1 { left: 50%; }
   .nzhd__tag--4 { left: 48%; }
