@@ -12,11 +12,13 @@
   grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
   gap: clamp(20px, 2.4vw, 40px);
   width: min(95vw, 1600px);
-  height: clamp(620px, calc(100vh - 150px), 860px);
+  /* hauteur minimale : le haut de page grandit si le texte et les cartes ont besoin de plus de place */
+  min-height: clamp(620px, calc(100vh - 150px), 860px);
   padding: 0 0 16px;
 }
 
 /* ---------- colonne de gauche ---------- */
+.nzhd__left > * { flex-shrink: 0; }
 .nzhd__left { position: relative; z-index: 2; display: flex; flex-direction: column; min-width: 0; padding: clamp(18px, 3vw, 56px) 0 0; }
 
 .nzhd__eyebrow { margin: 0 0 14px; }
@@ -40,16 +42,16 @@
 .nzhd__round:hover svg { transform: rotate(45deg); }
 
 /* trait pointillé avec le numéro au milieu */
-.nzhd__rule { position: relative; display: flex; justify-content: center; width: 100%; margin-top: clamp(26px, 3.4vw, 56px); }
+.nzhd__rule { position: relative; display: flex; justify-content: center; width: 100%; margin-top: clamp(26px, 3.4vw, 56px); margin-bottom: 18px; }
 .nzhd__rule::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.5px dashed rgba(12, 62, 46, .35); }
 .nzhd__rule-num { position: relative; display: grid; place-items: center; min-width: 56px; height: 34px; overflow: hidden; border: 1.5px dashed rgba(12, 62, 46, .35); border-radius: 999px; background: var(--cream, #F6F1E7); font-size: 14px; font-weight: 500; color: #0c3e2e; font-variant-numeric: tabular-nums; }
 
 /* cartes des destinations : débordent sur la photo, dans une encoche crème */
+/* en bas de la colonne de gauche (jamais par-dessus le texte), et débordant sur la photo */
 .nzhd__cards-wrap {
-  position: absolute;
-  left: 0;
-  right: calc(-1 * clamp(140px, 16vw, 300px));
-  bottom: 0;
+  position: relative;
+  margin-top: auto;
+  margin-right: calc(-1 * clamp(140px, 16vw, 300px));
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-rows: auto auto;
@@ -170,7 +172,7 @@
 .nzhd__tab { display: none; }
 
 @media (min-width: 1280px) {
-  .nzhd__card { height: calc(100vh - 151px); min-height: 600px; }
+  .nzhd__card { min-height: max(600px, calc(100vh - 151px)); }
   .nzhd__visual { margin-top: -73px; }
   .nzhd__tab {
     position: absolute;
@@ -192,13 +194,13 @@
 
 /* ---------- tablette et téléphone : tout empilé ---------- */
 @media (max-width: 1023px) {
-  .nzhd__card { grid-template-columns: 1fr; height: auto; }
+  .nzhd__card { grid-template-columns: 1fr; min-height: 0; }
   .nzhd__left { display: contents; }
   .nzhd__left > :not(.nzhd__cards-wrap) { order: 1; margin-left: 8px; margin-right: 8px; }
   .nzhd__eyebrow { margin-top: 20px; }
   .nzhd__visual { order: 2; aspect-ratio: 4 / 5; max-height: 76vh; }
   .nzhd__cards-wrap::before, .nzhd__cards-wrap::after { display: none; }
-  .nzhd__cards-wrap { position: relative; left: auto; right: auto; order: 3; margin-top: 24px; grid-template-columns: 1fr; }
+  .nzhd__cards-wrap { position: relative; margin-right: 0; order: 3; margin-top: 24px; grid-template-columns: 1fr; }
   .nzhd__count { grid-row: auto; display: flex; align-items: center; justify-content: space-between; padding: 0 4px 10px; }
   .nzhd__count .nzhd__dots { margin-top: 0; }
   .nzhd__cards { --n: 2; --pad: 2px; padding: 10px 2px 8px; border-radius: 0; }
@@ -219,4 +221,37 @@
 
 @media (prefers-reduced-motion: reduce) {
   .nzhd__photo, .nzhd__dest, .nzhd__dest-img img, .nzhd__round svg { transition: none; }
+}
+
+/* =========================================================
+   Typographie : la même que le haut de l'accueil (pages/homeHero.css)
+   sur-titre, texte, boutons et compteur (comme le compteur « 01 — 05 ») 18 px / 400 ; titre 56 px / 500, interligne 1.1, -2 px ;
+   noms des cartes comme les titres de cartes de l'accueil (18 px / 500, -1 px).
+   Mêmes paliers : 991 px, 767 px, 480 px.
+   ========================================================= */
+.nzhd__eyebrow { margin: 0 0 22px; font-size: 18px; font-weight: 400; line-height: 1.55; color: #0c3e2e; }
+.nzhd__title { font-size: 56px; font-weight: 500; line-height: 1.1; letter-spacing: -2px; }
+.nzhd__text { font-size: 18px; font-weight: 400; line-height: 1.55; }
+.nzhd__btn { font-size: 18px; font-weight: 400; line-height: 1.55; }
+.nzhd__rule-num,
+.nzhd__count p { font-size: 18px; font-weight: 400; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.nzhd__count strong { font-size: 18px; font-weight: 500; line-height: 1.55; }
+.nzhd__dest-name { font-size: 18px; font-weight: 500; line-height: 1.55; letter-spacing: -1px; }
+
+@media (max-width: 991px) {
+  .nzhd__eyebrow { margin-bottom: 16px; font-size: 16px; }
+  .nzhd__title { font-size: 48px; }
+  .nzhd__text, .nzhd__btn, .nzhd__rule-num, .nzhd__count p, .nzhd__dest-name { font-size: 16px; }
+}
+
+@media (max-width: 767px) {
+  .nzhd__eyebrow { margin-bottom: 6px; font-size: 15px; }
+  .nzhd__title { font-size: 36px; }
+  .nzhd__text, .nzhd__btn, .nzhd__rule-num, .nzhd__count p, .nzhd__dest-name { font-size: 15px; }
+}
+
+@media (max-width: 480px) {
+  .nzhd__eyebrow { margin-bottom: 10px; font-size: 17px; }
+  .nzhd__title { font-size: min(48px, calc((100vw - 32px) * .129)); }
+  .nzhd__text, .nzhd__btn, .nzhd__rule-num { font-size: 17px; }
 }

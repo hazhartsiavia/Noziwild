@@ -88,7 +88,7 @@ function DestinationsHero({ ready = true }) {
       <div className="nzhd__card" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
         {/* ---------- texte ---------- */}
         <div className="nzhd__left">
-          <p className="nz-eyebrow nzhd__eyebrow">{tl('eyebrow')}</p>
+          <p className="nzhd__eyebrow">{tl('eyebrow')}</p>
           <h1 className="nzhd__title">
             <span className="nzhd__title-mask">
               <span className="nzhd__title-line">
