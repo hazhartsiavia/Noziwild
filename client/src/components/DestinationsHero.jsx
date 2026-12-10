@@ -45,12 +45,12 @@ function DestinationsHero({ ready = true }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, hover, ready, total])
 
-  // La carte choisie reste visible dans la rangée
+  // La carte choisie reste visible : la rangée avance carte par carte (cartes toujours entières)
   useEffect(() => {
-    const card = track.current?.children[index]
-    if (!card) return
     const row = track.current
-    row.scrollTo({ left: card.offsetLeft - row.offsetLeft - 4, behavior: reduced() ? 'auto' : 'smooth' })
+    const card = row?.children[index]
+    if (!card) return
+    row.scrollTo({ left: card.offsetLeft - row.children[0].offsetLeft, behavior: reduced() ? 'auto' : 'smooth' })
   }, [index])
 
   // Entrée du haut de page (douce, expo.out)
