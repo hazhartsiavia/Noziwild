@@ -93,17 +93,16 @@
   overflow: hidden;
   border-radius: 16px;
   background: #fff;
-  box-shadow: 0 8px 20px rgba(7, 42, 31, .08);
   text-align: center;
   cursor: pointer;
-  transition: transform .5s cubic-bezier(.22, 1, .36, 1), box-shadow .5s;
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1);
 }
 
 .nzhd__dest:focus-visible { outline: 2px solid #0c3e2e; outline-offset: 2px; }
 
-.nzhd__dest:hover { transform: translateY(-4px); box-shadow: 0 16px 30px rgba(7, 42, 31, .14); }
-/* carte choisie : légèrement soulevée, ombre plus marquée, nom en doré (pas de contour) */
-.nzhd__dest.is-on { transform: translateY(-6px); box-shadow: 0 18px 32px rgba(7, 42, 31, .18); }
+.nzhd__dest:hover { transform: translateY(-4px); }
+/* carte choisie : légèrement soulevée, nom en doré (pas de contour) */
+.nzhd__dest.is-on { transform: translateY(-6px); }
 .nzhd__dest.is-on .nzhd__dest-name { color: #a9813a; }
 .nzhd__dest-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
 .nzhd__dest-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.22, 1, .36, 1); }
