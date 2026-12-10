@@ -106,8 +106,13 @@ function DestinationsHero({ ready = true }) {
               <ArrowUpRight aria-hidden="true" />
             </A>
             {/* à côté de la flèche : trait pointillé avec le numéro de la destination montrée */}
-            <div className="nzhd__rule" aria-hidden="true">
-              <span className="nzhd__rule-num"><span className="nzhd__count-num">{pad(index + 1)}</span></span>
+            {/* flèches précédente / suivante de part et d'autre du numéro */}
+            <div className="nzhd__rule">
+              <span className="nzhd__rule-mid">
+                {total > 1 && <button type="button" className="nzhd__step" onClick={() => go(index - 1)} aria-label={td('book.prev')}><ArrowLeft aria-hidden="true" /></button>}
+                <span className="nzhd__rule-num" aria-hidden="true"><span className="nzhd__count-num">{pad(index + 1)}</span></span>
+                {total > 1 && <button type="button" className="nzhd__step" onClick={() => go(index + 1)} aria-label={td('book.next')}><ArrowRight aria-hidden="true" /></button>}
+              </span>
             </div>
           </div>
 
@@ -130,10 +135,6 @@ function DestinationsHero({ ready = true }) {
                   </li>
                 ))}
               </ul>
-              <div className="nzhd__arrows">
-                <button type="button" onClick={() => go(index - 1)} aria-label={td('book.prev')}><ArrowLeft aria-hidden="true" /></button>
-                <button type="button" onClick={() => go(index + 1)} aria-label={td('book.next')}><ArrowRight aria-hidden="true" /></button>
-              </div>
             </div>
           )}
         </div>
