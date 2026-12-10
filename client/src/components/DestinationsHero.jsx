@@ -60,7 +60,7 @@ function DestinationsHero({ ready = true }) {
       gsap.timeline({ defaults: { ease: 'expo.out' } })
         .fromTo('.nzhd__title-line', { yPercent: 110 }, { yPercent: 0, duration: 1.3, stagger: 0.12 }, 0.1)
         .fromTo('.nzhd__pill', { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.2 }, 0.5)
-        .fromTo('.nzhd__eyebrow, .nzhd__text, .nzhd__actions, .nzhd__rule', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.1, clearProps: 'all' }, 0.45)
+        .fromTo('.nzhd__eyebrow, .nzhd__text, .nzhd__actions', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.1, clearProps: 'all' }, 0.45)
         .fromTo('.nzhd__visual', { clipPath: 'inset(8% 8% 8% 8% round 28px)', opacity: 0 }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', opacity: 1, duration: 1.6, clearProps: 'clipPath' }, 0.2)
         .fromTo('.nzhd__cards-wrap, .nzhd__tab', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, stagger: 0.1, clearProps: 'all' }, 0.7)
     }, root)
@@ -105,11 +105,10 @@ function DestinationsHero({ ready = true }) {
             <A href={current ? `/destinations/${current.slug}` : '/destinations'} className="nzhd__round" aria-label={t('heroExplore')}>
               <ArrowUpRight aria-hidden="true" />
             </A>
-          </div>
-
-          {/* trait pointillé avec le numéro de la destination montrée */}
-          <div className="nzhd__rule" aria-hidden="true">
-            <span className="nzhd__rule-num"><span className="nzhd__count-num">{pad(index + 1)}</span></span>
+            {/* à côté de la flèche : trait pointillé avec le numéro de la destination montrée */}
+            <div className="nzhd__rule" aria-hidden="true">
+              <span className="nzhd__rule-num"><span className="nzhd__count-num">{pad(index + 1)}</span></span>
+            </div>
           </div>
 
           {/* cartes des destinations, compteur, points, flèches */}
