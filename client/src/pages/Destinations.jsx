@@ -7,9 +7,8 @@ import NosyLonjo from '../assets/images/NosyLonjo.jpg'
 import Ambanja from '../assets/images/Ambanja.jpg'
 import Deux from '../assets/images/2.jpg'
 import TeamLookout from '../assets/images/site/noziwild-team-lookout.jpg'
-import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-import PageHero from '../components/PageHero'
+import DestinationsHero from '../components/DestinationsHero'
 import PageCta, { PAGE_CTA_GOLD, PAGE_CTA_GHOST } from '../components/PageCta'
 import { useDestinations } from './destinationsData'
 import DestinationBook from '../components/DestinationBook'
@@ -221,8 +220,8 @@ function Destinations() {
   return (
     <>
       <main className="w-full overflow-x-clip bg-[#D5E8E2] flex flex-col items-center">
-        <Navbar />
-        <PageHero slot="dest.hero.2" title={`${t('list.title1')} ${t('list.title2')}`} crumb={t('list.eyebrow')} text={t('list.intro')} moreHref="#carnets" moreLabel={t('list.explore')} />
+        {/* Haut de page d'après le modèle fourni : destinations réelles, barre de navigation comprise */}
+        <DestinationsHero />
         {/* Carnets : un livre par région (RegionBooks.jsx) ; un clic ouvre celui de la région (DestinationBook.jsx) */}
         {open ? (
           <DestinationBook
