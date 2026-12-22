@@ -426,7 +426,7 @@ function TransportTypes() {
   }, [category, offers])
 
   return (
-    <div ref={root} id="transports" className={`${SECTION_GAP} scroll-mt-6`}>
+    <div ref={root} id="transports" className={`${SECTION_GAP} scroll-mt-6 px-2 md:px-6 lg:px-12 xl:px-20`}>
       <div className="types-head mb-8 md:mb-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 lg:gap-12">
         <h2 className={`${SECTION_TITLE} lg:max-w-[52%]`}>{t('typesTitle')}</h2>
         <p className={`hidden md:block ${SECTION_SUBTITLE} lg:max-w-lg`}>
