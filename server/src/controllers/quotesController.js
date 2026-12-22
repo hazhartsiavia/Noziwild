@@ -3,7 +3,7 @@
 import pool from '../config/db.js'
 import { clean, check, ValidationError } from '../utils/validate.js'
 import { pickLanguage } from '../utils/circuits.js'
-import { sendMail } from '../utils/mailer.js'
+import { notifyTeam } from '../utils/teamMail.js'
 
 // Types d'éléments acceptés (voir quote_items dans sql/schema.sql)
 const KINDS = ['circuit', 'activity', 'excursion', 'cruise', 'longstay', 'place', 'stay', 'food', 'gear', 'ticket', 'photo', 'guide', 'transport', 'plan']
@@ -111,14 +111,11 @@ export async function createQuote(req, res) {
     connection.release()
   }
 
-  // Prévient l'équipe si QUOTES_EMAIL est rempli dans .env ; un échec d'envoi ne bloque pas la demande
-  if (process.env.QUOTES_EMAIL) {
-    sendMail({
-      to: process.env.QUOTES_EMAIL,
-      subject: `Quote request #${quote.id} · ${quote.name} · ${items.length} offer${items.length > 1 ? 's' : ''}`,
-      text: summary(quote, items),
-    }).catch((error) => console.error('Email de devis non envoyé :', error.message))
-  }
+  notifyTeam({
+    subject: `Quote request #${quote.id} · ${quote.name} · ${items.length} offer${items.length > 1 ? 's' : ''}`,
+    text: summary(quote, items),
+    from: quote,
+  })
 
   res.status(201).json({ ok: true, id: quote.id })
 }

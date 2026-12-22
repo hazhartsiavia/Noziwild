@@ -1,4 +1,4 @@
-// Envoi d'emails (réinitialisation du mot de passe).
+// Envoi d'emails (réinitialisation du mot de passe, demandes transmises à l'équipe).
 // Si SMTP_HOST n'est pas rempli dans .env, l'email est affiché dans la console du serveur :
 // pratique en local, on peut cliquer sur le lien directement depuis le terminal.
 import nodemailer from 'nodemailer'
@@ -20,7 +20,7 @@ function getTransporter() {
   return transporter
 }
 
-export async function sendMail({ to, subject, text, html }) {
+export async function sendMail({ to, subject, text, html, replyTo }) {
   const transport = getTransporter()
   if (!transport) {
     console.log(`\n--- Email (SMTP non configuré, affiché ici) ---\nÀ : ${to}\nSujet : ${subject}\n\n${text}\n----------------------------------------------\n`)
@@ -29,6 +29,7 @@ export async function sendMail({ to, subject, text, html }) {
   await transport.sendMail({
     from: process.env.MAIL_FROM || process.env.SMTP_USER,
     to,
+    replyTo,
     subject,
     text,
     html,

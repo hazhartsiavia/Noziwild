@@ -142,8 +142,8 @@ demande : `quote_requests` (coordonnées, dates, budget) et `quote_items` (un é
 
 Chaque élément de `items[]` : `kind`, `ref`, `title`, `details?`, `price?`, `unit?` (`person`, `night`, `unit`, `fixed`),
 `qty`, `date?`, `note?`. Les prix des circuits et des offres en base sont relus par le serveur ; le total enregistré
-(`estimate`) est indicatif. Pour recevoir un email à chaque demande, remplir `QUOTES_EMAIL` dans `.env`
-(avec le SMTP configuré, voir plus bas).
+(`estimate`) est indicatif. Pour recevoir un email à chaque formulaire (contact, sur mesure, questions, devis),
+remplir `TEAM_EMAILS` dans `.env`, adresses séparées par des virgules (avec le SMTP configuré, voir plus bas).
 
 ## Offres et catalogues
 
@@ -380,7 +380,8 @@ Variables d'environnement à définir dans le panneau de l'hébergeur (pas de fi
 | `CLIENT_URL` | l'adresse publique du site, ex. `https://darkslategray-mouse-542044.hostingersite.com` |
 | `COOKIE_SECURE` | `true` |
 | `GOOGLE_CLIENT_ID` | le même que en local |
-| `SMTP_*`, `MAIL_FROM` | pour les emails « mot de passe oublié » (sinon, liens seulement dans les journaux) |
+| `SMTP_*`, `MAIL_FROM` | pour tous les emails : « mot de passe oublié » et formulaires transmis à l'équipe |
+| `TEAM_EMAILS` | adresses de l'équipe prévenues à chaque formulaire, séparées par des virgules |
 | `UPLOADS_FILES_DIR` | facultatif : dossier des photos envoyées depuis l'admin, **hors** du dossier déployé (voir ci-dessous) |
 
 ```bash
