@@ -2,8 +2,67 @@
   "hero": {
     "title": "El trayecto también es parte del viaje",
     "ctaLabel": "Organizar mis traslados",
-    "imageAlt": "Un 4x4 recorriendo una carretera panorámica",
-    "more": "Ver más"
+    "imageAlt": "La furgoneta Noziwild vista de perfil",
+    "more": "Ver más",
+    "featuresLabel": "Sobre la furgoneta",
+    "features": [
+      {
+        "label": "Confort",
+        "points": [
+          {
+            "label": "Recogida en el aeropuerto, aunque su vuelo se retrase"
+          },
+          {
+            "label": "Cristales tintados"
+          },
+          {
+            "label": "Puerta lateral corredera"
+          }
+        ]
+      },
+      {
+        "label": "Seguridad",
+        "points": [
+          {
+            "label": "Conductor formado y con licencia"
+          },
+          {
+            "label": "Mantenimiento regular"
+          },
+          {
+            "label": "Vehículo totalmente asegurado"
+          }
+        ]
+      },
+      {
+        "label": "Servicio",
+        "points": [
+          {
+            "label": "Asistencia 24 h"
+          },
+          {
+            "label": "Combustible y peajes incluidos"
+          },
+          {
+            "label": "Una maleta y un bolso pequeño por persona"
+          }
+        ]
+      },
+      {
+        "label": "Diseño",
+        "points": [
+          {
+            "label": "El lémur Noziwild"
+          },
+          {
+            "label": "Los baobabs"
+          },
+          {
+            "label": "Los tsingy"
+          }
+        ]
+      }
+    ]
   },
   "categories": [
     {

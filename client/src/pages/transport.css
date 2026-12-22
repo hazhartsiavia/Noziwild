@@ -2,3 +2,131 @@
 .marquee {
   mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
+
+/* Haut de page : le van détouré, sans arrière-plan.
+   Téléphone et tablette : toute la largeur de l'écran, sous le titre et les onglets.
+   Ordinateur : aussi grand que l'écran le permet, en largeur comme en hauteur (seul le titre reste dégagé).
+   Les onglets se logent au-dessus du capot. */
+.hero-stage {
+  position: relative;
+  width: 100vw;
+  margin: 2rem calc(50% - 50vw) 0;
+}
+
+@media (min-width: 1024px) {
+  .hero-stage {
+    /* 2.27 = largeur / hauteur de l'image ; 125px = titre et marges ; 4rem = bouton sous le van */
+    --van: min(100%, calc((max(560px, 100svh - 10rem) - 125px - 4rem) * 2.27));
+    --gap: 0px;
+    position: absolute;
+    left: min(12rem, 100% - var(--van) - var(--gap));
+    right: var(--gap);
+    bottom: 4.5rem;
+    margin: 0 auto;
+    width: var(--van);
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-stage {
+    /* Le bouton (300px au plus) se loge à droite de la roue arrière, sous le pare-chocs :
+       ce vide fait 13,8 % de la largeur du van, --gap ajoute ce qui manque */
+    --van: min((100% - 300px) / 0.862, calc((max(560px, 100svh - 10rem) - 125px) * 2.27));
+    --gap: max(0px, 300px - var(--van) * 0.138);
+    bottom: 2%;
+  }
+}
+
+.hero-van {
+  position: relative;
+}
+
+/* Points et étiquettes posés sur le van (pas sur téléphone : il est trop petit) */
+.hero-points {
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+
+.hero-point {
+  position: absolute;
+  width: 0;
+  height: 0;
+  animation: hero-point-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 90ms) backwards;
+}
+
+.hero-dot {
+  position: absolute;
+  translate: -50% -50%;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 22%, #074636 26%);
+  box-shadow: 0 0 0 2px #fff, 0 2px 8px rgb(0 0 0 / 0.35);
+}
+
+.hero-label {
+  position: absolute;
+  width: max-content;
+  max-width: 12.5rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.95);
+  color: #074636;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  box-shadow: 0 4px 14px rgb(4 30 22 / 0.18);
+}
+
+.hero-point-right .hero-label { left: 1rem; translate: 0 -50%; }
+.hero-point-left .hero-label { right: 1rem; translate: 0 -50%; }
+.hero-point-top .hero-label { bottom: 1rem; translate: -50% 0; }
+.hero-point-bottom .hero-label { top: 1rem; translate: -50% 0; }
+.hero-point-bottom-start .hero-label { top: 1rem; left: -1.5rem; }
+
+@media (min-width: 768px) {
+  .hero-points { display: block; }
+}
+
+@keyframes hero-point-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-point { animation: none; }
+}
+
+.hero-van-body {
+  position: relative;
+  transform-origin: 14% 92%; /* roue avant */
+}
+
+.hero-van-shadow {
+  position: absolute;
+  inset: auto 1% 0 2%;
+  height: 13%;
+  /* Une ombre de contact sous chaque pneu (l'arrière touche un peu plus bas), et l'ombre de la caisse */
+  background:
+    radial-gradient(closest-side, rgb(4 30 22 / 0.75), transparent) 7% 60% / 21% 45% no-repeat,
+    radial-gradient(closest-side, rgb(4 30 22 / 0.75), transparent) 93% 88% / 22% 45% no-repeat,
+    radial-gradient(closest-side, rgb(4 30 22 / 0.4), rgb(4 30 22 / 0.25) 65%, transparent) 50% 60% / 100% 80% no-repeat;
+}
+
+/* Jantes découpées dans la photo, posées exactement sur celles du van pour pouvoir tourner */
+.hero-rim {
+  position: absolute;
+  width: 10.162%;
+  height: auto;
+}
+
+.hero-rim-front {
+  left: 8.433%;
+  top: 66.298%;
+}
+
+.hero-rim-rear {
+  left: 73.747%;
+  top: 69.263%;
+}

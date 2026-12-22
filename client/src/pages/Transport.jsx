@@ -1,8 +1,7 @@
 import React, { useState, useRef, useLayoutEffect } from 'react'
-import { ArrowDown, BadgeCheck, Car, Headset, Plane, ReceiptText, ShieldCheck, Ship } from 'lucide-react'
+import { Armchair, ArrowDown, BadgeCheck, Car, Headset, Luggage, Palette, Plane, ReceiptText, ShieldCheck, Ship } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Deux from "../assets/images/2.jpg";
 import TeamLookout from "../assets/images/site/noziwild-team-lookout.jpg";
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -14,6 +13,10 @@ import { useOffers } from '../utils/useOffers'
 import { A } from '../i18n/router'
 import './transport.css'
 import SiteMedia from '../components/SiteMedia'
+import Van from '../assets/images/transport/van-noziwild.webp'
+import VanSmall from '../assets/images/transport/van-noziwild-800.webp'
+import FrontRim from '../assets/images/transport/jante-avant.webp'
+import RearRim from '../assets/images/transport/jante-arriere.webp'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -24,7 +27,7 @@ const SECTION_SUBTITLE = 'nz-lead max-w-3xl'
 const META_TEXT = "text-xs sm:text-sm"
 // Une seule ligne à partir de la tablette : la taille se calcule sur la longueur du titre (--chars), qui change selon la langue.
 // Sur téléphone, une ligne serait illisible : le titre passe sur deux lignes.
-const HERO_TITLE = "text-[clamp(1.5rem,7vw,2.25rem)] md:whitespace-nowrap md:text-[min(calc((90vw-4rem)/(var(--chars)*0.58)),3rem)] lg:text-[min(calc((90vw-23rem)/(var(--chars)*0.58)),3.5rem)] font-bold uppercase leading-[1.05] tracking-tight text-white [text-wrap:balance]"
+const HERO_TITLE = "text-[clamp(1.5rem,7vw,2.25rem)] md:whitespace-nowrap md:text-[min(calc((90vw-4rem)/(var(--chars)*0.58)),3rem)] lg:text-[min(calc((90vw-23rem)/(var(--chars)*0.58)),3.5rem)] font-bold uppercase leading-[1.05] tracking-tight text-[#074636] [text-wrap:balance]"
 const ON_IMAGE_TITLE = "nz-title !text-white" // échelle commune (index.css), en blanc sur la photo
 const SECTION_GAP = "mt-[50px] md:mt-[100px]"
 const GOLD = "bg-[#C49849]"
@@ -39,8 +42,32 @@ const HERO = {
   ctaLabel: 'Plan My Transfers',
   ctaHref: '/contact',
   more: 'See more',
-  image: Deux, // à remplacer par ta photo
-  imageAlt: 'A 4x4 driving along a scenic road',
+  imageAlt: 'The Noziwild van seen from the side',
+  featuresLabel: 'About the van',
+  // Onglets et points sur le van. x, y : position en % de l'image ; side : côté de l'étiquette (left, right, top, bottom, bottom-start).
+  // Seulement ce que la page promet déjà (inclus, FAQ) ou ce qui se voit sur la photo.
+  features: [
+    { icon: Armchair, label: 'Comfort', points: [
+      { label: 'Airport pickup, even if your flight is late', x: 8, y: 57, side: 'bottom-start' },
+      { label: 'Tinted windows', x: 58, y: 20, side: 'right' },
+      { label: 'Sliding side door', x: 47, y: 44, side: 'right' },
+    ] },
+    { icon: ShieldCheck, label: 'Safety', points: [
+      { label: 'Trained, licensed driver', x: 35, y: 24, side: 'right' },
+      { label: 'Regular maintenance', x: 13.5, y: 78, side: 'right' },
+      { label: 'Fully insured vehicle', x: 66, y: 44, side: 'right' },
+    ] },
+    { icon: Luggage, label: 'Service', points: [
+      { label: 'Assistance 24/7', x: 24, y: 32, side: 'right' },
+      { label: 'Fuel and tolls included', x: 74, y: 47.5, side: 'top' },
+      { label: 'One suitcase and one small bag each', x: 87, y: 21, side: 'left' },
+    ] },
+    { icon: Palette, label: 'Design', points: [
+      { label: 'The Noziwild lemur', x: 30, y: 41, side: 'top' },
+      { label: 'The baobabs', x: 82, y: 46, side: 'top' },
+      { label: 'The tsingy', x: 92, y: 53, side: 'bottom' },
+    ] },
+  ],
 }
 
 // category : 'land' | 'air' | 'sea'
@@ -175,53 +202,120 @@ function Hero() {
   const hero = localize(HERO, useT('transport')('hero'))
   const root = useRef(null)
   const btnRef = useRef(null)
+  const [tab, setTab] = useState(0)
+  const { points } = hero.features[tab]
   useMagnetic(btnRef, 0.25)
 
   useGsap(root, () => {
-    // 1. Arrivée : la photo grandit depuis le centre de l'écran, puis la barre de navigation, le titre et le bouton apparaissent
+    // 1. Arrivée : la barre de navigation, le titre et les boutons apparaissent
     const nav = document.querySelector('nav[aria-label="Main"]')
     const tl = gsap.timeline({ defaults: { ease: 'power4.out' } })
-    tl.fromTo(root.current, { clipPath: 'inset(32% 30% 32% 30% round 1rem)' }, { clipPath: 'inset(0% 0% 0% 0% round 1.5rem)', duration: 1.5, ease: 'expo.inOut', clearProps: 'clipPath' })
-      .fromTo('.hero-media', { scale: 1.35 }, { scale: 1, duration: 1.5, ease: 'expo.inOut', clearProps: 'transform' }, 0)
-    if (nav) tl.fromTo(nav, { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'power2.out', clearProps: 'opacity' }, 1.1)
-    tl.fromTo('.hero-word', { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.08, clearProps: 'all' }, 1)
-      .fromTo('.hero-more', { y: -16, opacity: 0, transition: 'none' }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', clearProps: 'all' }, 1.45)
-      .fromTo('.hero-cta', { y: 20, opacity: 0, transition: 'none' }, { y: 0, opacity: 1, duration: 0.7, ease: 'back.out(1.7)', clearProps: 'all' }, 1.45)
+    if (nav) tl.fromTo(nav, { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'power2.out', clearProps: 'opacity' }, 0)
+    tl.fromTo('.hero-word', { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.08, clearProps: 'all' }, 0.1)
+      .fromTo('.hero-more', { y: -16, opacity: 0, transition: 'none' }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', clearProps: 'all' }, 0.55)
+      .fromTo('.hero-cta', { y: 20, opacity: 0, transition: 'none' }, { y: 0, opacity: 1, duration: 0.7, ease: 'back.out(1.7)', clearProps: 'all' }, 0.55)
+      .fromTo('.hero-tab', { x: -24, opacity: 0, transition: 'none' }, { x: 0, opacity: 1, duration: 0.7, stagger: 0.07, ease: 'power3.out', clearProps: 'all' }, 0.4)
 
-    // 2. L'image glisse doucement au défilement
-    gsap.fromTo('.hero-img', { yPercent: -6, scale: 1.15 }, {
-      yPercent: 6, scale: 1.15, ease: 'none',
-      scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 0.6 },
-    })
+    // 2. Le van entre par le bord droit de l'écran (il regarde vers la gauche), freine, puis la caisse se stabilise.
+    //    Les jantes tournent de la distance parcourue : rayon du pneu = 7,4 % de la largeur du van.
+    const van = root.current.querySelector('.hero-van')
+    const distance = document.documentElement.clientWidth - van.getBoundingClientRect().left + 40
+    const turns = (distance / (van.offsetWidth * 0.074)) * (180 / Math.PI)
+    const drive = gsap.timeline({ paused: true })
+    drive.fromTo(van, { x: distance }, { x: 0, duration: 2.4, ease: 'power3.out', clearProps: 'transform' }, 0.3)
+      .fromTo('.hero-rim', { rotation: turns }, { rotation: 0, duration: 2.4, ease: 'power3.out', clearProps: 'transform' }, 0.3)
+      .fromTo('.hero-van-body', { rotation: 0 }, { rotation: -0.7, duration: 0.7, ease: 'sine.inOut' }, 0.9)
+      .to('.hero-van-body', { rotation: 0, duration: 1.3, ease: 'elastic.out(1, 0.45)', clearProps: 'transform' }, 1.9)
+      // Les points n'apparaissent qu'une fois le van arrêté
+      .fromTo('.hero-points', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: 'power2.out', clearProps: 'all' }, 2.4)
+    // Hors de l'écran dès maintenant ; il ne démarre qu'une fois l'image prête, pour ne pas surgir au milieu du trajet
+    gsap.set(van, { x: distance })
+    let alive = true
+    const start = () => { if (alive) drive.play() }
+    van.querySelector('.hero-van-img').decode().then(start, start)
+
+    return () => { alive = false }
   })
 
   return (
-    <div ref={root} className={`relative flex flex-col overflow-hidden rounded-3xl ${GREEN} text-white min-h-[calc(100svh-7rem)] md:min-h-[max(620px,calc(100svh-7rem))]`}>
-      <div className="hero-media absolute inset-0">
-        <SiteMedia slot="transport.hero" alt={hero.imageAlt} className="hero-img absolute inset-0 w-full h-full object-cover" />
-      </div>
-      {/* Seul le bas s'assombrit, sous le titre : le reste de la photo ou de la vidéo reste intact */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#072a1f]/90 via-[#072a1f]/40 via-15% to-transparent to-35%" />
-
-      {/* Coin en haut : descend vers la liste des transports */}
-      <a href="#transports" className="hero-more absolute right-4 top-4 md:right-6 md:top-6 z-10 inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#072a1f]/55 hover:bg-[#072a1f]/75 backdrop-blur-md transition-colors pl-4 pr-1.5 py-1.5 text-sm font-medium text-white">
-        {hero.more}
-        <span className={`w-7 h-7 rounded-full ${GOLD} flex items-center justify-center`}><ArrowDown size={15} aria-hidden="true" /></span>
-      </a>
-
-      <div className="relative mt-auto flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 lg:gap-10 p-5 pt-48 md:p-8 md:pt-48 lg:p-10">
-        <h1 aria-label={hero.title} style={{ "--chars": hero.title.length }} className={`${HERO_TITLE} min-w-0`}>
+    <div ref={root} className="relative flex flex-col text-[#074636] lg:min-h-[max(560px,calc(100svh-10rem))]">
+      {/* Téléphone : « contents » libère le titre et « Voir plus », rangés avec le van par order-* :
+          titre, van, cartes, boutons */}
+      <div className="relative z-10 max-md:contents flex flex-col items-start gap-5 pt-6 md:pt-10">
+        <h1 aria-label={hero.title} style={{ "--chars": hero.title.length }} className={`${HERO_TITLE} min-w-0 max-md:mt-6`}>
           <MaskedWords text={hero.title} />
         </h1>
-        <A
-          ref={btnRef}
-          href={hero.ctaHref}
-          className="hero-cta self-start lg:self-end shrink-0 inline-flex items-center gap-3 rounded-full bg-white hover:bg-white/90 transition-colors text-slate-900 pl-5 pr-1.5 py-1.5 text-sm md:text-base font-medium"
-        >
-          {hero.ctaLabel}
-          <span className={`w-9 h-9 md:w-10 md:h-10 rounded-full ${GOLD} flex items-center justify-center text-white`}><ArrowIcon /></span>
-        </A>
+        {/* Onglets : en ligne sur tablette, en colonne à gauche du van sur ordinateur */}
+        <div role="group" aria-label={hero.featuresLabel} className="hidden md:flex flex-wrap gap-2 lg:w-44 lg:flex-col">
+          {hero.features.map(({ icon: Icon, label }, i) => (
+            <button
+              key={i}
+              type="button"
+              aria-pressed={i === tab}
+              onClick={() => setTab(i)}
+              className={`hero-tab inline-flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium shadow-sm transition-colors cursor-pointer ${i === tab ? `${GREEN} text-white` : 'bg-white text-[#074636] hover:bg-white/70'}`}
+            >
+              <Icon size={18} strokeWidth={1.7} aria-hidden="true" />{label}
+            </button>
+          ))}
+        </div>
+        {/* Descend vers la liste des transports : sous les onglets */}
+        <a href="#transports" className="hero-more max-md:order-3 max-md:mt-5 max-md:self-start inline-flex items-center gap-2 rounded-full bg-[#074636] hover:bg-[#0a5f48] transition-colors pl-4 pr-1.5 py-1.5 text-sm font-medium text-white">
+          {hero.more}
+          <span className={`w-7 h-7 rounded-full ${GOLD} flex items-center justify-center`}><ArrowDown size={15} aria-hidden="true" /></span>
+        </a>
       </div>
+
+      {/* Le van, sans arrière-plan, juste son ombre : taille limitée par la hauteur libre sous le titre (voir transport.css) */}
+      <div className="hero-stage max-md:order-1">
+        <div className="hero-van">
+          <div className="hero-van-shadow" aria-hidden="true" />
+          <div className="hero-van-body">
+            <img
+              src={Van}
+              srcSet={`${VanSmall} 800w, ${Van} 1417w`}
+              sizes="100vw"
+              width="1417"
+              height="624"
+              alt={hero.imageAlt}
+              fetchPriority="high"
+              className="hero-van-img block w-full h-auto"
+            />
+            <img src={FrontRim} alt="" className="hero-rim hero-rim-front" />
+            <img src={RearRim} alt="" className="hero-rim hero-rim-rear" />
+          </div>
+          {/* key : les points réapparaissent en douceur à chaque changement d'onglet */}
+          <div className="hero-points">
+            <ul key={tab}>
+              {points.map((p, i) => (
+                <li key={i} className={`hero-point hero-point-${p.side}`} style={{ left: `${p.x}%`, top: `${p.y}%`, '--i': i }}>
+                  <span className="hero-dot" aria-hidden="true" />
+                  <span className="hero-label">{p.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* Téléphone : le van est trop petit pour porter les étiquettes, les thèmes sont de simples cartes sous le van */}
+      <ul className="order-2 mt-6 grid grid-cols-2 gap-2 md:hidden">
+        {hero.features.map(({ icon: Icon, label }, i) => (
+          <li key={i} className="hero-tab flex items-center gap-2.5 rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium shadow-sm">
+            <Icon size={18} strokeWidth={1.7} aria-hidden="true" />{label}
+          </li>
+        ))}
+      </ul>
+
+      {/* En bas à droite ; sur grand écran, dans le vide sous le pare-chocs arrière du van (voir transport.css) */}
+      <A
+        ref={btnRef}
+        href={hero.ctaHref}
+        className={`hero-cta relative z-10 max-md:order-4 mt-6 self-end lg:absolute lg:right-0 lg:bottom-[2%] lg:mt-0 shrink-0 inline-flex items-center gap-3 rounded-full ${GREEN} hover:bg-[#0a5f48] transition-colors text-white pl-5 pr-1.5 py-1.5 text-sm md:text-base font-medium`}
+      >
+        {hero.ctaLabel}
+        <span className={`w-9 h-9 md:w-10 md:h-10 rounded-full ${GOLD} flex items-center justify-center text-white`}><ArrowIcon /></span>
+      </A>
     </div>
   )
 }

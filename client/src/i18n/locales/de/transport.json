@@ -2,8 +2,67 @@
   "hero": {
     "title": "Der Weg ist Teil der Reise",
     "ctaLabel": "Meine Transfers planen",
-    "imageAlt": "Ein Geländewagen auf einer Panoramastraße",
-    "more": "Mehr sehen"
+    "imageAlt": "Der Noziwild-Van in der Seitenansicht",
+    "more": "Mehr sehen",
+    "featuresLabel": "Über den Van",
+    "features": [
+      {
+        "label": "Komfort",
+        "points": [
+          {
+            "label": "Abholung am Flughafen, auch bei Flugverspätung"
+          },
+          {
+            "label": "Getönte Scheiben"
+          },
+          {
+            "label": "Seitliche Schiebetür"
+          }
+        ]
+      },
+      {
+        "label": "Sicherheit",
+        "points": [
+          {
+            "label": "Geschulter, lizenzierter Fahrer"
+          },
+          {
+            "label": "Regelmäßige Wartung"
+          },
+          {
+            "label": "Vollständig versichertes Fahrzeug"
+          }
+        ]
+      },
+      {
+        "label": "Service",
+        "points": [
+          {
+            "label": "Hilfe rund um die Uhr"
+          },
+          {
+            "label": "Kraftstoff und Maut inklusive"
+          },
+          {
+            "label": "Ein Koffer und eine kleine Tasche pro Person"
+          }
+        ]
+      },
+      {
+        "label": "Design",
+        "points": [
+          {
+            "label": "Der Noziwild-Lemur"
+          },
+          {
+            "label": "Die Baobabs"
+          },
+          {
+            "label": "Die Tsingy"
+          }
+        ]
+      }
+    ]
   },
   "categories": [
     {

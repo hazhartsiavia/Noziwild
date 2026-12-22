@@ -2,8 +2,67 @@
   "hero": {
     "title": "Getting There Is Part of the Journey",
     "ctaLabel": "Plan My Transfers",
-    "imageAlt": "A 4x4 driving along a scenic road",
-    "more": "See more"
+    "imageAlt": "The Noziwild van seen from the side",
+    "more": "See more",
+    "featuresLabel": "About the van",
+    "features": [
+      {
+        "label": "Comfort",
+        "points": [
+          {
+            "label": "Airport pickup, even if your flight is late"
+          },
+          {
+            "label": "Tinted windows"
+          },
+          {
+            "label": "Sliding side door"
+          }
+        ]
+      },
+      {
+        "label": "Safety",
+        "points": [
+          {
+            "label": "Trained, licensed driver"
+          },
+          {
+            "label": "Regular maintenance"
+          },
+          {
+            "label": "Fully insured vehicle"
+          }
+        ]
+      },
+      {
+        "label": "Service",
+        "points": [
+          {
+            "label": "Assistance 24/7"
+          },
+          {
+            "label": "Fuel and tolls included"
+          },
+          {
+            "label": "One suitcase and one small bag each"
+          }
+        ]
+      },
+      {
+        "label": "Design",
+        "points": [
+          {
+            "label": "The Noziwild lemur"
+          },
+          {
+            "label": "The baobabs"
+          },
+          {
+            "label": "The tsingy"
+          }
+        ]
+      }
+    ]
   },
   "categories": [
     {

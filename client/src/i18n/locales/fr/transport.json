@@ -2,8 +2,67 @@
   "hero": {
     "title": "Le trajet fait partie du voyage",
     "ctaLabel": "Organiser mes transferts",
-    "imageAlt": "Un 4x4 sur une route panoramique",
-    "more": "Voir plus"
+    "imageAlt": "Le van Noziwild vu de profil",
+    "more": "Voir plus",
+    "featuresLabel": "À propos du van",
+    "features": [
+      {
+        "label": "Confort",
+        "points": [
+          {
+            "label": "Accueil à l'aéroport, même si votre vol est en retard"
+          },
+          {
+            "label": "Vitres teintées"
+          },
+          {
+            "label": "Porte latérale coulissante"
+          }
+        ]
+      },
+      {
+        "label": "Sécurité",
+        "points": [
+          {
+            "label": "Chauffeur formé et agréé"
+          },
+          {
+            "label": "Entretien régulier"
+          },
+          {
+            "label": "Véhicule entièrement assuré"
+          }
+        ]
+      },
+      {
+        "label": "Service",
+        "points": [
+          {
+            "label": "Assistance 24h/24"
+          },
+          {
+            "label": "Carburant et péages inclus"
+          },
+          {
+            "label": "Une valise et un petit sac par personne"
+          }
+        ]
+      },
+      {
+        "label": "Design",
+        "points": [
+          {
+            "label": "Le lémurien Noziwild"
+          },
+          {
+            "label": "Les baobabs"
+          },
+          {
+            "label": "Les tsingy"
+          }
+        ]
+      }
+    ]
   },
   "categories": [
     {
